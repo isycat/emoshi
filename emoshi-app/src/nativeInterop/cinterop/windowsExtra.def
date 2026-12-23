@@ -1,0 +1,32 @@
+package = windowsextra
+linkerOpts = -lpsapi -loleacc -lole32 -luuid
+---
+// What Kotlin/Native's platform.windows leaves out: a process's memory, and the caret as programs tell screen readers.
+#define COBJMACROS
+#define CINTERFACE
+#include <windows.h>
+#include <ole2.h>
+#include <oleacc.h>
+#include <psapi.h>
+
+static unsigned long long private_bytes(void) {
+    PROCESS_MEMORY_COUNTERS_EX counters;
+    counters.cb = sizeof counters;
+    return GetProcessMemoryInfo(GetCurrentProcess(), (PROCESS_MEMORY_COUNTERS *)&counters, sizeof counters) ? counters.PrivateUsage : 0;
+}
+
+// The caret of window (an HWND) on the screen as left, top, width, height; 0 where its program tells none.
+static int accessible_caret(void *window, int *place) {
+    IAccessible *caret = NULL;
+    VARIANT self = {0};
+    long left = 0, top = 0, width = 0, height = 0;
+    HRESULT told;
+    if (FAILED(AccessibleObjectFromWindow((HWND)window, (DWORD)OBJID_CARET, &IID_IAccessible, (void **)&caret)) || !caret) return 0;
+    self.vt = VT_I4;
+    self.lVal = CHILDID_SELF;
+    told = caret->lpVtbl->accLocation(caret, &left, &top, &width, &height, self);
+    caret->lpVtbl->Release(caret);
+    if (told != S_OK || height <= 0) return 0;
+    place[0] = left; place[1] = top; place[2] = width; place[3] = height;
+    return 1;
+}
