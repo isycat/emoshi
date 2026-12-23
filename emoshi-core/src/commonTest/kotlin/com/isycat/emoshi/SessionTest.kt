@@ -39,6 +39,19 @@ class SessionTest {
         assertNull(type(":nonsense:"))
     }
 
+    /** Windows has no pictures of country flags; they are written all the same. */
+    @Test
+    fun writesEveryFlag() {
+        val countries = EmojiIndex.gitHub.emoji.filter { it.text.length == 4 && it.text[0] == '\uD83C' && it.text[1] in '\uDDE6'..'\uDDFF' }
+        assertEquals(258, countries.size)
+        val others = listOf("england", "scotland", "wales", "rainbow_flag", "pirate_flag").map { assertNotNull(EmojiIndex.gitHub.named(it)) }
+        for (flag in countries + others) for (code in flag.shortcodes) {
+            assertEquals(Completion(code.length + 2, flag.text), type(":$code:"), code)
+            type(":$code")
+            assertEquals(Completion(code.length + 1, flag.text), session.accept(), code)
+        }
+    }
+
     @Test
     fun timesAndAddressesOpenNothing() {
         for (text in listOf("10:30", "at 9:15am", "https://smile", "C:\\smile", "std::smile", "note:smile")) {
