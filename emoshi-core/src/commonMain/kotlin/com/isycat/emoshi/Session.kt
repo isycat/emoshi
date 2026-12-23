@@ -92,7 +92,12 @@ class Session(
         return completion
     }
 
-    /** The caret went elsewhere, or the person closed the picker: nothing is offered until the next colon. */
+    /** The person closed the picker: it stays closed until they type on. */
+    fun close() {
+        suggestions = null
+    }
+
+    /** The caret went elsewhere: nothing is offered until the next colon. */
     fun cancel() {
         typed = null
         suggestions = null

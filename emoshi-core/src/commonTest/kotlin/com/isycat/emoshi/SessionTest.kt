@@ -8,7 +8,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SessionTest {
-    private val session = Session(EmojiIndex.gitHub)
+    private val session = Session(EmojiIndex.standard)
 
     private fun type(text: String): Completion? {
         var last: Completion? = null
@@ -42,13 +42,16 @@ class SessionTest {
     /** Windows has no pictures of country flags; they are written all the same. */
     @Test
     fun writesEveryFlag() {
-        val countries = EmojiIndex.gitHub.emoji.filter { it.text.length == 4 && it.text[0] == '\uD83C' && it.text[1] in '\uDDE6'..'\uDDFF' }
-        assertEquals(258, countries.size)
-        val others = listOf("england", "scotland", "wales", "rainbow_flag", "pirate_flag").map { assertNotNull(EmojiIndex.gitHub.named(it)) }
-        for (flag in countries + others) for (code in flag.shortcodes) {
-            assertEquals(Completion(code.length + 2, flag.text), type(":$code:"), code)
-            type(":$code")
-            assertEquals(Completion(code.length + 1, flag.text), session.accept(), code)
+        val flags = EmojiIndex.standard.emoji.filter { it.isPlaceFlag }
+        assertEquals(261, flags.size)
+        for (flag in flags) {
+            val own = flag.shortcodes.filter { EmojiIndex.standard.named(it) == flag }
+            assertTrue(own.isNotEmpty(), flag.text)
+            for (code in own) {
+                assertEquals(Completion(code.length + 2, flag.text), type(":$code:"), code)
+                type(":$code")
+                assertEquals(Completion(code.length + 1, flag.text), session.accept(), code)
+            }
         }
     }
 
@@ -87,6 +90,15 @@ class SessionTest {
         assertTrue(session.active)
         session.backspace()
         assertFalse(session.active)
+    }
+
+    @Test
+    fun closedByThePersonItOpensAgainAsTheyTypeOn() {
+        type(":smi")
+        session.close()
+        assertNull(session.suggestions)
+        type("l")
+        assertEquals("smil", session.suggestions?.query)
     }
 
     @Test

@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
 // emoshi's native program. Windows is the first system it runs on; Linux has the picker's preview alone so far.
 plugins {
@@ -36,10 +37,18 @@ kotlin {
     }
 }
 
+// The font goes beside the program, which reads it from there.
+tasks.withType<KotlinNativeLink>().configureEach {
+    val fonts = fileTree("fonts")
+    val program = destinationDirectory
+    inputs.files(fonts)
+    doLast { for (font in fonts) font.copyTo(program.get().file(font.name).asFile, overwrite = true) }
+}
+
 /** emoshi for Windows, with all it needs beside it. */
 tasks.register<Zip>("windowsZip") {
     from(tasks.named("linkReleaseExecutableMingwX64"))
-    from(project(":emoshi-core").file("data/gemoji-LICENSE")) { rename { "gemoji-LICENSE.txt" } }
+    from(project(":emoshi-core").files("data/gemoji-LICENSE", "data/emoji-data-LICENSE")) { rename { "$it.txt" } }
     into("emoshi")
     archiveFileName = "emoshi-windows-x64.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")

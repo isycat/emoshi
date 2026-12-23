@@ -17,6 +17,8 @@ data class PickerStyle(
     val rowCorner: Dp,
     val textFont: FontFamily = FontFamily.Default,
     val emojiFont: FontFamily = FontFamily.Default,
+    /** For the flags of places, which not every emoji font has. */
+    val flagFont: FontFamily = emojiFont,
 ) {
     companion object {
         /** The ditto apps' look. */

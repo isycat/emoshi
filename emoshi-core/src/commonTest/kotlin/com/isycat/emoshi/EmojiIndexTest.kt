@@ -7,7 +7,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class EmojiIndexTest {
-    private val index = EmojiIndex.gitHub
+    private val index = EmojiIndex.standard
 
     @Test
     fun holdsGitHubsShortcodes() {
@@ -26,18 +26,25 @@ class EmojiIndexTest {
     }
 
     @Test
-    fun commonOnesComeFirstThenWholeStartsThenLaterWords() {
-        val found = index.search("smi", 50)
-        assertEquals(listOf("smile", "sweat_smile", "smirk", "smiley"), found.take(4).map { it.shortcode })
-        val rest = found.drop(2).filter { !it.match.isEmpty() }.map { it.match.first > 0 }
-        assertEquals(rest.sorted(), rest)
-        assertEquals(found.size, found.map { it.emoji }.distinct().size)
+    fun findsWhatTheMockDoes() {
+        fun found(query: String) = index.search(query, 5).map { it.shortcode }
+        assertEquals(listOf("smile", "sweat_smile", "smirk", "smiley", "smile_cat"), found("smi"))
+        assertEquals(listOf("tada", "taco", "taxi", "tamale", "taurus"), found("ta"))
+        assertEquals(listOf("fire", "fish", "five", "fiji", "finland"), found("fi"))
     }
 
     @Test
-    fun findsByAnotherWord() {
-        val found = index.search("hooray", 7)
-        assertTrue(found.any { it.emoji.text == "🎉" && it.match.isEmpty() })
+    fun knowsSlacksShortcodesToo() {
+        assertEquals(index.named("thinking"), index.named("thinking_face"))
+        assertEquals("🇫🇮", index.named("flag-fi")?.text)
+    }
+
+    @Test
+    fun knowsFlagsByCodeAndCountry() {
+        for (code in listOf("gb", "flag_gb", "flag-gb", "united_kingdom")) assertEquals("🇬🇧", index.named(code)?.text, code)
+        assertEquals("🇳🇿", index.search("nz", 5).single().emoji.text)
+        assertEquals("🇩🇪", index.search("germ", 5).first().emoji.text)
+        assertEquals("🇯🇵", index.named("flag_japan")?.text)
     }
 
     @Test

@@ -8,14 +8,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntRect
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.DesktopNativeMainThread
 import androidx.compose.ui.window.NativeWindow
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.renderWindows
 import com.isycat.emoshi.Suggestions
-import com.isycat.emoshi.picker.PickerStyle
 import com.isycat.emoshi.picker.SuggestionList
 import com.isycat.emoshi.picker.SuggestionListSize
 import kotlin.coroutines.EmptyCoroutineContext
@@ -55,7 +55,7 @@ internal class Popup(private val report: Report) {
     val handle: HWND get() = window.id.toLong().toCPointer()!!
 
     fun open() {
-        val style = PickerStyle.Ditto.copy(emojiFont = systemEmojiFont())
+        val style = dittoStyle()
         withoutActivation {
             Window("emoshi") {
                 this@Popup.window = this.window
@@ -64,7 +64,7 @@ internal class Popup(private val report: Report) {
                         suggestions,
                         onSelect = { KeyThread.select(it) },
                         onPick = { KeyThread.pick(it) },
-                        Modifier.padding(SHADOW),
+                        Modifier.padding(SuggestionListSize.shadow),
                         style,
                     )
                 }
@@ -77,9 +77,21 @@ internal class Popup(private val report: Report) {
         SetWindowPos(handle, HWND_TOPMOST, OFF_SCREEN, OFF_SCREEN, 1, 1, (SWP_NOACTIVATE or SWP_FRAMECHANGED).toUInt())
     }
 
+    /** A shortcode starts where the person types now: the picker opens there. */
+    fun startHere() {
+        caret = caretOnScreen()
+    }
+
+    /** Whether [x], [y] on the screen is on the list itself, not on its shadow. Any thread may ask. */
+    fun listHolds(x: Int, y: Int): Boolean = memScoped {
+        val window = alloc<RECT>()
+        GetWindowRect(handle, window.ptr)
+        val room = shadow(scale())
+        x in window.left + room.left until window.right - room.right && y in window.top + room.top until window.bottom - room.bottom
+    }
+
     /** Shows [suggestions], found at a key typed at [typedAt] ([micros]). */
     fun show(suggestions: Suggestions, typedAt: Long) {
-        if (!open) caret = caretOnScreen()
         open = true
         change(suggestions)
         // Compose has queued its work for the change by now: the window takes its new size and picture in one frame.
@@ -122,14 +134,26 @@ internal class Popup(private val report: Report) {
         if (cloaked) SetWindowPos(handle, HWND_TOPMOST, area.left, area.top, 0, 0, (SWP_NOACTIVATE or SWP_NOSIZE).toUInt())
         val scale = scale()
         val size = SuggestionListSize.of(items)
-        val shadow = (SHADOW.value * scale).roundToInt()
+        val shadow = shadow(scale)
         val gap = (GAP * scale).roundToInt()
-        val width = (size.width.value * scale).roundToInt() + shadow * 2
-        val height = (size.height.value * scale).roundToInt() + shadow * 2
-        val left = (caret.left - shadow - (TEXT_INSET * scale).roundToInt()).coerceIn(area.left - shadow, maxOf(area.left, area.right - width + shadow))
-        val below = caret.bottom + gap - shadow
-        val top = if (below + height - shadow <= area.bottom) below else caret.top - gap - height + shadow
-        SetWindowPos(handle, HWND_TOPMOST, left, top, width, height, SWP_NOACTIVATE.toUInt())
+        val width = (size.width.value * scale).roundToInt()
+        val height = (size.height.value * scale).roundToInt()
+        val listLeft = (caret.left - (TEXT_INSET * scale).roundToInt()).coerceIn(area.left, maxOf(area.left, area.right - width))
+        val below = caret.bottom + gap
+        val listTop = if (below + height <= area.bottom) below else caret.top - gap - height
+        SetWindowPos(
+            handle, HWND_TOPMOST, listLeft - shadow.left, listTop - shadow.top,
+            width + shadow.left + shadow.right, height + shadow.top + shadow.bottom, SWP_NOACTIVATE.toUInt(),
+        )
+    }
+
+    /** The room round the list for its shadow, in pixels. */
+    private fun shadow(scale: Float): IntRect = SuggestionListSize.shadow.let {
+        fun pixels(size: Dp) = (size.value * scale).roundToInt()
+        IntRect(
+            pixels(it.calculateLeftPadding(LayoutDirection.Ltr)), pixels(it.calculateTopPadding()),
+            pixels(it.calculateRightPadding(LayoutDirection.Ltr)), pixels(it.calculateBottomPadding()),
+        )
     }
 
     /** The window's device pixels per dp (GetDpiForWindow, Windows 10 and later). */
@@ -159,11 +183,9 @@ internal class Popup(private val report: Report) {
     }
 
     private companion object {
-        /** Room round the list for its shadow. */
-        val SHADOW = 16.dp
         const val GAP = 4f
 
-        /** From the list's edge to its shortcodes' first letters is more; this lines its corner up with the text. */
+        /** The list starts this far left of the colon. */
         const val TEXT_INSET = 10f
         const val OFF_SCREEN = -32_000
         const val DWMWA_CLOAK = 13u

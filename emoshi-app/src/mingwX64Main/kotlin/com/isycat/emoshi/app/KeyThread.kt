@@ -43,7 +43,7 @@ internal object KeyThread {
     @Volatile
     private var window: HWND? = null
 
-    private val session = Session(EmojiIndex.gitHub)
+    private val session = Session(EmojiIndex.standard)
     private var published: Suggestions? = null
     private var hook: HHOOK? = null
 
@@ -59,6 +59,7 @@ internal object KeyThread {
     private val keyStates = nativeHeap.allocArray<UByteVar>(256)
     private val characters = nativeHeap.allocArray<UShortVar>(8)
     private var trayCreated = 0u
+    private var paused = false
 
     fun start(popup: Popup, report: Report) {
         this.popup = popup
@@ -78,7 +79,7 @@ internal object KeyThread {
 
     private fun run() = memScoped {
         // The table is read and searched once before the first key needs it.
-        EmojiIndex.gitHub.search("sm", 1)
+        EmojiIndex.standard.search("sm", 1)
         trayCreated = RegisterWindowMessageW("TaskbarCreated")
         val instance = GetModuleHandleW(null)
         val windowClass = alloc<WNDCLASSEXW>()
@@ -148,8 +149,8 @@ internal object KeyThread {
     }
 
     private fun typed(key: Int, scanCode: UInt, at: Long) {
-        // The hook answers these.
-        if (session.suggestions != null && takes(key)) return
+        // The hook answers these, before or after they come here.
+        if (key == held || session.suggestions != null && takes(key)) return
         when (key) {
             VK_SHIFT, VK_CONTROL, VK_MENU, VK_CAPITAL, VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU, NO_KEY -> return
             VK_BACK -> if (down(VK_CONTROL)) session.cancel() else session.backspace()
@@ -159,6 +160,7 @@ internal object KeyThread {
                     complete(it)
                     return
                 }
+                if (char == ':' && session.active) onMain { popup.startHere() }
             }
         }
         publish(at)
@@ -231,7 +233,7 @@ internal object KeyThread {
         when (code) {
             VK_UP -> session.move(-1)
             VK_DOWN -> session.move(1)
-            VK_ESCAPE -> session.cancel()
+            VK_ESCAPE -> session.close()
             else -> {
                 complete(session.accept())
                 return true
@@ -257,7 +259,7 @@ internal object KeyThread {
     private fun overPopup(): Boolean = memScoped {
         val at = alloc<POINT>()
         GetCursorPos(at.ptr)
-        WindowFromPoint(at.readValue()) == popup.handle
+        WindowFromPoint(at.readValue()) == popup.handle && popup.listHolds(at.x, at.y)
     }
 
     /** Where the pointer is, both coordinates in one number. */
@@ -303,8 +305,17 @@ internal object KeyThread {
         Shell_NotifyIconW(change.toUInt(), icon.ptr)
     }
 
+    /** Paused, emoshi is told of no key at all. */
+    private fun pause(on: Boolean) {
+        paused = on
+        session.cancel()
+        publish(micros())
+        follow(KEYBOARD, !on)
+    }
+
     private fun menu() = memScoped {
         val menu = CreatePopupMenu()
+        AppendMenuW(menu, MF_STRING.toUInt(), PAUSE.toULong(), if (paused) "Resume" else "Pause")
         AppendMenuW(menu, MF_STRING.toUInt(), TIMINGS.toULong(), "Timings")
         AppendMenuW(menu, MF_STRING.toUInt(), QUIT.toULong(), "Quit")
         val at = alloc<POINT>()
@@ -314,6 +325,7 @@ internal object KeyThread {
         val chosen = TrackPopupMenu(menu, (TPM_RETURNCMD or TPM_NONOTIFY).toUInt(), at.x, at.y, 0, window, null)
         DestroyMenu(menu)
         when (chosen) {
+            PAUSE -> pause(!paused)
             TIMINGS -> report.open()
             QUIT -> PostQuitMessage(0)
         }
@@ -340,6 +352,7 @@ internal object KeyThread {
     private const val TRAY = WM_APP + 4
     private const val TIMINGS = 1
     private const val QUIT = 2
+    private const val PAUSE = 3
 }
 
 private fun keyWindow(window: HWND?, message: UINT, wParam: WPARAM, lParam: LPARAM): LRESULT {
