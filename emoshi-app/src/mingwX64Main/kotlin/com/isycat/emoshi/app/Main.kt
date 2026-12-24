@@ -1,6 +1,5 @@
 package com.isycat.emoshi.app
 
-import androidx.compose.ui.window.runWindows
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.windows.COINIT_APARTMENTTHREADED
 import platform.windows.CoInitializeEx
@@ -15,7 +14,8 @@ fun main() {
     if (GetLastError() == ERROR_ALREADY_EXISTS.toUInt()) return
     // The caret as programs tell screen readers comes over COM.
     CoInitializeEx(null, COINIT_APARTMENTTHREADED)
+    MainLoop.prepare()
     val report = Report()
     KeyThread.start(Emoshi(report), report)
-    runWindows()
+    MainLoop.run()
 }

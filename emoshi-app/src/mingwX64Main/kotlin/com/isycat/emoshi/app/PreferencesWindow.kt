@@ -2,8 +2,7 @@
 
 package com.isycat.emoshi.app
 
-import androidx.compose.ui.window.NativeWindow
-import androidx.compose.ui.window.Window
+import androidx.compose.ui.unit.IntSize
 import kotlin.math.roundToInt
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.IntVar
@@ -12,151 +11,143 @@ import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.pointed
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.sizeOf
-import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toCPointer
 import kotlinx.cinterop.toLong
 import kotlinx.cinterop.value
 import platform.windows.*
 
-/**
- * The preferences' window: Windows' own frame without its caption, in whose place the preferences draw theirs. The main
- * thread owns it.
- */
-internal object PreferencesWindow : WindowButtons {
-    private var window: NativeWindow? = null
-    private var procedure: WNDPROC? = null
-    private var maximisesAfterPress = false
-    private var waiting: (() -> Unit)? = null
-
-    private val handle: HWND? get() = window?.takeIf { it.isOpen }?.id?.toLong()?.toCPointer()
+/** The preferences, in a window while they are open. The main thread owns it. */
+internal object PreferencesWindow {
+    private var window: FramelessWindow? = null
 
     /** Opens the window, or brings it to the front. */
     fun open(preferences: Preferences) {
-        if (handle == null) {
-            Window("emoshi", PREFERENCES_SIZE, icon = Mark) {
-                this@PreferencesWindow.window = this.window
-                PreferencesScreen(preferences, this@PreferencesWindow)
-            }
-            handle?.let(::withoutCaption)
-        }
-        val shown = handle ?: return
-        if (IsIconic(shown) != 0) ShowWindow(shown, SW_RESTORE)
-        SetForegroundWindow(shown)
+        val shown = window ?: FramelessWindow(preferences).also { window = it }
+        if (IsIconic(shown.handle) != 0) ShowWindow(shown.handle, SW_RESTORE)
+        SetForegroundWindow(shown.handle)
     }
 
-    /** Whether the person types into it. */
-    val inFront: Boolean get() = handle.let { it != null && it == GetForegroundWindow() }
-
-    /** Runs [work] once the window has had every key pressed so far. */
-    fun afterKeys(work: () -> Unit) {
-        waiting = work
-        pressNothing()
-    }
-
-    // Each runs from the event loop: in the press that asks for it, the system would still wait for that press's end.
-
-    override fun move() = post(MOVE)
-    override fun minimise() = post(MINIMISE)
-    override fun maximise() = post(MAXIMISE)
-
-    override fun close() = onMain {
+    fun close() {
         window?.close()
         window = null
     }
+}
 
-    private fun post(message: Int) {
-        PostMessageW(handle, message.toUInt(), 0u, 0)
-    }
+/** A window with Windows' own frame but without its caption, in whose place the preferences draw theirs. */
+private class FramelessWindow private constructor(preferences: Preferences, private val buttons: PostedButtons) :
+    SceneWindow(WS_OVERLAPPEDWINDOW.toUInt(), 0u, "emoshi", { PreferencesScreen(preferences, buttons) }) {
+    constructor(preferences: Preferences) : this(preferences, PostedButtons())
 
-    private fun withoutCaption(window: HWND) {
-        procedure = SetWindowLongPtrW(window, GWLP_WNDPROC, staticCFunction(::preferencesWindow).toLong()).toCPointer()
+    private var maximisesAfterPress = false
+    private val icons = listOf(ICON_BIG to SM_CXICON, ICON_SMALL to SM_CXSMICON).map { (kind, size) -> kind to markIcon(GetSystemMetrics(size)) }
+
+    init {
+        buttons.window = handle
+        for ((kind, icon) in icons) SendMessageW(handle, WM_SETICON.toUInt(), kind.toULong(), icon.toLong())
         memScoped {
             val dark = alloc<IntVar>()
             dark.value = 1
-            DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE, dark.ptr, sizeOf<IntVar>().toUInt())
-        }
-        // Compose sized what is inside the frame; the caption's height goes with it.
-        val scale = scaleOf(window)
-        val width = (PREFERENCES_SIZE.width.value * scale).roundToInt()
-        val height = (PREFERENCES_SIZE.height.value * scale).roundToInt()
-        memScoped {
+            DwmSetWindowAttribute(handle, DWMWA_USE_IMMERSIVE_DARK_MODE, dark.ptr, sizeOf<IntVar>().toUInt())
+            // In the middle of the monitor the person is at.
+            val at = alloc<POINT>()
+            GetCursorPos(at.ptr)
+            val area = workArea(at.x, at.y)
+            SetWindowPos(handle, null, area.left, area.top, 0, 0, (SWP_NOSIZE or SWP_NOZORDER or SWP_NOACTIVATE).toUInt())
+            val scale = scaleOf(handle)
             val whole = alloc<RECT>()
             val inside = alloc<RECT>()
-            GetWindowRect(window, whole.ptr)
-            GetClientRect(window, inside.ptr)
-            val sides = whole.right - whole.left - inside.right
+            SetWindowPos(handle, null, 0, 0, 800, 600, (SWP_NOMOVE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_FRAMECHANGED).toUInt())
+            GetWindowRect(handle, whole.ptr)
+            GetClientRect(handle, inside.ptr)
+            val width = (PREFERENCES_SIZE.width.value * scale).roundToInt() + whole.right - whole.left - inside.right
+            val height = ((PREFERENCES_SIZE.height.value * scale).roundToInt() + whole.bottom - whole.top - inside.bottom).coerceAtMost(area.height)
+            drawn = true
             SetWindowPos(
-                window, null, 0, 0, width + sides, height + sides / 2,
-                (SWP_FRAMECHANGED or SWP_NOMOVE or SWP_NOZORDER or SWP_NOACTIVATE).toUInt(),
+                handle, null, area.left + (area.width - width) / 2, area.top + (area.height - height) / 2, width, height,
+                SWP_NOZORDER.toUInt(),
             )
         }
+        ShowWindow(handle, SW_SHOWNORMAL)
     }
 
-    fun handle(window: HWND?, message: UINT, wParam: WPARAM, lParam: LPARAM): LRESULT {
-        fun usual() = CallWindowProcW(procedure, window, message, wParam, lParam)
-        when (message.toInt()) {
+    override fun close() {
+        super.close()
+        for ((_, icon) in icons) DestroyIcon(icon)
+    }
+
+    override fun handle(message: Int, wParam: WPARAM, lParam: LPARAM): LRESULT? {
+        fun usual() = DefWindowProcW(handle, message.toUInt(), wParam, lParam)
+        when (message) {
             WM_NCCALCSIZE -> if (wParam != 0uL) {
                 val inside = lParam.toCPointer<RECT>()!!.pointed
                 val left = inside.left
                 val top = inside.top
                 val result = usual()
                 // Maximised, the frame stands past the screen's edges, on top as on the sides.
-                inside.top = top + if (IsZoomed(window) != 0) inside.left - left else 0
+                inside.top = top + if (IsZoomed(handle) != 0) inside.left - left else 0
                 return result
             }
             WM_NCHITTEST -> {
                 val result = usual()
-                return if (result == HTCLIENT.toLong() && onTopEdge(window!!, lParam)) HTTOP.toLong() else result
+                return if (result == HTCLIENT.toLong() && onTopEdge(lParam)) HTTOP.toLong() else result
             }
             WM_GETMINMAXINFO -> {
-                val scale = scaleOf(window!!)
+                val scale = scaleOf(handle)
                 val sizes = lParam.toCPointer<MINMAXINFO>()!!.pointed
                 val result = usual()
                 sizes.ptMinTrackSize.x = (NARROWEST * scale).roundToInt()
                 sizes.ptMinTrackSize.y = (LOWEST * scale).roundToInt()
                 return result
             }
-            WM_KEYDOWN -> if (wParam.toInt() == MEANINGLESS) {
-                waiting?.invoke()
-                waiting = null
+            // Drawn at once: the system waits for the picture while the person drags an edge.
+            WM_SIZE -> if (wParam.toInt() != SIZE_MINIMIZED && drawn) draw(IntSize(low(lParam), low(lParam shr 16)))
+            WM_DPICHANGED -> {
+                val told = lParam.toCPointer<RECT>()!!.pointed
+                SetWindowPos(
+                    handle, null, told.left, told.top, told.right - told.left, told.bottom - told.top, (SWP_NOZORDER or SWP_NOACTIVATE).toUInt(),
+                )
+                return 0
+            }
+            WM_CLOSE -> {
+                onMain(PreferencesWindow::close)
                 return 0
             }
             MOVE -> {
                 if (GetAsyncKeyState(VK_LBUTTON).toInt() and 0x8000 == 0) return 0
                 val at = pointer()
                 ReleaseCapture()
-                DefWindowProcW(window, WM_NCLBUTTONDOWN.toUInt(), HTCAPTION.toULong(), at)
+                DefWindowProcW(handle, WM_NCLBUTTONDOWN.toUInt(), HTCAPTION.toULong(), at)
                 // The system's move took the button's release: Compose is told of it, or its next press would be none.
                 memScoped {
                     val point = alloc<POINT>()
                     GetCursorPos(point.ptr)
-                    ScreenToClient(window, point.ptr)
-                    PostMessageW(window, WM_LBUTTONUP.toUInt(), 0u, packed(point.x, point.y))
+                    ScreenToClient(handle, point.ptr)
+                    PostMessageW(handle, WM_LBUTTONUP.toUInt(), 0u, packed(point.x, point.y))
                 }
                 return 0
             }
             WM_CAPTURECHANGED -> if (maximisesAfterPress) {
                 maximisesAfterPress = false
-                maximise()
+                buttons.maximise()
             }
-            MINIMISE -> return DefWindowProcW(window, WM_SYSCOMMAND.toUInt(), SC_MINIMIZE.toULong(), 0)
+            MINIMISE -> return DefWindowProcW(handle, WM_SYSCOMMAND.toUInt(), SC_MINIMIZE.toULong(), 0)
             MAXIMISE -> {
                 // Until the button is released the system would not.
-                maximisesAfterPress = GetCapture() == window
+                maximisesAfterPress = GetCapture() == handle
                 if (maximisesAfterPress) return 0
-                val command = if (IsZoomed(window) != 0) SC_RESTORE else SC_MAXIMIZE
-                return DefWindowProcW(window, WM_SYSCOMMAND.toUInt(), command.toULong(), 0)
+                val command = if (IsZoomed(handle) != 0) SC_RESTORE else SC_MAXIMIZE
+                return DefWindowProcW(handle, WM_SYSCOMMAND.toUInt(), command.toULong(), 0)
             }
         }
-        return usual()
+        return super.handle(message, wParam, lParam)
     }
 
     /** Whether the screen's point in [lParam] is where the window's top edge is dragged. */
-    private fun onTopEdge(window: HWND, lParam: LPARAM): Boolean = memScoped {
+    private fun onTopEdge(lParam: LPARAM): Boolean = memScoped {
         val whole = alloc<RECT>()
-        GetWindowRect(window, whole.ptr)
+        GetWindowRect(handle, whole.ptr)
         // Signed: left of or above the main monitor the coordinates are negative.
-        IsZoomed(window) == 0 && (lParam shr 16).toShort() - whole.top < EDGE * scaleOf(window)
+        IsZoomed(handle) == 0 && (lParam shr 16).toShort() - whole.top < EDGE * scaleOf(handle)
     }
 
     private fun pointer(): LPARAM = memScoped {
@@ -167,14 +158,29 @@ internal object PreferencesWindow : WindowButtons {
 
     private fun packed(x: Int, y: Int): LPARAM = ((y.toLong() and 0xFFFF) shl 16) or (x.toLong() and 0xFFFF)
 
-    private const val MOVE = WM_APP + 0x31
-    private const val MINIMISE = WM_APP + 0x32
-    private const val MAXIMISE = WM_APP + 0x33
-    private const val DWMWA_USE_IMMERSIVE_DARK_MODE = 20u
-    private const val EDGE = 4
-    private const val NARROWEST = 560
-    private const val LOWEST = 360
+    private companion object {
+        const val DWMWA_USE_IMMERSIVE_DARK_MODE = 20u
+        const val EDGE = 4
+        const val NARROWEST = 560
+        const val LOWEST = 360
+        const val WM_DPICHANGED = 0x02E0
+    }
 }
 
-private fun preferencesWindow(window: HWND?, message: UINT, wParam: WPARAM, lParam: LPARAM): LRESULT =
-    PreferencesWindow.handle(window, message, wParam, lParam)
+/** Each runs from the loop: in the press that asks for it, the system would still wait for that press's end. */
+private class PostedButtons : WindowButtons {
+    var window: HWND? = null
+
+    override fun move() = post(MOVE)
+    override fun minimise() = post(MINIMISE)
+    override fun maximise() = post(MAXIMISE)
+    override fun close() = post(WM_CLOSE)
+
+    private fun post(message: Int) {
+        PostMessageW(window, message.toUInt(), 0u, 0)
+    }
+}
+
+private const val MOVE = WM_APP + 1
+private const val MINIMISE = WM_APP + 2
+private const val MAXIMISE = WM_APP + 3

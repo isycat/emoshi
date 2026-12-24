@@ -64,4 +64,4 @@ private const val BACKSPACE_SCAN = 0x0E
 private const val SHIFT_SCAN = 0x2A
 private const val LEFT_SCAN = 0x4B
 /** A virtual key no keyboard has. */
-internal const val MEANINGLESS = 0xE8
+private const val MEANINGLESS = 0xE8

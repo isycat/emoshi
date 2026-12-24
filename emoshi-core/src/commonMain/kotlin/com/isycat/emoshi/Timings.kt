@@ -2,25 +2,25 @@ package com.isycat.emoshi
 
 /** Durations in microseconds, counted by size: recording one allocates nothing. */
 class Timings(val name: String) {
-    // 10 us steps to 10 ms, then all longer ones together.
-    private val counts = IntArray(1_001)
+    // 10 us steps to 10 ms, then 1 ms steps to 1 s, then all longer ones together.
+    private val counts = IntArray(2_000)
     var count = 0
         private set
     var worst = 0L
         private set
 
     fun record(micros: Long) {
-        counts[(micros / 10).coerceIn(0, 1_000).toInt()]++
+        counts[(if (micros < 10_000) micros / 10 else 990 + micros / 1_000).coerceIn(0, 1_999).toInt()]++
         count++
         if (micros > worst) worst = micros
     }
 
-    /** The time [share] of the durations are no longer than, to 10 us; the worst where that is past 10 ms. */
+    /** The time [share] of the durations are no longer than, to 10 us, or to 1 ms past 10 ms. */
     fun within(share: Double): Long {
         var left = kotlin.math.ceil(count * share).toInt()
-        for (step in 0 until 1_000) {
+        for (step in counts.indices) {
             left -= counts[step]
-            if (left <= 0) return minOf((step + 1) * 10L, worst)
+            if (left <= 0) return minOf(if (step < 1_000) (step + 1) * 10L else (step - 989) * 1_000L, worst)
         }
         return worst
     }

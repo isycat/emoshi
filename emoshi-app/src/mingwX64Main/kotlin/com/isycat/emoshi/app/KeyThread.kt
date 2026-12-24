@@ -496,7 +496,7 @@ internal object KeyThread {
     private fun restore() {
         val typed = session.restore() ?: return
         publish(micros())
-        onMain { app.type(typed) }
+        onMain { insert(typed) }
     }
 
     /** A key for the full picker; whether it takes it. */

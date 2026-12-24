@@ -19,38 +19,21 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.DesktopNativeMainThread
-import androidx.compose.ui.window.NativeWindow
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.renderWindows
 import com.isycat.emoshi.Look
 import com.isycat.emoshi.picker.PickerStyle
 import com.isycat.emoshi.picker.shadowRoom
 import kotlin.concurrent.Volatile
-import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.math.roundToInt
-import kotlinx.cinterop.CFunction
-import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.IntVar
 import kotlinx.cinterop.alloc
-import kotlinx.cinterop.invoke
 import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.pointed
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.readValue
-import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.sizeOf
-import kotlinx.cinterop.staticCFunction
-import kotlinx.cinterop.toCPointer
 import kotlinx.cinterop.value
-import kotlinx.coroutines.Runnable
 import platform.windows.*
 import windowsextra.acrylic
-
-/** Runs [work] on the main thread, which owns emoshi's windows. */
-internal fun onMain(work: () -> Unit) = DesktopNativeMainThread.dispatcher.dispatch(EmptyCoroutineContext, Runnable(work))
 
 /**
  * A window over every other that never has the keyboard's focus, for the picker and for its menus. It is made once, so
@@ -60,17 +43,33 @@ internal fun onMain(work: () -> Unit) = DesktopNativeMainThread.dispatcher.dispa
  * In Windows' look on Windows 11 the window is the panel, with the system's corners, border, shadow and acrylic.
  * Otherwise [content] draws them itself, in a window with room round the panel for its shadow.
  */
-internal class Overlay(style: PickerStyle, private val content: @Composable (PickerStyle, framed: Boolean) -> Unit) {
-    private lateinit var window: NativeWindow
-    private var style by mutableStateOf(style)
-
-    /** Whether the system draws the panel's frame. */
-    private var native by mutableStateOf(false)
-
-    /** Whether the system draws the panel's surface. */
-    private var translucent by mutableStateOf(false)
-    private var measured = IntSize.Zero
+internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, framed: Boolean) -> Unit) {
+    private val look = Appearance(style)
+    private val window = SceneWindow(WS_POPUP, (WS_EX_NOACTIVATE or WS_EX_TOOLWINDOW or WS_EX_TOPMOST).toUInt(), "emoshi") {
+        val surface = when {
+            !look.native -> Modifier.padding(look.style.shadowRoom)
+            look.translucent -> Modifier
+            else -> Modifier.background(look.style.panel)
+        }
+        Box(surface) {
+            Box(Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { look.measured = it }) {
+                content(look.style, !look.native)
+            }
+        }
+    }
+    private val handle get() = window.handle
     private var cloaked = false
+
+    private class Appearance(style: PickerStyle) {
+        var style by mutableStateOf(style)
+
+        /** Whether the system draws the panel's frame. */
+        var native by mutableStateOf(false)
+
+        /** Whether the system draws the panel's surface. */
+        var translucent by mutableStateOf(false)
+        var measured = IntSize.Zero
+    }
 
     /** Whether it is shown, or about to be. */
     var open = false
@@ -81,29 +80,10 @@ internal class Overlay(style: PickerStyle, private val content: @Composable (Pic
     var panel = IntRect.Zero
         private set
 
-    private val handle: HWND get() = window.id.toLong().toCPointer()!!
-
     init {
-        withoutActivation {
-            Window("emoshi") {
-                this@Overlay.window = this.window
-                val surface = when {
-                    !native -> Modifier.padding(this@Overlay.style.shadowRoom)
-                    translucent -> Modifier
-                    else -> Modifier.background(this@Overlay.style.panel)
-                }
-                Box(surface) {
-                    Box(Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { measured = it }) {
-                        content(this@Overlay.style, !native)
-                    }
-                }
-            }
-        }
         cloak(true)
-        SetWindowLongPtrW(handle, GWL_STYLE, (WS_POPUP or WS_VISIBLE.toUInt()).toLong())
-        SetWindowLongPtrW(handle, GWL_EXSTYLE, (WS_EX_NOACTIVATE or WS_EX_TOOLWINDOW or WS_EX_TOPMOST).toLong())
         transparent()
-        SetWindowPos(handle, HWND_TOPMOST, OFF_SCREEN, OFF_SCREEN, 1, 1, (SWP_NOACTIVATE or SWP_FRAMECHANGED).toUInt())
+        SetWindowPos(handle, HWND_TOPMOST, OFF_SCREEN, OFF_SCREEN, 1, 1, (SWP_NOACTIVATE or SWP_SHOWWINDOW).toUInt())
     }
 
     /** Whether [x], [y] on the screen is on the panel itself, not on its shadow. Any thread may ask. */
@@ -118,30 +98,25 @@ internal class Overlay(style: PickerStyle, private val content: @Composable (Pic
         open = true
         if (cloaked) surface(style)
         Snapshot.sendApplyNotifications()
-        // Compose has queued its work for the change by now: the window takes its new size and picture in one frame.
+        // Compose has queued its work for the change by now: the window takes its new size and picture together.
         onMain {
             if (!open) return@onMain
-            val area = workArea(near)
+            val area = workArea(near.x, near.y)
             // On its monitor first: the monitor's scale, which the size follows, is the window's only once it is there.
             if (cloaked) SetWindowPos(handle, HWND_TOPMOST, area.left, area.top, 0, 0, (SWP_NOACTIVATE or SWP_NOSIZE).toUInt())
-            val scale = scale()
-            if (size == null) {
-                val room = (LARGEST_MENU * scale).roundToInt()
-                SetWindowPos(handle, null, 0, 0, room, room, (SWP_NOACTIVATE or SWP_NOMOVE or SWP_NOZORDER).toUInt())
-                renderWindows()
-            }
-            val whole = size?.let { IntSize((it.width.value * scale).roundToInt(), (it.height.value * scale).roundToInt()) } ?: measured
+            val scale = scaleOf(handle)
+            if (size == null) (LARGEST_MENU * scale).roundToInt().let { window.draw(IntSize(it, it)) }
+            val whole = size?.let { IntSize((it.width.value * scale).roundToInt(), (it.height.value * scale).roundToInt()) } ?: look.measured
             val at = place(area, scale, whole)
-            val shadow = if (native) IntRect.Zero else shadow(scale)
+            val shadow = if (look.native) IntRect.Zero else shadow(scale)
             panel = IntRect(at, whole)
-            SetWindowPos(
-                handle, HWND_TOPMOST, at.x - shadow.left, at.y - shadow.top,
-                whole.width + shadow.left + shadow.right, whole.height + shadow.top + shadow.bottom, SWP_NOACTIVATE.toUInt(),
-            )
-            renderWindows()
+            val picture = IntSize(whole.width + shadow.left + shadow.right, whole.height + shadow.top + shadow.bottom)
+            SetWindowPos(handle, HWND_TOPMOST, at.x - shadow.left, at.y - shadow.top, picture.width, picture.height, SWP_NOACTIVATE.toUInt())
+            window.draw(picture)
+            window.drawn = true
             if (cloaked) {
-                DwmFlush()
                 cloak(false)
+                DwmFlush()
                 onShown()
             }
         }
@@ -150,6 +125,7 @@ internal class Overlay(style: PickerStyle, private val content: @Composable (Pic
     fun hide() {
         if (!open) return
         open = false
+        window.drawn = false
         panel = IntRect.Zero
         cloak(true)
         SetWindowPos(handle, null, OFF_SCREEN, OFF_SCREEN, 0, 0, (SWP_NOACTIVATE or SWP_NOSIZE or SWP_NOZORDER).toUInt())
@@ -159,35 +135,23 @@ internal class Overlay(style: PickerStyle, private val content: @Composable (Pic
 
     /** Takes the frame and the surface [style] has. */
     private fun surface(style: PickerStyle) {
-        this.style = style
+        look.style = style
         val windows = style.look == Look.Windows
         // Windows before 11 does not know the attribute.
-        native = attribute(CORNERS, if (windows) ROUND else SQUARE) && windows
+        look.native = attribute(CORNERS, if (windows) ROUND else SQUARE) && windows
         val dark = style.panel == PickerStyle.WindowsDark.panel
-        if (native) attribute(DARK, if (dark) 1 else 0)
-        translucent = native && systemIsTransparent() && acrylic(handle, if (dark) DARK_TINT else LIGHT_TINT) != 0
-        if (!translucent) acrylic(handle, 0u)
-    }
-
-    private fun workArea(near: IntOffset): IntRect = memScoped {
-        val at = alloc<POINT>()
-        at.x = near.x
-        at.y = near.y
-        val monitor = alloc<MONITORINFO>()
-        monitor.cbSize = sizeOf<MONITORINFO>().toUInt()
-        GetMonitorInfoW(MonitorFromPoint(at.readValue(), MONITOR_DEFAULTTONEAREST.toUInt()), monitor.ptr)
-        monitor.rcWork.run { IntRect(left, top, right, bottom) }
+        if (look.native) attribute(DARK, if (dark) 1 else 0)
+        look.translucent = look.native && systemIsTransparent() && acrylic(handle, if (dark) DARK_TINT else LIGHT_TINT) != 0
+        if (!look.translucent) acrylic(handle, 0u)
     }
 
     /** The room round the panel for its shadow, in pixels. */
-    private fun shadow(scale: Float): IntRect = style.shadowRoom.let {
+    private fun shadow(scale: Float): IntRect = look.style.shadowRoom.let {
         IntRect(
             (it.calculateLeftPadding(LayoutDirection.Ltr).value * scale).roundToInt(), (it.calculateTopPadding().value * scale).roundToInt(),
             (it.calculateRightPadding(LayoutDirection.Ltr).value * scale).roundToInt(), (it.calculateBottomPadding().value * scale).roundToInt(),
         )
     }
-
-    private fun scale() = scaleOf(handle)
 
     private fun cloak(on: Boolean) {
         cloaked = on
@@ -232,36 +196,13 @@ internal class Overlay(style: PickerStyle, private val content: @Composable (Pic
     }
 }
 
-/** [window]'s device pixels per dp (GetDpiForWindow, Windows 10 and later). */
-internal fun scaleOf(window: HWND): Float {
-    val dpi = GetProcAddress(GetModuleHandleW("user32.dll"), "GetDpiForWindow")
-        ?.reinterpret<CFunction<(HWND?) -> UInt>>()?.invoke(window) ?: 96u
-    return dpi.toFloat() / 96f
-}
-
-/**
- * Runs [make], which opens a window that Compose shows as it makes it, keeping the window off the screen and the focus
- * where it is.
- */
-private fun withoutActivation(make: () -> Unit) {
-    val hook = SetWindowsHookExW(WH_CBT, staticCFunction(::holdBack), null, GetCurrentThreadId())
-    try {
-        make()
-    } finally {
-        UnhookWindowsHookEx(hook)
-    }
-}
-
-private fun holdBack(code: Int, wParam: WPARAM, lParam: LPARAM): LRESULT {
-    when (code) {
-        HCBT_ACTIVATE -> return 1
-        HCBT_CREATEWND -> {
-            val made: CPointer<CBT_CREATEWNDW>? = lParam.toCPointer()
-            made?.pointed?.lpcs?.pointed?.let {
-                it.x = -32_000
-                it.y = -32_000
-            }
-        }
-    }
-    return CallNextHookEx(null, code, wParam, lParam)
+/** The work area of the monitor at [x], [y], or the one nearest to there. */
+internal fun workArea(x: Int, y: Int): IntRect = memScoped {
+    val at = alloc<POINT>()
+    at.x = x
+    at.y = y
+    val monitor = alloc<MONITORINFO>()
+    monitor.cbSize = sizeOf<MONITORINFO>().toUInt()
+    GetMonitorInfoW(MonitorFromPoint(at.readValue(), MONITOR_DEFAULTTONEAREST.toUInt()), monitor.ptr)
+    monitor.rcWork.run { IntRect(left, top, right, bottom) }
 }

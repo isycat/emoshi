@@ -22,19 +22,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
@@ -56,16 +51,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.isycat.emoshi.Completion
-import org.jetbrains.skia.BreakIterator
 
 /** The preferences' colours and words, the ditto apps'. */
 internal object Ink {
@@ -132,11 +123,6 @@ internal fun Switch(label: String, on: Boolean, onChange: (Boolean) -> Unit) = C
     }
 }
 
-/** The field of emoshi's own that has the focus: it is handed completions, which other programs are typed. */
-internal object OwnField {
-    var focused: ((Completion) -> Unit)? = null
-}
-
 @Composable
 internal fun Field(
     text: String,
@@ -149,29 +135,9 @@ internal fun Field(
 ) {
     val focus = remember { FocusRequester() }
     if (focused) LaunchedEffect(Unit) { focus.requestFocus() }
-    // Where the caret is, which a completion goes in at.
-    var value by remember { mutableStateOf(TextFieldValue(text)) }
-    if (value.text != text) value = TextFieldValue(text, TextRange(text.length))
-    val change by rememberUpdatedState(onChange)
-    val take = remember {
-        { completion: Completion ->
-            val caret = value.selection.min
-            val before = value.text.take(caret).dropLast(completion.erase).let { if (completion.eraseCluster) it.withoutLastEmoji() else it }
-            value = TextFieldValue(before + completion.text + value.text.drop(value.selection.max), TextRange(before.length + completion.text.length))
-            change(value.text)
-        }
-    }
-    DisposableEffect(Unit) { onDispose { if (OwnField.focused === take) OwnField.focused = null } }
     BasicTextField(
-        value,
-        {
-            value = it
-            if (it.text != text) onChange(it.text)
-        },
+        text, onChange,
         modifier
-            .onFocusChanged {
-                if (it.isFocused) OwnField.focused = take else if (OwnField.focused === take) OwnField.focused = null
-            }
             .height(32.dp)
             .background(Ink.field, RoundedCornerShape(8.dp))
             .focusRequester(focus)
@@ -195,13 +161,6 @@ internal fun Field(
             }
         },
     )
-}
-
-/** Without the last character as it shows, of however many it is made. */
-private fun String.withoutLastEmoji(): String {
-    val characters = BreakIterator.makeCharacterInstance()
-    characters.setText(this)
-    return take(characters.preceding(length).coerceAtLeast(0))
 }
 
 @Composable

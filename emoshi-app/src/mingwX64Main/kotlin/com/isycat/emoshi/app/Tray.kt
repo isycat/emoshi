@@ -58,7 +58,7 @@ internal class Tray(private val window: HWND?, private val message: Int) {
 }
 
 /** emoshi's mark [side] pixels across as a Windows icon. */
-private fun markIcon(side: Int, alpha: Float): HICON? = memScoped {
+internal fun markIcon(side: Int, alpha: Float = 1f): HICON? = memScoped {
     val bitmap = ImageBitmap(side, side)
     val size = Size(side.toFloat(), side.toFloat())
     CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap), size) { with(Mark) { draw(size, alpha) } }

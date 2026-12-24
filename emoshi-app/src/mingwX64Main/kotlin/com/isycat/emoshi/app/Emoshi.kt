@@ -98,14 +98,8 @@ internal class Emoshi(private val report: Report) : Preferences {
     }
 
     fun complete(completion: Completion) {
-        type(completion)
+        insert(completion)
         index.emoji.find { it.toned(settings.tone) == completion.text.trimEnd() }?.let(::used)
-    }
-
-    /** Types [completion] where the person types: into another program, or the preferences. */
-    fun type(completion: Completion) {
-        val own = if (PreferencesWindow.inFront) OwnField.focused else null
-        if (own != null) PreferencesWindow.afterKeys { own(completion) } else insert(completion)
     }
 
     private fun used(emoji: Emoji) {
@@ -139,7 +133,7 @@ internal class Emoshi(private val report: Report) : Preferences {
 
     private fun pick(emoji: Emoji) {
         closePicker()
-        type(Completion(0, emoji.toned(settings.tone)))
+        insert(Completion(0, emoji.toned(settings.tone)))
         used(emoji)
     }
 
@@ -250,12 +244,13 @@ internal class Emoshi(private val report: Report) : Preferences {
     override fun style(look: Look): PickerStyle = styles.of(look, systemIsDark())
     private fun style() = style(settings.look)
 
-    /** Closes every window, which ends the program. */
+    /** Closes every window and ends the program. */
     fun quit() {
         writeOwnFile("timings.txt", report.toString())
         overlay.close()
         if (menu.isInitialized()) menu.value.close()
         PreferencesWindow.close()
+        MainLoop.end()
     }
 
     /** Under the caret, or over it where the screen ends first. */

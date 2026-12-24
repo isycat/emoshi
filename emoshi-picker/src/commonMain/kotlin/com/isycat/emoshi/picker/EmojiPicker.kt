@@ -50,6 +50,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -95,6 +96,17 @@ class PickerState(private val index: EmojiIndex, private val recent: List<Emoji>
         private set
     internal var at by mutableStateOf(0)
         private set
+
+    private var pointer: Offset? = null
+
+    /** Whether the pointer itself moved last, rather than the emoji under it, as the picker opened or its list went on. */
+    internal var pointed = false
+        private set
+
+    internal fun pointerAt(place: Offset) {
+        pointed = pointer != null && place != pointer
+        pointer = place
+    }
 
     internal class Section(val title: String?, val emoji: List<Emoji>)
 
@@ -177,6 +189,9 @@ fun EmojiPicker(
             // Windows' border stands inside its panel's edge.
             .padding(if (windows) 1.dp else 0.dp)
             .padding(start = 12.dp, top = 12.dp)
+            .pointerInput(state) {
+                awaitPointerEventScope { while (true) state.pointerAt(awaitPointerEvent(PointerEventPass.Initial).changes.first().position) }
+            }
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (event.key) {
@@ -337,7 +352,7 @@ private fun EmojiGrid(state: PickerState, onPick: (Emoji) -> Unit, style: Picker
                     Row {
                         line.emoji.forEachIndexed { place, emoji ->
                             val at = line.first + place
-                            Cell(emoji, at == state.at, { state.select(at) }, { onPick(emoji) }, style, tone, Modifier.size(cell))
+                            Cell(emoji, at == state.at, { if (state.pointed) state.select(at) }, { onPick(emoji) }, style, tone, Modifier.size(cell))
                         }
                     }
                 }
