@@ -53,4 +53,40 @@ class EmojiIndexTest {
         val cat = index.search("cat", 50).first { it.shortcode == "smile_cat" }
         assertEquals(6..8, cat.match)
     }
+
+    @Test
+    fun namesComeFromTheSourcesAskedFor() {
+        assertEquals("👍", EmojiIndex.of(setOf(NameSource.Unicode)).named("thumbs_up")?.text)
+        assertNull(EmojiIndex.of(setOf(NameSource.GitHub)).named("thinking_face"))
+        assertEquals("🙂", EmojiIndex.of(setOf(NameSource.Discord)).named("slight_smile")?.text)
+        // GitHub's own meaning stands beside every other source.
+        val github = EmojiIndex.of(setOf(NameSource.GitHub))
+        val all = EmojiIndex.of(NameSource.entries.toSet())
+        for (each in github.emoji) for (code in each.shortcodes) assertEquals(each.text, all.named(code)?.text, code)
+        assertEquals(1870, EmojiIndex.of(emptySet()).emoji.size)
+    }
+
+    @Test
+    fun thePickerFindsInsideWordsToo() {
+        assertTrue(index.find("mile", 96).any { it.text == "😄" })
+        assertEquals("🎉", index.find(":tada:", 96).first().text)
+        assertTrue(index.find("heart eyes", 96).first().text == "😍")
+    }
+
+    @Test
+    fun tonesFollowTheFirstCharacter() {
+        assertEquals("✌🏿", index.named("v")!!.toned(SkinTone.Dark))
+        assertEquals("👩🏻‍💻", index.named("woman_technologist")!!.toned(SkinTone.Light))
+        assertEquals("🎉", index.named("tada")!!.toned(SkinTone.Light))
+    }
+
+    @Test
+    fun recentsAreFilledUpWithTheMostUsed() {
+        val recents = Recents(listOf("🐛", "no emoji"))
+        recents.add(index.named("tada")!!)
+        val shown = recents.of(index).map { it.text }
+        assertEquals(16, shown.size)
+        assertEquals(listOf("🎉", "🐛", "😂"), shown.take(3))
+        assertEquals(shown.distinct(), shown)
+    }
 }

@@ -127,4 +127,72 @@ class SessionTest {
         session.backspace()
         assertNotNull(session.suggestions)
     }
+
+    @Test
+    fun restoresWhatWasTyped() {
+        type(":smi")
+        session.accept()
+        assertTrue(session.restorable)
+        assertEquals(Completion(1, ":smi"), session.restore())
+        assertNull(session.suggestions)
+        assertFalse(session.restorable)
+        type("l")
+        assertEquals("smil", session.suggestions?.query)
+        session.cancel()
+        type(":smile:")
+        assertEquals(Completion(1, ":smile:"), session.restore())
+        type(" :flag_gb:")
+        // Two characters that show as one: taken away whole.
+        assertEquals(Completion(0, ":flag_gb:", eraseCluster = true), session.restore())
+    }
+
+    @Test
+    fun nothingIsRestoredOnceMoreIsTyped() {
+        for (then in listOf<() -> Unit>({ session.type('x') }, session::backspace, session::cancel)) {
+            type(" :smile:")
+            then()
+            assertNull(session.restore())
+        }
+    }
+
+    @Test
+    fun smileysAreReplacedAtTheSpaceAfterThemWhereAskedFor() {
+        assertNull(type("hi :) "))
+        session.replacesSmileys = true
+        assertEquals(Completion(3, "🙂 "), type("hi :) "))
+        assertEquals(Completion(2, ":) "), session.restore())
+        assertEquals(Completion(3, "❤️ "), type("I <3 "))
+        assertEquals(Completion(1, "<3 ", eraseCluster = true), session.restore())
+        for (text in listOf("f(x:) ", "::) ", ":)) ", "a<3 ", "C:/ ", "http:/ ")) {
+            session.cancel()
+            assertNull(type(text), text)
+        }
+        // A smiley and a shortcode may start alike.
+        session.cancel()
+        type(" :p")
+        type("i")
+        assertNotNull(session.suggestions)
+    }
+
+    @Test
+    fun putsInTheToneAndTheOwnShortcuts() {
+        session.tone = SkinTone.Medium
+        assertEquals("👍🏽", type(":+1:")?.text)
+        assertEquals("😄", type(" :smile:")?.text)
+        session.index = EmojiIndex.of(setOf(NameSource.GitHub), listOf(OwnShortcut("shrug", "¯\\_(ツ)_/¯")))
+        assertEquals("¯\\_(ツ)_/¯", type(" :shrug:")?.text)
+        assertEquals(Completion(9, ":shrug:"), session.restore())
+        type(" :sh")
+        assertEquals("shrug", session.suggestions?.items?.first()?.shortcode)
+    }
+
+    @Test
+    fun switchedOffPartsDoNothing() {
+        session.suggests = false
+        type(":smi")
+        assertNull(session.suggestions)
+        assertEquals("😄", type("le:")?.text)
+        session.finishes = false
+        assertNull(type(" :smile:"))
+    }
 }
