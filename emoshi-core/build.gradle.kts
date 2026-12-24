@@ -1,5 +1,6 @@
 // Shortcodes, their search and the ":" matcher: no interface and no system calls.
 plugins { kotlin("multiplatform") }
+publishToIsycat("emoshi core", "Emoji by their :shortcodes:, for a picker or a text field of any app")
 
 val shortcodeSource by tasks.registering(ShortcodeSource::class) {
     table.set(layout.projectDirectory.file("data/shortcodes.tsv"))

@@ -2,12 +2,13 @@ package com.isycat.emoshi.picker
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,9 +19,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -28,30 +26,31 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.isycat.emoshi.Look
+import com.isycat.emoshi.SkinTone
 import com.isycat.emoshi.Suggestion
 import com.isycat.emoshi.Suggestions
 
 /** The suggestions' measures, which a window of their own takes its size from. */
 object SuggestionListSize {
-    val width = 224.dp
-    internal val row = 36.dp
-    internal val padding = 4.dp
+    fun of(look: Look, items: Int) = when (look) {
+        Look.Ditto -> DpSize(224.dp, 36.dp * items + 8.dp)
+        Look.Windows -> DpSize(216.dp, 33.dp * items + 6.dp)
+    }
 
-    /** How far the shadow reaches round the list, which a window of its own leaves room for. */
-    val shadow = PaddingValues(start = 28.dp, top = 20.dp, end = 28.dp, bottom = 36.dp)
-
-    fun of(items: Int) = DpSize(width, row * items + padding * 2)
+    /** From the list's corner to where the menu asked of it opens. */
+    val menuAt = DpOffset(120.dp, 24.dp)
 }
 
 /**
  * The emoji offered while a shortcode is typed. [onSelect] runs as the pointer moves onto an item, [onPick] as one is
- * pressed: pressed, not clicked, so the text field never sees its focus asked for.
+ * pressed: pressed, not clicked, so the text field never sees its focus asked for. [onMenu] runs at a press of the
+ * pointer's other button.
  */
 @Composable
 fun SuggestionList(
@@ -60,63 +59,89 @@ fun SuggestionList(
     onPick: (Int) -> Unit,
     modifier: Modifier = Modifier,
     style: PickerStyle = PickerStyle.Ditto,
+    tone: SkinTone = SkinTone.Default,
+    framed: Boolean = true,
+    onMenu: () -> Unit = {},
 ) {
-    val corner = RoundedCornerShape(style.panelCorner)
+    val windows = style.windows
     Column(
         modifier
-            .dropShadow(corner, ListShadow)
-            .background(style.panel, corner)
-            .width(SuggestionListSize.width)
-            .padding(SuggestionListSize.padding),
+            .panel(style, if (windows) 8.dp else 16.dp, framed)
+            .width(SuggestionListSize.of(style.look, 0).width)
+            .padding(if (windows) 3.dp else 4.dp),
     ) {
         suggestions.items.forEachIndexed { index, item ->
-            SuggestionRow(item, index == suggestions.selected, { onSelect(index) }, { onPick(index) }, style)
+            SuggestionRow(item, index == suggestions.selected, { onSelect(index) }, { onPick(index) }, onMenu, style, tone)
         }
     }
 }
 
-private val ListShadow = Shadow(radius = 28.dp, color = Color.Black, offset = DpOffset(0.dp, 8.dp), alpha = 0.5f)
-
 @Composable
-private fun SuggestionRow(item: Suggestion, selected: Boolean, onSelect: () -> Unit, onPick: () -> Unit, style: PickerStyle) {
+private fun SuggestionRow(
+    item: Suggestion,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    onPick: () -> Unit,
+    onMenu: () -> Unit,
+    style: PickerStyle,
+    tone: SkinTone,
+) {
+    val windows = style.windows
     val select by rememberUpdatedState(onSelect)
     val pick by rememberUpdatedState(onPick)
-    val text = TextStyle(color = style.text, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.1.sp, fontFamily = style.textFont)
-    Row(
+    val menu by rememberUpdatedState(onMenu)
+    val text = TextStyle(
+        color = style.text, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = if (windows) 0.sp else .1.sp, fontFamily = style.textFont,
+    )
+    Box(
         Modifier
             .fillMaxWidth()
-            .height(SuggestionListSize.row)
-            .clip(RoundedCornerShape(style.rowCorner))
-            .then(if (selected) Modifier.background(style.selected) else Modifier)
+            .height(if (windows) 33.dp else 36.dp)
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent()
                         when (event.type) {
                             PointerEventType.Move -> select()
-                            PointerEventType.Press -> if (!event.buttons.isSecondaryPressed) pick()
+                            PointerEventType.Press -> if (event.buttons.isSecondaryPressed) menu() else pick()
                         }
                     }
                 }
             }
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(if (windows) ROW_MARGIN else 0.dp)
+            .clip(RoundedCornerShape(if (windows) 4.dp else 12.dp))
+            .then(if (selected) Modifier.background(style.selected) else Modifier),
+        contentAlignment = Alignment.CenterStart,
     ) {
-        BasicText(
-            item.emoji.text,
-            // A 20 dp square, which emoji fonts fill at 16 sp or a little over.
-            Modifier.width(20.dp).wrapContentWidth(unbounded = true),
-            TextStyle(color = style.text, fontSize = 16.sp, lineHeight = 20.sp, fontFamily = if (item.emoji.isPlaceFlag) style.flagFont else style.emojiFont),
-            softWrap = false,
-            maxLines = 1,
-        )
-        BasicText(item.label(style), Modifier.weight(1f), text, overflow = TextOverflow.Ellipsis, maxLines = 1)
+        if (selected && windows) Box(Modifier.size(3.dp, 16.dp).background(style.accent, RoundedCornerShape(1.5.dp)))
+        Row(
+            Modifier.padding(horizontal = if (windows) 11.dp else 12.dp).padding(bottom = if (windows) 1.dp else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val side = if (windows) 18 else 20
+            // Words of the person's own have no picture: they follow their name, as far as there is room.
+            val words = item.emoji.group == null && item.emoji.text.length > LONGEST_PICTURE
+            if (!words) EmojiPicture(item.emoji, tone, side, style, Modifier.width(side.dp).wrapContentWidth(unbounded = true))
+            BasicText(item.label(style), Modifier.weight(1f, fill = !words), text, overflow = TextOverflow.Ellipsis, maxLines = 1)
+            if (words) {
+                BasicText(
+                    item.emoji.text.replace('\n', ' '), Modifier.weight(1f), text.copy(color = style.quietText),
+                    overflow = TextOverflow.Ellipsis, maxLines = 1,
+                )
+            }
+        }
     }
 }
+
+/** The room round each of Windows' rows, half of what stands between two and beside them. */
+private val ROW_MARGIN = 2.dp
+
+/** The longest emoji are not much longer than this many characters; words soon are. */
+private const val LONGEST_PICTURE = 2
 
 /** The shortcode, what was typed of it picked out. */
 private fun Suggestion.label(style: PickerStyle): AnnotatedString = buildAnnotatedString {
     append(shortcode)
-    if (!match.isEmpty()) addStyle(SpanStyle(color = style.match, fontWeight = FontWeight.Medium), match.first, match.last + 1)
+    if (!match.isEmpty()) addStyle(SpanStyle(color = style.match, fontWeight = style.strong), match.first, match.last + 1)
 }

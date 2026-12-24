@@ -1,13 +1,16 @@
 package = windowsextra
-linkerOpts = -lpsapi -loleacc -lole32 -luuid
+linkerOpts = -lpsapi -loleacc -lole32 -loleaut32 -luuid -lversion
 ---
-// What Kotlin/Native's platform.windows leaves out: a process's memory, and the caret as programs tell screen readers.
+// What Kotlin/Native's platform.windows leaves out: a process's memory, what programs tell screen readers, their names,
+// and Windows' acrylic.
 #define COBJMACROS
 #define CINTERFACE
 #include <windows.h>
 #include <ole2.h>
 #include <oleacc.h>
 #include <psapi.h>
+#include <stdlib.h>
+#include <wchar.h>
 
 static unsigned long long private_bytes(void) {
     PROCESS_MEMORY_COUNTERS_EX counters;
@@ -29,4 +32,92 @@ static int accessible_caret(void *window, int *place) {
     if (told != S_OK || height <= 0) return 0;
     place[0] = left; place[1] = top; place[2] = width; place[3] = height;
     return 1;
+}
+
+// The text of the first text field with any under node, not looking into web pages; 0 where there is none.
+static int field_under(IAccessible *node, int depth, int *left, wchar_t *text, int size) {
+    VARIANT self = {0}, role = {0}, state = {0}, *children;
+    long count = 0, got = 0;
+    int found = 0;
+    if (depth == 0 || --*left < 0) return 0;
+    self.vt = VT_I4;
+    self.lVal = CHILDID_SELF;
+    if (FAILED(node->lpVtbl->get_accRole(node, self, &role)) || role.vt != VT_I4 || role.lVal == ROLE_SYSTEM_DOCUMENT) return 0;
+    if (SUCCEEDED(node->lpVtbl->get_accState(node, self, &state)) && state.vt == VT_I4 && state.lVal & STATE_SYSTEM_INVISIBLE) return 0;
+    if (role.lVal == ROLE_SYSTEM_TEXT) {
+        BSTR value = NULL;
+        if (SUCCEEDED(node->lpVtbl->get_accValue(node, self, &value)) && value && *value) {
+            lstrcpynW(text, value, size);
+            found = 1;
+        }
+        SysFreeString(value);
+        return found;
+    }
+    if (FAILED(node->lpVtbl->get_accChildCount(node, &count)) || count <= 0) return 0;
+    if (count > 200) count = 200;
+    children = (VARIANT *)calloc(count, sizeof *children);
+    if (!children) return 0;
+    if (SUCCEEDED(AccessibleChildren(node, 0, count, children, &got))) {
+        for (long at = 0; at < got; at++) {
+            IAccessible *child = NULL;
+            if (!found && children[at].vt == VT_DISPATCH && children[at].pdispVal &&
+                SUCCEEDED(children[at].pdispVal->lpVtbl->QueryInterface(children[at].pdispVal, &IID_IAccessible, (void **)&child)) && child) {
+                found = field_under(child, depth - 1, left, text, size);
+                child->lpVtbl->Release(child);
+            }
+            VariantClear(&children[at]);
+        }
+    }
+    free(children);
+    return found;
+}
+
+// What the address bar of a browser's window (an HWND) shows; 0 where it tells none.
+static int address_bar(void *window, wchar_t *text, int size) {
+    IAccessible *root = NULL;
+    int left = 600, found;
+    if (FAILED(AccessibleObjectFromWindow((HWND)window, (DWORD)OBJID_CLIENT, &IID_IAccessible, (void **)&root)) || !root) return 0;
+    found = field_under(root, 16, &left, text, size);
+    root->lpVtbl->Release(root);
+    return found;
+}
+
+// A program's name as its file describes it, "Google Chrome"; 0 where it does not.
+static int file_description(const wchar_t *path, wchar_t *text, int size) {
+    DWORD unused, length = GetFileVersionInfoSizeW(path, &unused);
+    void *info = length ? malloc(length) : NULL;
+    struct { WORD language, codepage; } *translation;
+    wchar_t *value, name[64];
+    UINT bytes = 0;
+    int found = 0;
+    if (info && GetFileVersionInfoW(path, 0, length, info) &&
+        VerQueryValueW(info, L"\\VarFileInfo\\Translation", (void **)&translation, &bytes) && bytes >= sizeof *translation) {
+        wsprintfW(name, L"\\StringFileInfo\\%04x%04x\\FileDescription", translation->language, translation->codepage);
+        if (VerQueryValueW(info, name, (void **)&value, &bytes) && bytes > 1) {
+            lstrcpynW(text, value, size);
+            found = *text != 0;
+        }
+    }
+    free(info);
+    return found;
+}
+
+// Whether the text field with the focus hides what is typed into it.
+static int hides_typing(void) {
+    GUITHREADINFO info;
+    wchar_t name[64];
+    info.cbSize = sizeof info;
+    if (!GetGUIThreadInfo(GetWindowThreadProcessId(GetForegroundWindow(), NULL), &info) || !info.hwndFocus) return 0;
+    if (!GetClassNameW(info.hwndFocus, name, 64)) return 0;
+    CharLowerW(name);
+    return wcsstr(name, L"edit") != NULL && GetWindowLongW(info.hwndFocus, GWL_STYLE) & ES_PASSWORD;
+}
+
+// Windows' acrylic behind a window (an HWND) in tint (0xAABBGGRR), or none for 0. Kept while the window is inactive,
+// which the documented backdrops are not. 0 where Windows has none.
+static int acrylic(void *window, unsigned tint) {
+    struct { int state, flags; unsigned color; int animation; } accent = { tint ? 4 : 0, 2, tint, 0 };
+    struct { int attribute; void *data; SIZE_T size; } change = { 19, &accent, sizeof accent };
+    BOOL (WINAPI *set)(HWND, void *) = (BOOL (WINAPI *)(HWND, void *))(void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "SetWindowCompositionAttribute");
+    return set && set((HWND)window, &change);
 }

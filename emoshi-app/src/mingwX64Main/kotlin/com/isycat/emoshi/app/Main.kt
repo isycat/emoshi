@@ -14,10 +14,8 @@ fun main() {
     CreateMutexW(null, 0, "Local\\com.isycat.emoshi")
     if (GetLastError() == ERROR_ALREADY_EXISTS.toUInt()) return
     // The caret as programs tell screen readers comes over COM.
-    CoInitializeEx(null, COINIT_APARTMENTTHREADED.toUInt())
+    CoInitializeEx(null, COINIT_APARTMENTTHREADED)
     val report = Report()
-    val popup = Popup(report)
-    popup.open()
-    KeyThread.start(popup, report)
+    KeyThread.start(Emoshi(report), report)
     runWindows()
 }

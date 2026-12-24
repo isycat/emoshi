@@ -74,4 +74,12 @@ class SettingsTest {
         assertEquals("localhost.test", Where.hostOf("http://localhost.test:8080/"))
         for (none in listOf("", "cats and dogs", "chrome://settings", "cats", "about:blank")) assertNull(Where.hostOf(none), none)
     }
+
+    @Test
+    fun aBrowsersTitleNamesItsSite() {
+        assertEquals("slack.com", Where.siteTitled("general (Channel) - Acme - Slack — Mozilla Firefox"))
+        assertEquals("discord.com", Where.siteTitled("(3) Discord | #general | Acme — Mozilla Firefox"))
+        assertEquals("youtube.com", Where.siteTitled("(12) A talk about Slack - YouTube — Mozilla Firefox"))
+        assertEquals(null, Where.siteTitled("Slack is down, again — Mozilla Firefox"))
+    }
 }

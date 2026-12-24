@@ -5,7 +5,9 @@ package com.isycat.emoshi.app
 import com.isycat.emoshi.Completion
 import com.isycat.emoshi.EmojiIndex
 import com.isycat.emoshi.Session
+import com.isycat.emoshi.Settings
 import com.isycat.emoshi.Suggestions
+import com.isycat.emoshi.Where
 import kotlin.concurrent.Volatile
 import kotlin.native.concurrent.ObsoleteWorkersApi
 import kotlin.native.concurrent.Worker
@@ -25,61 +27,124 @@ import kotlinx.cinterop.set
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toCPointer
-import kotlinx.cinterop.toKStringFromUtf16
 import kotlinx.cinterop.value
 import kotlinx.cinterop.wcstr
 import platform.windows.*
+import windowsextra.hides_typing
 
 /**
  * Follows the keyboard, on a thread of its own. Typing is read as raw input, which Windows hands over after the fact, so
- * emoshi can never hold a key up. Only while the picker is open does it hook the keyboard, to take the arrows, Enter,
- * Tab and Escape.
+ * emoshi can never hold a key up. Only while it has a use for a key itself does it hook the keyboard: for the arrows,
+ * Enter, Tab and Escape while it offers emoji, for all of them while the full picker is open, and for the Backspace that
+ * may follow an emoji it put in.
  */
 internal object KeyThread {
-    private lateinit var popup: Popup
+    /** What the person chose, and the emoji's names by it. */
+    class Config(val settings: Settings, val index: EmojiIndex)
+
+    private lateinit var app: Emoshi
     private lateinit var report: Report
+    private lateinit var tray: Tray
 
     /** The thread's window, which raw input, the tray icon and other threads' messages come to. */
     @Volatile
     private var window: HWND? = null
 
-    private val session = Session(EmojiIndex.standard)
+    // Handed over by other threads, each with a message that says so.
+    @Volatile
+    private lateinit var config: Config
+
+    @Volatile
+    private var answered: Place? = null
+
+    @Volatile
+    private var asker: ((String?) -> Unit)? = null
+
+    /** Where the person types, as far as known. */
+    @Volatile
+    var place: Place? = null
+        private set
+
+    private lateinit var session: Session
+    private lateinit var settings: Settings
+    private var front: HWND? = null
+
+    /** Whether emoshi works where the person types; null until that is found out. */
+    private var works: Boolean? = null
     private var published: Suggestions? = null
+    private var pickerOpen = false
+    private var menuOpen = false
+    private var paused = false
+    private var hotkey: KeyCombination? = null
+
+    /** Told the keys pressed next, for the preferences. */
+    private var asking: ((String?) -> Unit)? = null
     private var hook: HHOOK? = null
 
-    /** The key taken and still held down: its repeats and its release are taken too. */
-    private var held = 0
+    /** The keys taken and still held down: their repeats and their releases are taken too. */
+    private val held = BooleanArray(256)
+    private var heldCount = 0
+
+    /** When each was last heard of. */
+    private val heldAt = LongArray(256)
+
+    /** Whether the hook is being answered, which is no time to take it away. */
+    private var answering = false
     private var followingMouse = false
     private var pointerAtOpening = 0L
-
-    /** Whether the program in front has emoji of its own. */
-    private var dodging = false
     private val raw = nativeHeap.alloc<RAWINPUT>()
     private val rawSize = nativeHeap.alloc<UIntVar>()
     private val keyStates = nativeHeap.allocArray<UByteVar>(256)
     private val characters = nativeHeap.allocArray<UShortVar>(8)
     private var trayCreated = 0u
-    private var paused = false
 
-    fun start(popup: Popup, report: Report) {
-        this.popup = popup
+    fun start(app: Emoshi, report: Report) {
+        this.app = app
         this.report = report
+        config = app.config
+        Places.start()
         Worker.start(name = "emoshi keys").executeAfter { run() }
     }
 
-    /** From the picker, on any thread: the pointer moved onto [item]. */
+    // From the other threads.
+
+    /** The pointer moved onto [item] of the suggestions. */
     fun select(item: Int) = post(SELECT, item)
 
-    /** From the picker, on any thread: [item] was pressed. */
+    /** [item] of the suggestions was pressed. */
     fun pick(item: Int) = post(PICK, item)
 
-    private fun post(message: Int, item: Int) {
+    /** A menu was chosen from: it is closed, and nothing is offered any more for what was typed. */
+    fun menuChosen() = post(CHOSEN)
+    fun pickerClosed() = post(PICKER_CLOSED)
+    fun menuOpened() = post(MENU_OPENED)
+    fun pause(on: Boolean) = post(PAUSE, if (on) 1 else 0)
+    fun quit() = post(QUIT)
+
+    fun configure(config: Config) {
+        this.config = config
+        post(CONFIGURE)
+    }
+
+    fun answer(place: Place) {
+        answered = place
+        post(PLACE)
+    }
+
+    /** Tells [answer] the next keys pressed together, or null for Escape; without one, stops waiting for them. */
+    fun askKeys(answer: ((String?) -> Unit)?) {
+        asker = answer
+        post(ASK_KEYS)
+    }
+
+    private fun post(message: Int, item: Int = 0) {
         PostMessageW(window, message.toUInt(), item.toULong(), 0)
     }
 
     private fun run() = memScoped {
-        // The table is read and searched once before the first key needs it.
-        EmojiIndex.standard.search("sm", 1)
+        session = Session(config.index)
+        // The names are searched once before the first key needs them.
+        config.index.search("sm", 1)
         trayCreated = RegisterWindowMessageW("TaskbarCreated")
         val instance = GetModuleHandleW(null)
         val windowClass = alloc<WNDCLASSEXW>()
@@ -89,23 +154,26 @@ internal object KeyThread {
         windowClass.lpszClassName = CLASS_NAME.wcstr.ptr
         RegisterClassExW(windowClass.ptr)
         window = CreateWindowExW(WS_EX_TOOLWINDOW.toUInt(), CLASS_NAME, "emoshi", WS_POPUP, 0, 0, 0, 0, null, null, instance, null)
+        tray = Tray(window, TRAY)
+        tray.show(paused = false)
         follow(KEYBOARD, true)
         SetWinEventHook(
             EVENT_SYSTEM_FOREGROUND.toUInt(), EVENT_SYSTEM_FOREGROUND.toUInt(), null, staticCFunction(::foregroundChanged),
             0u, 0u, WINEVENT_OUTOFCONTEXT.toUInt(),
         )
-        foreground(GetForegroundWindow())
-        tray(NIM_ADD)
+        front = GetForegroundWindow()
+        takeConfig()
         val message = alloc<MSG>()
         while (GetMessageW(message.ptr, null, 0u, 0u) > 0) DispatchMessageW(message.ptr)
-        tray(NIM_DELETE)
+        tray.remove()
         hook?.let(::UnhookWindowsHookEx)
-        onMain { popup.close() }
+        onMain { app.quit() }
     }
 
     fun handle(message: Int, wParam: WPARAM, lParam: LPARAM): Boolean {
         when (message) {
             WM_INPUT -> rawInput(lParam)
+            WM_HOTKEY -> togglePicker()
             // The picker opening under a pointer at rest is no choice of the person's.
             SELECT -> if (pointer() != pointerAtOpening) {
                 session.select(wParam.toInt())
@@ -115,18 +183,90 @@ internal object KeyThread {
                 session.select(wParam.toInt())
                 complete(session.accept())
             }
-            UNHOOK -> if (session.suggestions == null && held == 0) unhook()
-            TRAY -> if (lParam.toInt() == WM_RBUTTONUP || lParam.toInt() == WM_LBUTTONUP) menu()
-            // The taskbar started again, without the icons it had.
-            else -> if (trayCreated != 0u && message.toUInt() == trayCreated) tray(NIM_ADD) else return false
+            CHOSEN -> {
+                menuOpen = false
+                cancel(micros())
+            }
+            PICKER_CLOSED -> {
+                pickerOpen = false
+                settle()
+            }
+            MENU_OPENED -> {
+                menuOpen = true
+                settle()
+            }
+            SETTLE -> settle()
+            CONFIGURE -> takeConfig()
+            PLACE -> answered?.let(::take)
+            ASK_KEYS -> {
+                asking = asker
+                settle()
+            }
+            PAUSE -> pauseNow(wParam.toInt() != 0)
+            QUIT -> PostQuitMessage(0)
+            TRAY -> if (lParam.toInt() == WM_RBUTTONUP || lParam.toInt() == WM_LBUTTONUP) paused.let { onMain { app.openTrayMenu(it) } }
+            else -> if (trayCreated != 0u && message.toUInt() == trayCreated) tray.showAgain() else return false
         }
         return true
     }
 
+    private fun takeConfig() {
+        val keysBefore = if (hotkey == null) null else settings.keys
+        settings = config.settings
+        session.index = config.index
+        session.suggests = settings.suggests
+        session.finishes = settings.finishes
+        session.replacesSmileys = settings.replacesSmileys
+        session.tone = settings.tone
+        if (settings.keys != keysBefore) registerKeys()
+        findPlace()
+        cancel(micros())
+    }
+
+    /** Has Windows tell of the keys that open the picker, unless paused. */
+    private fun registerKeys() {
+        hotkey?.let { UnregisterHotKey(window, PICKER_KEYS) }
+        hotkey = null
+        if (paused) return
+        val keys = KeyCombination.parse(settings.keys)
+        val got = keys != null && RegisterHotKey(window, PICKER_KEYS, (keys.modifiers or MOD_NOREPEAT).toUInt(), keys.key.toUInt()) != 0
+        if (got) hotkey = keys
+        onMain { app.keysTaken = !got }
+    }
+
+    /** Paused, emoshi is told of no key at all. */
+    private fun pauseNow(on: Boolean) {
+        paused = on
+        cancel(micros())
+        closePicker()
+        follow(KEYBOARD, !on)
+        registerKeys()
+        settle()
+        tray.show(on)
+    }
+
     /** The program in front changed, to [front]. */
     fun foreground(front: HWND?) {
-        dodging = program(front)?.lowercase() in PROGRAMS_WITH_EMOJI
-        session.cancel()
+        this.front = front
+        for (key in held.indices) if (held[key]) letGo(key)
+        if (menuOpen) closeMenu()
+        if (pickerOpen) closePicker()
+        asking?.let { answer -> onMain { answer(null) } }
+        asking = null
+        findPlace()
+        cancel(micros())
+    }
+
+    /** Until the answer comes nothing is offered. */
+    private fun findPlace() {
+        works = null
+        Places.ask(front, settings.where)
+    }
+
+    private fun take(place: Place) {
+        if (place.window != front) return
+        this.place = place
+        works = settings.where.worksIn(place.program, place.site)
         publish(micros())
     }
 
@@ -136,21 +276,39 @@ internal object KeyThread {
         val read = GetRawInputData(lParam.toCPointer(), RID_INPUT.toUInt(), raw.ptr, rawSize.ptr, sizeOf<RAWINPUTHEADER>().toUInt())
         if (read == UInt.MAX_VALUE) return
         if (raw.header.dwType == RIM_TYPEMOUSE.toUInt()) {
-            if (raw.data.mouse.usButtonFlags.toInt() and MOUSE_PRESSES != 0 && !overPopup()) {
-                session.cancel()
-                publish(start)
-            }
+            if (raw.data.mouse.usButtonFlags.toInt() and MOUSE_PRESSES != 0) pressed(start)
             return
         }
         val key = raw.data.keyboard
-        if (key.Flags.toInt() and RI_KEY_BREAK != 0 || key.ExtraInformation.toULong() == OWN_KEYS || dodging) return
+        if (key.Flags.toInt() and RI_KEY_BREAK != 0 || key.ExtraInformation.toULong() == OWN_KEYS) return
+        // Off in this program, whatever it shows.
+        if (works == false && !inBrowser()) return
         typed(key.VKey.toInt(), key.MakeCode.toUInt(), start)
         report.typing.record(micros() - start)
     }
 
+    /** A button of the mouse was pressed: anywhere but on emoshi's own, it moves the caret. */
+    private fun pressed(at: Long) = memScoped {
+        val point = alloc<POINT>()
+        GetCursorPos(point.ptr)
+        if (menuOpen) {
+            if (app.menuHolds(point.x, point.y)) return@memScoped
+            closeMenu()
+        }
+        if (app.pickerHolds(point.x, point.y)) return@memScoped
+        if (pickerOpen) closePicker()
+        cancel(at)
+    }
+
+    private fun cancel(at: Long) {
+        session.cancel()
+        publish(at)
+    }
+
     private fun typed(key: Int, scanCode: UInt, at: Long) {
         // The hook answers these, before or after they come here.
-        if (key == held || session.suggestions != null && takes(key)) return
+        if (key !in held.indices || isHeld(key) || pickerOpen || asking != null || published != null && takes(key)) return
+        if (key == VK_BACK && hook != null && restores()) return
         when (key) {
             VK_SHIFT, VK_CONTROL, VK_MENU, VK_CAPITAL, VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU, NO_KEY -> return
             VK_BACK -> if (down(VK_CONTROL)) session.cancel() else session.backspace()
@@ -160,18 +318,30 @@ internal object KeyThread {
                     complete(it)
                     return
                 }
-                if (char == ':' && session.active) onMain { popup.startHere() }
+                if (char == ':' && session.active) shortcodeStarts()
             }
         }
         publish(at)
     }
+
+    private fun shortcodeStarts() {
+        // What is typed into a password's field is not to be shown.
+        if (hides_typing() != 0) return session.cancel()
+        onMain { app.typingStarts() }
+        // The browser may show another site by now.
+        if (inBrowser() && settings.where.asksForSite()) findPlace()
+    }
+
+    private fun inBrowser() = place?.program?.file?.lowercase() in Where.BROWSERS
 
     /** The character [key] types in the program in front; null where it types none (an arrow, a shortcut, an accent alone). */
     private fun character(key: Int, scanCode: UInt): Char? {
         val control = down(VK_CONTROL)
         val alt = down(VK_MENU)
         if (control != alt || down(VK_LWIN) || down(VK_RWIN)) return null
-        for ((each, on) in listOf(VK_SHIFT to down(VK_SHIFT), VK_CONTROL to control, VK_MENU to alt)) keyStates[each] = if (on) 0x80u else 0u
+        keyStates[VK_SHIFT] = pressedState(down(VK_SHIFT))
+        keyStates[VK_CONTROL] = pressedState(control)
+        keyStates[VK_MENU] = pressedState(alt)
         val layout = GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), null))
         // Windows 10's flag 4: the keyboard's own state stays, so an accent the person has begun is not lost.
         val count = ToUnicodeEx(key.toUInt(), scanCode, keyStates, characters, 8, 4u, layout)
@@ -179,34 +349,78 @@ internal object KeyThread {
         return if (count == 1 && char >= ' ') char else null
     }
 
+    private fun pressedState(down: Boolean): UByte = if (down) 0x80u else 0u
+
     /** Tells the picker what changed since it was last told. */
     private fun publish(at: Long) {
-        val now = session.suggestions
-        if (session.active != followingMouse) {
-            followingMouse = session.active
-            follow(MOUSE, followingMouse)
+        val now = if (works == true) session.suggestions else null
+        if (now !== published) {
+            if (published == null) pointerAtOpening = pointer()
+            published = now
+            if (now == null) {
+                if (menuOpen) closeMenu()
+                onMain { app.hide() }
+            } else {
+                onMain { app.show(now, at) }
+            }
         }
-        if (now === published) return
-        if (published == null) pointerAtOpening = pointer()
-        published = now
-        if (now == null) {
-            if (held == 0) unhook()
-            onMain { popup.hide() }
-        } else {
-            if (hook == null) hook = SetWindowsHookExW(WH_KEYBOARD_LL, staticCFunction(::hookedKey), GetModuleHandleW(null), 0u)
-            onMain { popup.show(now, at) }
-        }
+        settle()
     }
 
     private fun complete(completion: Completion?) {
+        // Where emoshi does not work, or it is not known yet whether it does, what was typed stays.
+        if (works != true) return cancel(micros())
         publish(micros())
-        if (completion != null) onMain { insert(completion) }
+        if (completion != null) onMain { app.complete(completion) }
     }
 
-    /** A key on its way to the program in front; whether the picker takes it. */
+    private fun restores() = works == true && session.restorable && !withModifier()
+
+    /** Follows the mouse and hooks the keyboard for as long as there is a use for them. */
+    private fun settle() {
+        val mouse = session.active || session.restorable || pickerOpen || menuOpen
+        if (mouse != followingMouse) {
+            followingMouse = mouse
+            follow(MOUSE, mouse)
+        }
+        val keys = published != null || works == true && session.restorable || pickerOpen || menuOpen || asking != null ||
+            settings.takesWinPeriod && !paused || heldCount > 0
+        if (keys && hook == null) {
+            hook = SetWindowsHookExW(WH_KEYBOARD_LL, staticCFunction(::hookedKey), GetModuleHandleW(null), 0u)
+        } else if (!keys && !answering) {
+            hook?.let(::UnhookWindowsHookEx)
+            hook = null
+        }
+    }
+
+    private fun togglePicker() {
+        if (pickerOpen) return closePicker()
+        if (menuOpen) closeMenu()
+        cancel(micros())
+        pickerOpen = true
+        settle()
+        val at = micros()
+        onMain { app.openPicker(at) }
+    }
+
+    private fun closePicker() {
+        pickerOpen = false
+        settle()
+        onMain { app.hidePicker() }
+    }
+
+    private fun closeMenu() {
+        menuOpen = false
+        settle()
+        onMain { app.closeMenu() }
+    }
+
+    /** A key on its way to the program in front; whether emoshi takes it. */
     fun hooked(key: KBDLLHOOKSTRUCT): Boolean {
         val start = micros()
+        answering = true
         val takes = answer(key)
+        answering = false
         report.keys.record(micros() - start)
         return takes
     }
@@ -215,52 +429,136 @@ internal object KeyThread {
         val flags = key.flags.toInt()
         if (flags and LLKHF_INJECTED != 0 && key.dwExtraInfo == OWN_KEYS) return false
         val code = key.vkCode.toInt()
+        if (code !in held.indices) return false
         if (flags and LLKHF_UP != 0) {
-            if (code != held) return false
-            held = 0
-            post(UNHOOK, 0)
+            if (!held[code]) return false
+            letGo(code)
+            if (heldCount == 0) post(SETTLE)
             return true
         }
-        if (session.suggestions == null) {
-            // Closed by the key held: its repeats are not the program's.
-            if (code == held) return true
-            held = 0
-            post(UNHOOK, 0)
-            return false
+        if (code in MODIFIERS) return false
+        val takes = when {
+            asking != null -> asked(code)
+            menuOpen && code == VK_ESCAPE -> true.also { closeMenuSoon() }
+            settings.takesWinPeriod && !paused && code == VK_OEM_PERIOD && onlyWin() -> {
+                if (!isHeld(code)) {
+                    pressNothing()
+                    PostMessageW(window, WM_HOTKEY.toUInt(), 0u, 0)
+                }
+                true
+            }
+            pickerOpen -> pickerKey(code, key.scanCode)
+            // Closed by the key still held: its repeats are not the program's.
+            isHeld(code) && published == null -> true
+            published != null -> takes(code) && true.also { suggestionsKey(code) }
+            code == VK_BACK && restores() -> true.also { restore() }
+            else -> false
         }
-        if (!takes(code)) return false
-        held = code
+        if (takes) {
+            if (!held[code]) heldCount++
+            held[code] = true
+            heldAt[code] = micros()
+        }
+        if (menuOpen && code != VK_ESCAPE) closeMenuSoon()
+        return takes
+    }
+
+    /**
+     * Whether [key] was taken and is still held. Windows may keep a release to itself (as the screen locks): a key not
+     * heard of for longer than any repeats take to start is a new press.
+     */
+    private fun isHeld(key: Int): Boolean {
+        if (held[key] && micros() - heldAt[key] > LONGEST_REPEAT) letGo(key)
+        return held[key]
+    }
+
+    private fun letGo(key: Int) {
+        held[key] = false
+        heldCount--
+    }
+
+    private fun closeMenuSoon() {
+        menuOpen = false
+        post(SETTLE)
+        onMain { app.closeMenu() }
+    }
+
+    private fun suggestionsKey(code: Int) {
         when (code) {
             VK_UP -> session.move(-1)
             VK_DOWN -> session.move(1)
             VK_ESCAPE -> session.close()
-            else -> {
-                complete(session.accept())
-                return true
-            }
+            else -> return complete(session.accept())
         }
         publish(micros())
+    }
+
+    private fun restore() {
+        val typed = session.restore() ?: return
+        publish(micros())
+        onMain { app.type(typed) }
+    }
+
+    /** A key for the full picker; whether it takes it. */
+    private fun pickerKey(code: Int, scanCode: UInt): Boolean {
+        val picked = when (code) {
+            VK_UP -> PickerKey.Up
+            VK_DOWN -> PickerKey.Down
+            VK_LEFT -> PickerKey.Left
+            VK_RIGHT -> PickerKey.Right
+            VK_PRIOR -> PickerKey.PageUp
+            VK_NEXT -> PickerKey.PageDown
+            VK_TAB -> if (down(VK_SHIFT)) PickerKey.PreviousTab else PickerKey.NextTab
+            VK_RETURN -> PickerKey.Enter
+            VK_BACK -> PickerKey.Erase
+            VK_ESCAPE -> PickerKey.Escape
+            else -> null
+        }
+        val control = down(VK_CONTROL)
+        val alt = down(VK_MENU)
+        if (control != alt || onlyWin() || control && picked != null) {
+            // The picker's own keys close it as they come to Windows; any other shortcut is the program's.
+            if (code != hotkey?.key) {
+                pickerOpen = false
+                post(SETTLE)
+                onMain { app.hidePicker() }
+            }
+            return false
+        }
+        if (picked != null) {
+            onMain { app.press(picked) }
+            return true
+        }
+        val char = character(code, scanCode) ?: return false
+        onMain { app.typeInPicker(char) }
         return true
     }
 
+    /** A key pressed while the preferences ask which keys open the picker. */
+    private fun asked(code: Int): Boolean {
+        val answer = asking ?: return false
+        val modifiers = (if (down(VK_CONTROL)) MOD_CONTROL else 0) or (if (down(VK_MENU)) MOD_ALT else 0) or
+            (if (down(VK_SHIFT)) MOD_SHIFT else 0) or (if (down(VK_LWIN) || down(VK_RWIN)) MOD_WIN else 0)
+        val keys = KeyCombination(modifiers, code)
+        val escape = code == VK_ESCAPE && modifiers == 0
+        if (!escape && !keys.usable) return true
+        if (modifiers and MOD_WIN != 0) pressNothing()
+        asking = null
+        onMain { answer(if (escape) null else keys.toString()) }
+        return true
+    }
+
+    /** Whether the suggestions take [key]. */
     private fun takes(key: Int) = when (key) {
-        VK_UP, VK_DOWN, VK_RETURN, VK_TAB, VK_ESCAPE ->
-            !down(VK_CONTROL) && !down(VK_MENU) && !down(VK_SHIFT) && !down(VK_LWIN) && !down(VK_RWIN)
+        VK_UP, VK_DOWN, VK_RETURN, VK_TAB, VK_ESCAPE -> !withModifier()
         else -> false
     }
 
-    private fun unhook() {
-        hook?.let(::UnhookWindowsHookEx)
-        hook = null
-    }
+    private fun withModifier() = down(VK_CONTROL) || down(VK_MENU) || down(VK_SHIFT) || down(VK_LWIN) || down(VK_RWIN)
+
+    private fun onlyWin() = (down(VK_LWIN) || down(VK_RWIN)) && !down(VK_CONTROL) && !down(VK_MENU) && !down(VK_SHIFT)
 
     private fun down(key: Int) = GetAsyncKeyState(key).toInt() and 0x8000 != 0
-
-    private fun overPopup(): Boolean = memScoped {
-        val at = alloc<POINT>()
-        GetCursorPos(at.ptr)
-        WindowFromPoint(at.readValue()) == popup.handle && popup.listHolds(at.x, at.y)
-    }
 
     /** Where the pointer is, both coordinates in one number. */
     private fun pointer(): Long = memScoped {
@@ -279,80 +577,33 @@ internal object KeyThread {
         RegisterRawInputDevices(device.ptr, 1u, sizeOf<RAWINPUTDEVICE>().toUInt())
     }
 
-    /** The file name of [window]'s program. */
-    private fun program(window: HWND?): String? = memScoped {
-        val id = alloc<UIntVar>()
-        GetWindowThreadProcessId(window, id.ptr)
-        val process = OpenProcess(QUERY_LIMITED, 0, id.value) ?: return@memScoped null
-        val path = allocArray<UShortVar>(LONGEST_PATH)
-        val length = alloc<UIntVar>()
-        length.value = LONGEST_PATH.toUInt()
-        val named = QueryFullProcessImageNameW(process, 0u, path, length.ptr)
-        CloseHandle(process)
-        if (named == 0) null else path.toKStringFromUtf16().substringAfterLast('\\')
-    }
-
-    private fun tray(change: Int) = memScoped {
-        val icon = alloc<NOTIFYICONDATAW>()
-        icon.cbSize = sizeOf<NOTIFYICONDATAW>().toUInt()
-        icon.hWnd = window
-        icon.uID = 1u
-        icon.uFlags = (NIF_MESSAGE or NIF_ICON or NIF_TIP).toUInt()
-        icon.uCallbackMessage = TRAY.toUInt()
-        icon.hIcon = LoadIconW(null, IDI_APPLICATION)
-        "emoshi".forEachIndexed { at, char -> icon.szTip[at] = char.code.toUShort() }
-        icon.szTip["emoshi".length] = 0u
-        Shell_NotifyIconW(change.toUInt(), icon.ptr)
-    }
-
-    /** Paused, emoshi is told of no key at all. */
-    private fun pause(on: Boolean) {
-        paused = on
-        session.cancel()
-        publish(micros())
-        follow(KEYBOARD, !on)
-    }
-
-    private fun menu() = memScoped {
-        val menu = CreatePopupMenu()
-        AppendMenuW(menu, MF_STRING.toUInt(), PAUSE.toULong(), if (paused) "Resume" else "Pause")
-        AppendMenuW(menu, MF_STRING.toUInt(), TIMINGS.toULong(), "Timings")
-        AppendMenuW(menu, MF_STRING.toUInt(), QUIT.toULong(), "Quit")
-        val at = alloc<POINT>()
-        GetCursorPos(at.ptr)
-        // Else the menu stays open when the person clicks elsewhere.
-        SetForegroundWindow(window)
-        val chosen = TrackPopupMenu(menu, (TPM_RETURNCMD or TPM_NONOTIFY).toUInt(), at.x, at.y, 0, window, null)
-        DestroyMenu(menu)
-        when (chosen) {
-            PAUSE -> pause(!paused)
-            TIMINGS -> report.open()
-            QUIT -> PostQuitMessage(0)
-        }
-    }
-
-    /** Programs that offer emoji for shortcodes themselves. */
-    private val PROGRAMS_WITH_EMOJI = setOf(
-        "slack.exe", "discord.exe", "discordptb.exe", "discordcanary.exe", "ms-teams.exe", "teams.exe", "telegram.exe",
-        "whatsapp.exe", "element.exe", "signal.exe", "notion.exe", "zulip.exe", "mattermost.exe",
+    private val MODIFIERS = setOf(
+        VK_SHIFT, VK_CONTROL, VK_MENU, VK_CAPITAL, VK_LSHIFT, VK_RSHIFT, VK_LCONTROL, VK_RCONTROL, VK_LMENU, VK_RMENU, VK_LWIN, VK_RWIN,
     )
 
     private const val CLASS_NAME = "emoshi.keys"
     private const val KEYBOARD = 6
     private const val MOUSE = 2
+    private const val PICKER_KEYS = 1
+
+    /** In microseconds: Windows' slowest start of repeats is a second. */
+    private const val LONGEST_REPEAT = 1_500_000L
 
     /** Sent as part of another key's sequence. */
     private const val NO_KEY = 0xFF
     private const val MOUSE_PRESSES = RI_MOUSE_LEFT_BUTTON_DOWN or RI_MOUSE_RIGHT_BUTTON_DOWN or RI_MOUSE_MIDDLE_BUTTON_DOWN
-    private const val QUERY_LIMITED = 0x1000u
-    private const val LONGEST_PATH = 1_024
     private const val SELECT = WM_APP + 1
     private const val PICK = WM_APP + 2
-    private const val UNHOOK = WM_APP + 3
+    private const val SETTLE = WM_APP + 3
     private const val TRAY = WM_APP + 4
-    private const val TIMINGS = 1
-    private const val QUIT = 2
-    private const val PAUSE = 3
+    private const val CHOSEN = WM_APP + 5
+    private const val PICKER_CLOSED = WM_APP + 6
+    private const val MENU_OPENED = WM_APP + 7
+    private const val CONFIGURE = WM_APP + 8
+    private const val PLACE = WM_APP + 9
+    private const val ASK_KEYS = WM_APP + 10
+    private const val PAUSE = WM_APP + 11
+    private const val QUIT = WM_APP + 12
 }
 
 private fun keyWindow(window: HWND?, message: UINT, wParam: WPARAM, lParam: LPARAM): LRESULT {

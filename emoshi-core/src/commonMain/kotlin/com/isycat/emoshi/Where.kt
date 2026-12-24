@@ -30,6 +30,9 @@ data class Where(
     /** Whether the answer in a browser depends on the site it shows. */
     fun asksForSite(): Boolean = if (everywhere) dodges || never.any(::isSite) else only.any(::isSite)
 
+    /** Whether the person listed any site. */
+    val namesSites: Boolean get() = (if (everywhere) never + always else only).any(::isSite)
+
     /** Turned off in [entry], a program's name or a site. */
     fun without(entry: String): Where = when {
         everywhere -> copy(never = never.filter { it != entry } + entry, always = always.filter { it != entry })
@@ -58,6 +61,30 @@ data class Where(
         val BROWSERS = setOf(
             "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "arc.exe", "chromium.exe",
             "librewolf.exe", "waterfox.exe", "zen.exe", "floorp.exe", "thorium.exe",
+        )
+
+        /** Those of [BROWSERS] made from Firefox. */
+        val FIREFOXES = setOf("firefox.exe", "librewolf.exe", "waterfox.exe", "zen.exe", "floorp.exe")
+
+        /** The site with a picker of its own that a browser's window [title] names; null where it names none. */
+        fun siteTitled(title: String): String? {
+            // "general - Acme - Slack - Mozilla Firefox", "(3) Discord | #general | Acme"
+            val parts = title.split(TITLE_PARTS).map { it.trim().replace(UNREAD, "").lowercase() }
+            return parts.asReversed().firstNotNullOfOrNull(TITLES::get)
+        }
+
+        private val TITLE_PARTS = Regex(" [-–—|/·•] ")
+        private val UNREAD = Regex("^\\(\\d+\\+?\\) *")
+        private val TITLES = mapOf(
+            "slack" to "slack.com", "discord" to "discord.com", "microsoft teams" to "teams.microsoft.com",
+            "telegram web" to "web.telegram.org", "telegram" to "web.telegram.org", "whatsapp" to "web.whatsapp.com",
+            "messenger" to "messenger.com", "facebook" to "facebook.com", "instagram" to "instagram.com", "x" to "x.com",
+            "bluesky" to "bsky.app", "linkedin" to "linkedin.com", "reddit" to "reddit.com", "youtube" to "youtube.com",
+            "tiktok" to "tiktok.com", "github" to "github.com", "gitlab" to "gitlab.com", "bitbucket" to "bitbucket.org",
+            "notion" to "notion.so", "linear" to "linear.app", "clickup" to "clickup.com", "asana" to "asana.com",
+            "trello" to "trello.com", "jira" to "atlassian.net", "confluence" to "atlassian.net", "gmail" to "mail.google.com",
+            "google docs" to "docs.google.com", "google sheets" to "docs.google.com", "google slides" to "docs.google.com",
+            "outlook" to "outlook.live.com", "element" to "app.element.io", "zulip" to "zulipchat.com",
         )
 
         /** Programs that offer emoji themselves. */

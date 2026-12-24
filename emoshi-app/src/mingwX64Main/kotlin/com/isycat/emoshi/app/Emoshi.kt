@@ -1,0 +1,288 @@
+@file:OptIn(ExperimentalForeignApi::class)
+
+package com.isycat.emoshi.app
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import com.isycat.emoshi.Completion
+import com.isycat.emoshi.Emoji
+import com.isycat.emoshi.EmojiIndex
+import com.isycat.emoshi.Look
+import com.isycat.emoshi.Recents
+import com.isycat.emoshi.Settings
+import com.isycat.emoshi.Suggestions
+import com.isycat.emoshi.picker.EmojiPicker
+import com.isycat.emoshi.picker.EmojiPickerSize
+import com.isycat.emoshi.picker.MenuItem
+import com.isycat.emoshi.picker.PickerMenu
+import com.isycat.emoshi.picker.PickerState
+import com.isycat.emoshi.picker.PickerStyle
+import com.isycat.emoshi.picker.SuggestionList
+import com.isycat.emoshi.picker.SuggestionListSize
+import kotlin.math.roundToInt
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
+import platform.windows.GetCursorPos
+import platform.windows.POINT
+
+/** A key the full picker is given while it is open. */
+internal enum class PickerKey { Up, Down, Left, Right, PageUp, PageDown, NextTab, PreviousTab, Enter, Erase, Escape }
+
+/** What emoshi shows and keeps. The main thread owns it; [KeyThread] follows the keys and tells it what they mean. */
+internal class Emoshi(private val report: Report) : Preferences {
+    override var settings by mutableStateOf(Settings.parse(readText(SETTINGS).orEmpty()))
+        private set
+    override var keysTaken by mutableStateOf(false)
+    override val system get() = "Windows"
+
+    private var index = EmojiIndex.of(settings.names, settings.own)
+    private val recents = Recents(readText(RECENT)?.lines()?.filter(String::isNotBlank).orEmpty())
+    private val styles = Styles()
+
+    private var shown by mutableStateOf<Suggestions?>(null)
+    private var picker by mutableStateOf<PickerState?>(null)
+    private var caret = IntRect.Zero
+    private val overlay = Overlay(style()) { style, framed ->
+        picker?.let {
+            EmojiPicker(it, ::pick, ::closePicker, style = style, tone = settings.tone, framed = framed, takesFocus = false)
+        } ?: shown?.let {
+            SuggestionList(it, KeyThread::select, KeyThread::pick, style = style, tone = settings.tone, framed = framed, onMenu = ::askToTurnOff)
+        }
+    }
+
+    private var menuItems by mutableStateOf(emptyList<MenuItem>())
+    private var narrowestMenu by mutableStateOf(0.dp)
+    private val menu = lazy {
+        Overlay(style()) { style, framed -> PickerMenu(menuItems, style = style, framed = framed, narrowest = narrowestMenu) }
+    }
+
+    init {
+        if (readText(SETTINGS) == null) writeOwnFile(SETTINGS, settings.toString())
+        startWithWindows(settings.startsWithSystem)
+    }
+
+    /** What [KeyThread] works by. */
+    val config: KeyThread.Config get() = KeyThread.Config(settings, index)
+
+    // The suggestions.
+
+    /** A shortcode starts where the person types now: the picker opens there. */
+    fun typingStarts() {
+        caret = caretOnScreen()
+    }
+
+    /** Shows [suggestions], found at a key typed at [typedAt] ([micros]). */
+    fun show(suggestions: Suggestions, typedAt: Long) {
+        shown = suggestions
+        val style = style()
+        overlay.show(style, SuggestionListSize.of(style.look, suggestions.items.size), caret.topLeft, { report.showing.record(micros() - typedAt) }) { area, scale, size ->
+            // Its names stand under what is typed, but for the emoji before them.
+            atCaret(area, scale, size, inset = TEXT_INSET)
+        }
+    }
+
+    fun hide() {
+        overlay.hide()
+        shown = null
+    }
+
+    fun complete(completion: Completion) {
+        type(completion)
+        index.emoji.find { it.toned(settings.tone) == completion.text.trimEnd() }?.let(::used)
+    }
+
+    /** Types [completion] where the person types: into another program, or the preferences. */
+    fun type(completion: Completion) {
+        val own = if (PreferencesWindow.inFront) OwnField.focused else null
+        if (own != null) PreferencesWindow.afterKeys { own(completion) } else insert(completion)
+    }
+
+    private fun used(emoji: Emoji) {
+        recents.add(emoji)
+        writeOwnFile(RECENT, recents.used.joinToString("\n", postfix = "\n"))
+    }
+
+    // The full picker.
+
+    /** Opens the full picker for the key pressed at [pressedAt]. */
+    fun openPicker(pressedAt: Long) {
+        caret = caretOnScreen()
+        picker = PickerState(index, recents.of(index))
+        val style = style()
+        overlay.show(style, EmojiPickerSize.of(style.look), caret.topLeft, { report.opening.record(micros() - pressedAt) }) { area, scale, size ->
+            atCaret(area, scale, size, inset = 0f)
+        }
+    }
+
+    /** From [KeyThread], which knows it is closed. */
+    fun hidePicker() {
+        if (picker == null) return
+        overlay.hide()
+        picker = null
+    }
+
+    private fun closePicker() {
+        hidePicker()
+        KeyThread.pickerClosed()
+    }
+
+    private fun pick(emoji: Emoji) {
+        closePicker()
+        type(Completion(0, emoji.toned(settings.tone)))
+        used(emoji)
+    }
+
+    fun typeInPicker(char: Char) {
+        picker?.run { ask(query + char) }
+    }
+
+    fun press(key: PickerKey) {
+        val picker = picker ?: return
+        when (key) {
+            PickerKey.Up -> picker.move(0, -1)
+            PickerKey.Down -> picker.move(0, 1)
+            PickerKey.Left -> picker.move(-1, 0)
+            PickerKey.Right -> picker.move(1, 0)
+            PickerKey.PageUp -> picker.move(0, -PAGE)
+            PickerKey.PageDown -> picker.move(0, PAGE)
+            PickerKey.NextTab -> picker.turn(1)
+            PickerKey.PreviousTab -> picker.turn(-1)
+            PickerKey.Enter -> picker.selected?.let(::pick)
+            PickerKey.Erase -> picker.ask(picker.query.dropLast(1))
+            PickerKey.Escape -> if (picker.query.isEmpty()) closePicker() else picker.ask("")
+        }
+    }
+
+    // The menus.
+
+    /** The menu of the suggestions, asked with the pointer's other button. */
+    private fun askToTurnOff() {
+        val place = KeyThread.place ?: return
+        val entry = place.site ?: place.program.name
+        val style = style()
+        val list = overlay.panel
+        openMenu(
+            listOf(
+                MenuItem("Turn off in $entry") { change(settings.copy(where = settings.where.without(entry))) },
+                MenuItem("Preferences") { PreferencesWindow.open(this) },
+            ),
+            style, list.topLeft,
+        ) { area, scale, size ->
+            val at = SuggestionListSize.menuAt
+            inside(area, size, list.left + (at.x.value * scale).roundToInt(), list.top + (at.y.value * scale).roundToInt())
+        }
+    }
+
+    /** The tray icon's menu, in the ditto apps' look, at the pointer. */
+    fun openTrayMenu(paused: Boolean) {
+        val pointer = memScoped {
+            val at = alloc<POINT>()
+            GetCursorPos(at.ptr)
+            IntOffset(at.x, at.y)
+        }
+        openMenu(
+            listOf(
+                MenuItem(if (paused) "Resume" else "Pause") { KeyThread.pause(!paused) },
+                MenuItem("Preferences") { PreferencesWindow.open(this) },
+                MenuItem("Quit") { KeyThread.quit() },
+            ),
+            TRAY_STYLE.copy(textFont = styles.of(Look.Ditto, dark = true).textFont), pointer, TRAY_MENU_WIDTH.dp,
+        ) { area, _, size ->
+            // Towards the middle of the screen from wherever the taskbar is.
+            inside(area, size, if (pointer.x + size.width > area.right) pointer.x - size.width else pointer.x, if (pointer.y + size.height > area.bottom) pointer.y - size.height else pointer.y)
+        }
+    }
+
+    private fun openMenu(
+        items: List<MenuItem>, style: PickerStyle, near: IntOffset, narrowest: Dp = 0.dp, place: (IntRect, Float, IntSize) -> IntOffset,
+    ) {
+        menuItems = items.map { item ->
+            MenuItem(item.label) {
+                closeMenu()
+                hide()
+                KeyThread.menuChosen()
+                item.onChoose()
+            }
+        }
+        narrowestMenu = narrowest
+        // The one before may have been of another size.
+        menu.value.hide()
+        menu.value.show(style, null, near, place = place)
+        KeyThread.menuOpened()
+    }
+
+    fun closeMenu() {
+        if (menu.isInitialized()) menu.value.hide()
+    }
+
+    /** Whether [x], [y] on the screen is on an open menu. Any thread may ask. */
+    fun menuHolds(x: Int, y: Int) = menu.isInitialized() && menu.value.holds(x, y)
+
+    /** Whether [x], [y] on the screen is on the open picker. Any thread may ask. */
+    fun pickerHolds(x: Int, y: Int) = overlay.holds(x, y)
+
+    // The preferences.
+
+    override fun change(settings: Settings) {
+        val before = this.settings
+        if (settings == before) return
+        this.settings = settings
+        writeOwnFile(SETTINGS, settings.toString())
+        if (settings.names != before.names || settings.own != before.own) index = EmojiIndex.of(settings.names, settings.own)
+        if (settings.startsWithSystem != before.startsWithSystem) startWithWindows(settings.startsWithSystem)
+        KeyThread.configure(config)
+    }
+
+    override fun openPrograms(): List<String> = Places.open()
+    override fun askKeys(answer: (String?) -> Unit) = KeyThread.askKeys(answer)
+    override fun stopAskingKeys() = KeyThread.askKeys(null)
+    override fun style(look: Look): PickerStyle = styles.of(look, systemIsDark())
+    private fun style() = style(settings.look)
+
+    /** Closes every window, which ends the program. */
+    fun quit() {
+        writeOwnFile("timings.txt", report.toString())
+        overlay.close()
+        if (menu.isInitialized()) menu.value.close()
+        PreferencesWindow.close()
+    }
+
+    /** Under the caret, or over it where the screen ends first. */
+    private fun atCaret(area: IntRect, scale: Float, size: IntSize, inset: Float): IntOffset {
+        val gap = (GAP * scale).roundToInt()
+        val below = caret.bottom + gap
+        return inside(area, size, caret.left - (inset * scale).roundToInt(), if (below + size.height <= area.bottom) below else caret.top - gap - size.height)
+    }
+
+    private fun inside(area: IntRect, size: IntSize, x: Int, y: Int) = IntOffset(
+        x.coerceIn(area.left, maxOf(area.left, area.right - size.width)), y.coerceIn(area.top, maxOf(area.top, area.bottom - size.height)),
+    )
+
+    private fun readText(name: String): String? = ownFile(name)?.let(::readFile)?.decodeToString()
+
+    private companion object {
+        const val SETTINGS = "settings.txt"
+        const val RECENT = "recent.txt"
+        const val GAP = 4f
+
+        /** The list starts this far left of the colon. */
+        const val TEXT_INSET = 10f
+        const val TRAY_MENU_WIDTH = 132
+
+        /** The rows of the grid that show at once, less one to follow by. */
+        const val PAGE = 5
+
+        val TRAY_STYLE = PickerStyle.Ditto.copy(shadow = Shadow(28.dp, Color.Black, offset = DpOffset(0.dp, 8.dp), alpha = .45f))
+    }
+}

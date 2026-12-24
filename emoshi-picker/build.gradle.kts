@@ -4,6 +4,7 @@ plugins {
     kotlin("plugin.compose")
 }
 ditto.gradle.ComposeNativeVariants.apply(project)
+publishToIsycat("emoshi picker", "An emoji picker in Compose, in the ditto and Windows 11 looks, and suggestions while typing")
 
 kotlin {
     jvmToolchain(21)
@@ -17,5 +18,6 @@ kotlin {
             api(project(":emoshi-core"))
             api(libs.compose.foundation)
         }
+        commonTest.dependencies { implementation(kotlin("test")) }
     }
 }
