@@ -332,7 +332,7 @@ private fun ColumnScope.Places(preferences: Preferences) {
     if (where.everywhere) {
         Switch("Stay off where there is a picker already", where.dodges) { change(where.copy(dodges = it)) }
         PlaceList("Never in", where.never, preferences) { change(where.copy(never = it)) }
-        if (where.dodges) PlaceList("Always in", where.always, preferences) { change(where.copy(always = it)) }
+        PlaceList("Always in", where.always, preferences) { change(where.copy(always = it)) }
     } else {
         PlaceList("Only in", where.only, preferences) { change(where.copy(only = it)) }
     }

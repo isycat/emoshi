@@ -8,7 +8,9 @@ import kotlin.test.assertTrue
 
 class SettingsTest {
     private val notepad = Program("Notepad", "notepad.exe")
-    private val slack = Program("Slack", "slack.exe")
+
+    /** Slack as the system the test runs on knows it. */
+    private val slack = Program("Slack", listOf("slack.exe", "slack", "com.tinyspeck.slackmacgap").first { programsOff.why(it) != null })
     private val chrome = Program("Google Chrome", "chrome.exe")
 
     @Test
@@ -47,6 +49,9 @@ class SettingsTest {
         assertTrue(where.copy(always = listOf("slack")).worksIn(slack, null))
         assertTrue(where.copy(always = listOf("slack.com")).worksIn(chrome, "app.slack.com"))
         assertTrue(where.copy(dodges = false).worksIn(slack, null))
+        assertTrue(where.copy(dodges = false).worksIn(chrome, "github.com"))
+        assertFalse(where.copy(dodges = false).worksIn(chrome, "vscode.dev"))
+        assertTrue(where.copy(dodges = false, always = listOf("vscode.dev")).worksIn(chrome, "vscode.dev"))
         assertFalse(where.copy(never = listOf("notepad"), always = listOf("Notepad")).worksIn(notepad, null))
     }
 

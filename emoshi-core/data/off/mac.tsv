@@ -1,0 +1,759 @@
+# The programs for macOS emoshi stays off in, one a line: the bundle's identifier, in small letters; why; its name; and
+# where that is from.
+# Why:
+#   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   terminal  what is typed is commands, as vim's ":wq"
+#   code      a colon is part of the language, or of the query
+#   remote    another computer's screen, which has its own emoshi or none
+#   game      its keys are not text
+#   password  what is typed is secret
+# From:
+#   hand         by hand, from what the program is known by
+#   homebrew     Homebrew's casks (https://formulae.brew.sh, BSD 2-Clause)
+
+5zsl2cju2t.com.dingtalk.mac	picker	DingTalk	hand
+abnerworks.typora	picker	Typora	homebrew
+app.fluxer	picker	Fluxer	homebrew
+app.height.desktop	picker	Height	hand
+app.legcord.legcord	picker	Legcord	homebrew
+app.mastonaut.mac	picker	Mastonaut	hand
+app.projectmeta.projectmeta	picker	Heptabase	homebrew
+app.rambox	picker	Rambox	hand
+app.swiftcord	picker	Swiftcord	homebrew
+ch.threema.threema-desktop	picker	Threema	homebrew
+ch.threema.threema-web-desktop	picker	Threema	hand
+ch.threema.threema-work-desktop	picker	Threema Work	homebrew
+chat.delta.desktop.electron	picker	Delta Chat	homebrew
+chat.revolt	picker	Revolt	hand
+chat.revolt.desktop	picker	Revolt	hand
+chat.rocket	picker	Rocket.Chat	homebrew
+chat.simplex.app	picker	SimpleX Chat	homebrew
+chat.stoat.desktop	picker	Stoat	hand
+chat.tox.qtox	picker	Tox (qTox)	hand
+chat.tox.utox	picker	uTox	hand
+cisco-systems.spark	picker	Webex	homebrew
+co.mural.macos	picker	MURAL	homebrew
+co.teamport.around	picker	Around	hand
+co.vero.desktop	picker	VERO	homebrew
+com.adiumx.adiumx	picker	Adium	homebrew
+com.alfaview.desktop	picker	Alfaview	homebrew
+com.alibaba.dingtalkmac	picker	DingTalk	homebrew
+com.amazonaws.wickr	picker	AWS Wickr	hand
+com.anytype.anytype	picker	Anytype	homebrew
+com.apple.characterpaletteim	picker	Emoji pickers of the system	hand
+com.apple.facetime	picker	FaceTime	hand
+com.apple.ichat	picker	Messages	hand
+com.apple.mobilesms	picker	Messages	hand
+com.atebits.tweetie2	picker	X	hand
+com.atlassian.jira	picker	Jira	hand
+com.atlassian.jira.mac	picker	Jira	hand
+com.atlassian.trello	picker	Trello	hand
+com.automattic.beeper.desktop	picker	Beeper	homebrew
+com.axosoft.gitkraken	picker	GitKraken	homebrew
+com.basecamp.bc3	picker	Basecamp	hand
+com.basecamp.bc3-mac	picker	Basecamp	hand
+com.beeper.beeper	picker	Beeper	hand
+com.bitrix24.bitrixdesktop	picker	Bitrix24	hand
+com.bitrixsoft.bitrixdesktop	picker	Bitrix24	hand
+com.bookry.wavebox	picker	Wavebox	homebrew
+com.brunophilipe.mastonaut	picker	Mastonaut	hand
+com.bytedance.awemeim.desktop	picker	Douyin Chat	homebrew
+com.bytedance.douyin.desktop	picker	Douyin	homebrew
+com.bytedance.macos.feishu	picker	Feishu	hand
+com.cancel.ripcord	picker	Ripcord	hand
+com.cancelfm.ripcord	picker	Ripcord	homebrew
+com.ceruleanstudios.trillian.osx	picker	Trillian	hand
+com.chatterino	picker	Chatterino	hand
+com.cisco.webexmeetingsapp	picker	Webex	homebrew
+com.clickup.desktop-app	picker	ClickUp	homebrew
+com.codeux.apps.textual	picker	Textual	homebrew
+com.codeux.irc.textual5	picker	Textual	hand
+com.cron.electron	picker	Notion Calendar	homebrew
+com.ea.mac.eaapp	picker	EA app	homebrew
+com.ea.origin	picker	EA app	hand
+com.electron.8x8---virtual-office	picker	8x8 Work	homebrew
+com.electron.all-in-one-messenger	picker	All-in-One Messenger	hand
+com.electron.asana	picker	Asana	homebrew
+com.electron.chanty	picker	Chanty	hand
+com.electron.chatwork	picker	Chatwork	homebrew
+com.electron.dialpad	picker	Dialpad	homebrew
+com.electron.ferdium	picker	Ferdium	homebrew
+com.electron.franz	picker	Franz	homebrew
+com.electron.guilded	picker	Guilded	homebrew
+com.electron.lark	picker	Lark	homebrew
+com.electron.lark.feishu	picker	Feishu	hand
+com.electron.logseq	picker	Logseq	homebrew
+com.electron.realtimeboard	picker	Miro	homebrew
+com.electron.trilium	picker	Trilium	hand
+com.evernote.evernote	picker	Evernote	homebrew
+com.facebook.archon	picker	Messenger	hand
+com.facebook.workplace	picker	Workplace Chat	hand
+com.ferdium.ferdium-app	picker	Ferdium	homebrew
+com.figma.desktop	picker	FigJam and Figma	homebrew
+com.formagrid.airtable	picker	Airtable	homebrew
+com.frontapp.front	picker	Front	homebrew
+com.gather.gather	picker	Gather	homebrew
+com.generaloutline.outline	picker	Outline	homebrew
+com.getferdi.ferdi	picker	Ferdi	hand
+com.github.githubclient	picker	GitHub Desktop	homebrew
+com.github.marktext.marktext	picker	MarkText	hand
+com.github.quaternion	picker	Quaternion	hand
+com.google.chat	picker	Google Chat	hand
+com.hey.app.desktop	picker	HEY	homebrew
+com.hnc.discord	picker	Discord	homebrew
+com.hnc.discordcanary	picker	Discord Canary	homebrew
+com.hnc.discorddevelopment	picker	Discord Development	homebrew
+com.hnc.discordptb	picker	Discord PTB	homebrew
+com.icq.macicq	picker	ICQ	hand
+com.imo.macos	picker	imo	hand
+com.infomaniak.meet	picker	kMeet	homebrew
+com.irccloud.desktop	picker	IRCCloud	hand
+com.jandi.osx.jandi	picker	JANDI	homebrew
+com.junechu.mona	picker	Mona	hand
+com.kakao.kakaotalkmac	picker	KakaoTalk	hand
+com.kakaoenterprise.macos.kakaowork	picker	Kakao Work	hand
+com.kishanbagaria.jack	picker	Texts	hand
+com.larksuite.larkapp	picker	Lark	homebrew
+com.lifesize.cloud	picker	lifesize	homebrew
+com.linear	picker	Linear	homebrew
+com.logmein.goto	picker	GoTo	hand
+com.loki-project.messenger-desktop	picker	Session	homebrew
+com.loom.desktop	picker	Loom	homebrew
+com.lukilabs.lukiapp	picker	Craft	homebrew
+com.mailspring.mailspring	picker	Mailspring	hand
+com.meetfranz.franz	picker	Franz	homebrew
+com.microsoft.outlook	picker	Outlook (new)	homebrew
+com.microsoft.skypeforbusiness	picker	Skype for Business	hand
+com.microsoft.teams	picker	Microsoft Teams	homebrew
+com.microsoft.teams2	picker	Microsoft Teams	hand
+com.missiveapp.osx	picker	Missive	homebrew
+com.monday.desktop	picker	monday.com	hand
+com.mywickr.wickr	picker	Wickr Me	hand
+com.netease.game.popo	picker	NetEase POPO	homebrew
+com.nextiva.nextivaone	picker	Nextiva	hand
+com.nhncorp.m2app	picker	Naver Band	hand
+com.notion.mail	picker	Notion Mail	hand
+com.nuclino	picker	Nuclino	hand
+com.nuclino.desktop	picker	Nuclino	homebrew
+com.pingapp.hopios	picker	Spike	hand
+com.psi-im.psi	picker	Psi	hand
+com.pumble.desktop	picker	Pumble	hand
+com.raycast.macos	picker	Raycast	homebrew
+com.redbrick.shift	picker	Shift	hand
+com.ringcentral.glip	picker	RingCentral	homebrew
+com.runningwithcrayons.alfred	picker	Alfred	homebrew
+com.ryver.desktop	picker	Ryver	hand
+com.saenzramiro.rambox	picker	Rambox	homebrew
+com.savoirfairelinux.jami	picker	Jami	hand
+com.savoirfairelinux.ring.macos	picker	Jami	hand
+com.shortwave.electron	picker	Shortwave	hand
+com.sindresorhus.caprine	picker	Caprine	hand
+com.skype.skype	picker	Skype	hand
+com.slite.desktop	picker	Slite	homebrew
+com.spikehd.dorion	picker	Dorion	hand
+com.spikenow.desktop	picker	Spike	hand
+com.streamlabs.slobs	picker	Streamlabs Desktop	homebrew
+com.superhuman.electron	picker	Superhuman	homebrew
+com.tapbots.ivory	picker	Ivory	hand
+com.tdesktop.telegram	picker	Telegram	homebrew
+com.teambition.teambition	picker	Teambition	homebrew
+com.teamspeak.client	picker	TeamSpeak	hand
+com.teamspeak.teamspeak3	picker	TeamSpeak	homebrew
+com.teamviewer.blizz	picker	TeamViewerMeeting	homebrew
+com.teamviewer.blizz.preferences	picker	TeamViewerMeeting	homebrew
+com.teamviewer.blizz.preferences.machine	picker	TeamViewerMeeting	homebrew
+com.tencent.meeting	picker	Tencent Meeting	homebrew
+com.tencent.qq	picker	QQ	hand
+com.tencent.tencentmeeting	picker	VooV Meeting	homebrew
+com.tencent.tim	picker	TIM	hand
+com.tencent.weworkmac	picker	WeCom	homebrew
+com.tencent.xinwechat	picker	WeChat	homebrew
+com.thomasricouard.icecubesapp	picker	Ice Cubes	hand
+com.tinyspeck.slackmacgap	picker	Slack	homebrew
+com.todoist.mac.todoist	picker	Todoist	homebrew
+com.tosslab.jandi.macosx	picker	JANDI	hand
+com.tradingview.tradingviewapp.desktop	picker	TradingView Desktop	homebrew
+com.triliumnotes.app	picker	Trilium	hand
+com.twist.twist	picker	Twist	hand
+com.twistapp.twist	picker	Twist	hand
+com.valvesoftware.steam	picker	Steam	homebrew
+com.viber.osx	picker	Viber	homebrew
+com.vk.messenger	picker	VK Messenger	hand
+com.vng.zalo	picker	Zalo	homebrew
+com.vonage.vbc	picker	Vonage Business	hand
+com.vsee.vsee	picker	VSee	homebrew
+com.wearezeta.zclient.mac	picker	Wire	hand
+com.webcatalog.singlebox	picker	Singlebox	hand
+com.wilbertliu.mumu	picker	Mumu	homebrew
+com.wonder.roam	picker	Roam	hand
+com.worksmobile.works.desktop	picker	LINE WORKS	hand
+com.zettlr.app	picker	Zettlr	homebrew
+com.zhiliaoapp.musically	picker	TikTok	hand
+com.zoho.cliq	picker	Zoho Cliq	homebrew
+com.zoho.cliq.desktop	picker	Zoho Cliq	hand
+com.zoyi.channel.desk.osx	picker	Channel Talk	homebrew
+de.shapeservices.implusfull	picker	IM+	hand
+de.spiritcroc.riotx	picker	SchildiChat	hand
+desktop.whatsapp	picker	WhatsApp	hand
+dev.vencord.vesktop	picker	Vesktop	homebrew
+im.allinone.messenger	picker	All-in-One Messenger	homebrew
+im.crisp.crisp-desktop	picker	Crisp	hand
+im.riot.app	picker	Element	homebrew
+im.riot.nightly	picker	Element Nightly	homebrew
+im.swift	picker	Swift	hand
+in.cinny.app	picker	Cinny	hand
+inc.tana.desktop	picker	Tana	homebrew
+io.appflowy.appflowy	picker	AppFlowy	hand
+io.capacities.app	picker	Capacities	homebrew
+io.coda.desktop	picker	Coda	hand
+io.github.kotatogram	picker	Kotatogram	hand
+io.github.nheko-reborn.nheko	picker	nheko	homebrew
+io.github.tdesktop_x64.tdesktop	picker	64Gram	hand
+io.keet.app	picker	keet	homebrew
+io.swit.desktop	picker	Swit	hand
+jp.naver.line.mac	picker	LINE	hand
+keybase.electron	picker	Keybase	hand
+kontur.talk	picker	Kontur Talk	homebrew
+ly.mural.electron	picker	Mural	hand
+maccatalyst.com.atebits.tweetie2	picker	X	hand
+mattermost.desktop	picker	Mattermost	homebrew
+moe.sable.client	picker	Sable	homebrew
+net.battle.app	picker	Battle.net	homebrew
+net.matthewpalmer.rocket	picker	Emojiapps (Rocket)	homebrew
+net.shinyfrog.bear	picker	Bear	hand
+net.whatsapp.whatsapp	picker	WhatsApp	homebrew
+notion.id	picker	Notion	homebrew
+notion.mail.id	picker	Notion Mail	homebrew
+one.ayugram.ayugramdesktop	picker	AyuGram	hand
+org.b3log.siyuan	picker	SiYuan	homebrew
+org.efounders.browserx	picker	Station	hand
+org.equicord.equibop	picker	Equibop	homebrew
+org.ferdium.ferdium-app	picker	Ferdium	homebrew
+org.gajim.gajim	picker	Gajim	hand
+org.igniterealtime.spark	picker	Spark	hand
+org.jitsi.jitsi	picker	Jitsi	homebrew
+org.jitsi.jitsi-meet	picker	Jitsi Meet	homebrew
+org.kde.neochat	picker	NeoChat	hand
+org.monal-im.prod.catalyst.monal	picker	Monal	homebrew
+org.onionshare.onionshare	picker	OnionShare	homebrew
+org.squidowl.halloy	picker	Halloy	homebrew
+org.telegram.desktop	picker	Telegram	hand
+org.telegram.telegrama	picker	Telegram A	homebrew
+org.whispersystems.signal-desktop	picker	Signal	homebrew
+org.whispersystems.signal-desktop-beta	picker	Signal Beta	homebrew
+org.zulip.zulip-electron	picker	Zulip	homebrew
+pro.affine.app	picker	AFFiNE	homebrew
+ru.keepcoder.telegram	picker	Telegram	homebrew
+ru.mail.messenger-biz-avocado-desktop	picker	VK Teams	hand
+ru.oneme.desktop	picker	Max	hand
+ru.yandex.desktop.messenger	picker	Yandex Messenger	hand
+social.whalebird.app	picker	Whalebird	homebrew
+socialstream.electron	picker	Social Stream	homebrew
+tandem.app	picker	Tandem	homebrew
+to.go.flock	picker	Flock	hand
+to.go.osx	picker	Flock	homebrew
+top.thedesk	picker	TheDesk	homebrew
+tv.twitch.studio	picker	Twitch Studio	hand
+us.zoom.xos	picker	Zoom	homebrew
+xyz.blueskyweb.app	picker	Bluesky	hand
+
+app.supabit.supacode	terminal	supacode	homebrew
+be.zenjoy.zentty	terminal	Zentty	homebrew
+co.zeit.hyper	terminal	Hyper	homebrew
+com.apple.terminal	terminal	Terminal	hand
+com.calyx.terminal	terminal	Calyx	homebrew
+com.cate.app	terminal	Cate	homebrew
+com.cmuxterm.app	terminal	cmux	homebrew
+com.codinn.coreshell	terminal	Core Shell	hand
+com.contour-terminal.contour	terminal	Contour	hand
+com.cool-retro-term	terminal	cool-retro-term	hand
+com.electron.extraterm	terminal	Extraterm	hand
+com.emtec.zoc	terminal	ZOC	hand
+com.emtec.zoc7	terminal	ZOC	homebrew
+com.emtec.zoc8	terminal	ZOC	hand
+com.emtec.zoc9	terminal	ZOC	homebrew
+com.github.wez.wezterm	terminal	WezTerm	homebrew
+com.googlecode.iterm2	terminal	iTerm2	homebrew
+com.googlecode.iterm2.private	terminal	iTerm2	homebrew
+com.mitchellh.ghostty	terminal	Ghostty	homebrew
+com.netsarang.portx	terminal	portx	homebrew
+com.netsarang.xcasca	terminal	Xcasca	homebrew
+com.oxideterm.app	terminal	OxideTerm	homebrew
+com.panic.prompt	terminal	Prompt	hand
+com.panic.prompt.3	terminal	Prompt	hand
+com.raphaelamorim.canario	terminal	Canario	homebrew
+com.raphaelamorim.rio	terminal	Rio	homebrew
+com.st.finalshell	terminal	FinalShell	hand
+com.superlogical.rex	terminal	Rex	homebrew
+com.termius-beta.mac	terminal	Termius Beta	homebrew
+com.termius-dmg.mac	terminal	Termius	homebrew
+com.termius.mac	terminal	Termius	hand
+com.vandyke.securecrt	terminal	SecureCRT	hand
+cool-retro-term	terminal	cool-retro-term	hand
+dev.archipelago	terminal	Archipelago	homebrew
+dev.commandline.waveterm	terminal	Wave	hand
+dev.warp.warp-preview	terminal	Warp	homebrew
+dev.warp.warp-stable	terminal	Warp	homebrew
+fun.tw93.kaku	terminal	Kaku	homebrew
+io.alacritty	terminal	Alacritty	hand
+io.appmakes.otty	terminal	Otty	homebrew
+net.kovidgoyal.kitty	terminal	kitty	homebrew
+net.macterm.macterm	terminal	MacTerm	hand
+org.alacritty	terminal	Alacritty	hand
+org.contourterminal.contour	terminal	Contour	hand
+org.electerm.electerm	terminal	electerm	homebrew
+org.hejki.osx.sshce	terminal	SSH Config Editor	homebrew
+org.macosforge.xquartz.x11	terminal	xterm	homebrew
+org.tabby	terminal	Tabby	homebrew
+org.xquartz.x11	terminal	xterm	homebrew
+sh.atuin.app	terminal	Atuin Desktop	homebrew
+sh.kero	terminal	Kero	homebrew
+so.stencil.tern	terminal	Tern	homebrew
+so.stencil.tern.tray	terminal	Tern	homebrew
+windterm	terminal	WindTerm	hand
+
+3t.enterprise.mongochef	code	Studio 3T	homebrew
+3t.mongochef	code	Studio 3T	hand
+3t.mongochef.core	code	Studio 3T	homebrew
+3t.mongochef.enterprise	code	Studio 3T	homebrew
+3t.mongochef.pro	code	Studio 3T	homebrew
+app.codeedit.codeedit	code	CodeEdit	hand
+app.freelens.freelens	code	Freelens	homebrew
+app.leo1oel.researchwriter	code	Lattice	homebrew
+app.yaak.desktop	code	Yaak	homebrew
+at.eggerapps.postico	code	Postico	homebrew
+at.eggerapps.postico2	code	Postico	hand
+austincondiff.codeedit	code	CodeEdit	hand
+best.swift.notepad	code	Notepad.exe	homebrew
+cc.arduino.arduino	code	Arduino IDE	hand
+cc.arduino.ide2	code	Arduino IDE	homebrew
+cn.trae.app	code	Trae CN	homebrew
+co.posit.positron	code	Positron	homebrew
+com.ant.miniprogram.intl.poc	code	TnG Digital Mini Program Studio	homebrew
+com.apple.dt.instruments	code	Instruments	hand
+com.apple.dt.xcode	code	Xcode	hand
+com.apple.playgrounds	code	Swift Playgrounds	hand
+com.apple.scripteditor2	code	Script Editor	hand
+com.aquafold.datastudio.datastudio	code	Aquafold Aqua Data Studio	homebrew
+com.azuredatastudio.oss	code	Azure Data Studio	hand
+com.barebones.bbedit	code	BBEdit	homebrew
+com.barebones.textwrangler	code	BBEdit	hand
+com.chillicream.bananacakepop	code	Banana Cake Pop	homebrew
+com.chimehq.chimekit	code	Chime	homebrew
+com.chimehq.edit	code	Chime	homebrew
+com.chimehq.editkit	code	Chime	homebrew
+com.code.athas	code	Athas	homebrew
+com.company.cudatext	code	Cudatext	hand
+com.company.lazarus	code	Lazarus	hand
+com.coteditor.coteditor	code	CotEditor	homebrew
+com.danpristupov.fork	code	Fork	homebrew
+com.dbeaver.product.enterprise	code	DBeaver Enterprise Edition	homebrew
+com.dbeaver.product.lite	code	DBeaver Lite Edition	homebrew
+com.dbeaver.product.team	code	DBeaver Team Edition	homebrew
+com.dbeaver.product.ultimate	code	DBeaver Ultimate Edition	homebrew
+com.dbvis.dbvisualizer	code	DbVisualizer	homebrew
+com.dbx.app	code	DBX	homebrew
+com.debba.tabularis	code	Tabularis	homebrew
+com.deeix.winc	code	Winc	homebrew
+com.defold.editor	code	Defold	homebrew
+com.docker.docker	code	Docker Desktop	homebrew
+com.electron.altair	code	Altair GraphQL Client	homebrew
+com.electron.dockerdesktop	code	Docker Desktop	homebrew
+com.electron.kontena-lens	code	Lens	homebrew
+com.electron.restfox	code	Restfox	homebrew
+com.epicgames.unrealeditor	code	Unreal Editor	hand
+com.exafunction.windsurf	code	Windsurf	homebrew
+com.fournova.tower3	code	Tower	homebrew
+com.getapi.getapi	code	GetAPI	homebrew
+com.github.atom	code	Atom	hand
+com.google.android.studio	code	Android Studio	homebrew
+com.google.antigravity	code	Antigravity	homebrew
+com.google.antigravity-ide	code	Google Antigravity IDE	homebrew
+com.hexrays.ida	code	IDA	hand
+com.hexrays.ida64	code	IDA	hand
+com.huawei.devecostudio.ds	code	DevEco Studio	hand
+com.idmcomp.uex	code	UltraEdit	hand
+com.insomnia.app	code	Insomnia	homebrew
+com.install4j.0526-4458-1435-8154.837	code	Studio 3T	homebrew
+com.jetbrains.appcode	code	AppCode	hand
+com.jetbrains.aqua	code	Aqua	hand
+com.jetbrains.clion	code	CLion	homebrew
+com.jetbrains.datagrip	code	DataGrip	homebrew
+com.jetbrains.dataspell	code	DataSpell	hand
+com.jetbrains.fleet	code	Fleet	hand
+com.jetbrains.gateway	code	JetBrains Gateway	homebrew
+com.jetbrains.goland	code	GoLand	homebrew
+com.jetbrains.intellij	code	IntelliJ IDEA	homebrew
+com.jetbrains.intellij.ce	code	IntelliJ IDEA	homebrew
+com.jetbrains.jetbrainsclient	code	JetBrains Gateway	hand
+com.jetbrains.mps	code	MPS	homebrew
+com.jetbrains.phpstorm	code	PhpStorm	homebrew
+com.jetbrains.pycharm	code	PyCharm	homebrew
+com.jetbrains.pycharm.ce	code	PyCharm	homebrew
+com.jetbrains.rider	code	Rider	homebrew
+com.jetbrains.rubymine	code	RubyMine	homebrew
+com.jetbrains.rustrover	code	RustRover	homebrew
+com.jetbrains.webstorm	code	WebStorm	homebrew
+com.jetbrains.writerside	code	Writerside	hand
+com.kadokawa.rpgmv	code	RPG Maker	hand
+com.keepersecurity.keeperdb	code	KeeperDB	homebrew
+com.krill.coderunner	code	CodeRunner	homebrew
+com.latenightsw.scriptdebugger8	code	Script Debugger	homebrew
+com.lite-xl	code	Lite XL	hand
+com.luckymarmot.paw	code	RapidAPI	homebrew
+com.macrabbit.espresso	code	Espresso	hand
+com.macromates.textmate	code	TextMate	homebrew
+com.macromates.textmate.preview	code	TextMate	homebrew
+com.maplesoft.maple	code	Maple	hand
+com.mathworks.matlab	code	MATLAB	hand
+com.microlarge.compositor	code	Compositor	homebrew
+com.microsoft.visual-studio	code	Visual Studio	hand
+com.microsoft.vscode	code	Visual Studio Code	homebrew
+com.microsoft.vscodeinsiders	code	Visual Studio Code Insiders	homebrew
+com.mongodb.compass	code	MongoDB Compass	homebrew
+com.mongrel.desktop	code	Mongrel	homebrew
+com.navicat.navicatformariadb	code	Navicat for MariaDB	homebrew
+com.navicat.navicatpremium	code	Navicat	homebrew
+com.neo4j.neo4j-desktop	code	Neo4j Desktop	homebrew
+com.neo4j.neo4j-desktop-2	code	Neo4j Desktop	homebrew
+com.neovide.neovide	code	Neovim	homebrew
+com.ni.labview	code	LabVIEW	hand
+com.nosqlbooster.mongodb	code	NoSQLBooster for MongoDB	homebrew
+com.oleafly.app	code	Oleafly	homebrew
+com.oracle.jdeveloper	code	JDeveloper	hand
+com.oracle.mysql.workbench	code	MySQL Workbench	hand
+com.oracle.sqldeveloper	code	SQL Developer	hand
+com.oracle.workbench.mysqlworkbench	code	MySQL Workbench	homebrew
+com.outerbase.studio	code	Outerbase Studio Desktop	homebrew
+com.panic.coda2	code	Coda (Panic)	hand
+com.panic.nova	code	Nova	homebrew
+com.pearai.pearai	code	PearAI	hand
+com.postmanlabs.mac	code	Postman	homebrew
+com.prect.navicatpremium15	code	Navicat	homebrew
+com.qtproject.qtcreator	code	Qt Creator	homebrew
+com.qvacua.vimr	code	Neovim	homebrew
+com.roblox.robloxstudio	code	Roblox Studio	homebrew
+com.roblox.robloxstudiochannel	code	Roblox Studio	homebrew
+com.rokartur.rscode	code	RSCode	homebrew
+com.rstudio.desktop	code	RStudio	homebrew
+com.rstudio.positron	code	Positron	homebrew
+com.sequel-ace.sequel-ace	code	Sequel Ace	homebrew
+com.sequelpro.sequelpro	code	Sequel Ace	hand
+com.sqlitebrowser.sqlitebrowser	code	DB Browser for SQLCipher Nightly	homebrew
+com.st.stm32cube.ide.mcu.rcp.product	code	STM32CubeIDE	hand
+com.stata.stata18	code	Stata	hand
+com.stata.stata19	code	Stata	hand
+com.sublimemerge	code	Sublime Merge	homebrew
+com.sublimetext.2	code	Sublime Text	hand
+com.sublimetext.3	code	Sublime Text	homebrew
+com.sublimetext.4	code	Sublime Text	homebrew
+com.tablepro	code	TablePro	homebrew
+com.texpile.desktop	code	Texpile	homebrew
+com.tikz.editor	code	TikZ Editor	homebrew
+com.tinyapp.tableplus	code	TablePlus	homebrew
+com.todesktop.230313mzl4w4u92	code	Cursor	homebrew
+com.torusknot.sourcetreenotmas	code	Sourcetree	homebrew
+com.trae.app	code	Trae	homebrew
+com.tragen.pgendb	code	pgen	homebrew
+com.unity3d.unityeditor5.x	code	Unity Editor	homebrew
+com.usebruno.app	code	Bruno	homebrew
+com.vallettaventures.texpad	code	Texifier	homebrew
+com.vector35.binaryninja	code	Binary Ninja	homebrew
+com.visualstudio.code.oss	code	VSCodium	hand
+com.voideditor.code	code	Void	hand
+com.voideditor.void	code	Void	homebrew
+com.vscodium	code	VSCodium	homebrew
+com.vscodium.vscodiuminsiders	code	VSCodium	homebrew
+com.wingware.wing-personal	code	Wing Personal	homebrew
+com.wingware.wingpro	code	Wing	hand
+com.wolfram.mathematica	code	Mathematica	hand
+com.wolfram.wolfram	code	Mathematica	hand
+com.xkoji.altair	code	Altair GraphQL Client	homebrew
+com.yoyogames.gms2	code	GameMaker	hand
+dev.kiro.desktop	code	Kiro	homebrew
+dev.pulsar-edit.pulsar	code	Pulsar	homebrew
+dev.zed.zed	code	Zed	homebrew
+dev.zed.zed-preview	code	Zed	homebrew
+eclipse.theia	code	Theia IDE	homebrew
+epp.package.committers	code	Eclipse IDE for Eclipse Committers	homebrew
+epp.package.cpp	code	Eclipse	homebrew
+epp.package.dsl	code	Eclipse IDE for Java and DSL Developers	homebrew
+epp.package.java	code	Eclipse	homebrew
+epp.package.jee	code	Eclipse	homebrew
+epp.package.php	code	Eclipse IDE for PHP Developers	homebrew
+epp.package.rcp	code	Eclipse for RCP and RAP Developers	homebrew
+fleet.app	code	Fleet	hand
+io.bdash	code	Bdash	homebrew
+io.beekeeperstudio.desktop	code	Beekeeper Studio	homebrew
+io.brackets.appshell	code	Brackets	hand
+io.dbcode.desktop	code	DBCode	homebrew
+io.github.zaneris.passenger	code	Passenger	homebrew
+io.hoppscotch.desktop	code	Hoppscotch	homebrew
+io.httpie.desktop	code	HTTPie	homebrew
+io.lapce	code	Lapce	homebrew
+io.phcode	code	Phoenix Code	homebrew
+jetbrains.jetprofile.asset	code	JetBrains PhpStorm	homebrew
+jetbrains.rider.71e559ef	code	JetBrains Rider	homebrew
+mu.codewith.mu-editor	code	Mu	hand
+net.linqpad.linqpad	code	LINQPad	hand
+net.sourceforge.sqlitebrowser	code	DB Browser for SQLite	homebrew
+net.sourceforge.supercollider	code	SuperCollider	homebrew
+nl.openoffice.bluefish	code	Bluefish	hand
+org.acidanthera.maciasl	code	MaciASL	homebrew
+org.apache.netbeans	code	NetBeans	hand
+org.bluej.bluej	code	BlueJ	homebrew
+org.codeblocks.codeblocks	code	Code::Blocks	hand
+org.codelite.codelite	code	CodeLite	hand
+org.dbgate	code	DbGate	homebrew
+org.eclipse.platform.ide	code	Eclipse	homebrew
+org.eclipse.sdk.ide	code	Eclipse	homebrew
+org.electron.popsql	code	PopSQL	homebrew
+org.geany.geany	code	Geany	hand
+org.gnu.aquamacs	code	Emacs	hand
+org.gnu.emacs	code	Emacs	homebrew
+org.godotengine.godot	code	Godot	homebrew
+org.greenfoot.greenfoot	code	Greenfoot	homebrew
+org.jgrasp.jgrasp	code	jgrasp	homebrew
+org.jkiss.dbeaver.core.product	code	DBeaver	homebrew
+org.jupyter.jupyterlab-desktop	code	JupyterLab	hand
+org.kde.kate	code	Kate	homebrew
+org.lazarus-ide.lazarus	code	Lazarus	hand
+org.lyx.lyx	code	LyX	hand
+org.minizinc.minizinc ide (bundled)	code	MiniZincIDE	homebrew
+org.minizinc.minizincide	code	MiniZincIDE	homebrew
+org.netbeans.ide.baseide	code	NetBeans	hand
+org.octave.octave	code	Octave	hand
+org.peterborgapps.smultron14	code	Smultron	hand
+org.pgadmin.pgadmin4	code	pgAdmin	homebrew
+org.processing.app	code	Processing	homebrew
+org.processing.four	code	Processing	homebrew
+org.python.idle	code	IDLE	hand
+org.qt-project.qtcreator	code	Qt Creator	homebrew
+org.r-project.r	code	R	hand
+org.redislabs.redisinsight-v2	code	RedisInsight	hand
+org.rstudio.rstudio	code	RStudio	hand
+org.springframework.boot.ide.branding.sts4	code	Spring Tool Suite	hand
+org.spyder-ide.spyder	code	Spyder	homebrew
+org.spyder-ide.spyder-6	code	Spyder	homebrew
+org.thonny.thonny	code	Thonny	homebrew
+org.tug.texworks	code	TeXworks	hand
+org.vim.macvim	code	Vim	homebrew
+org.wireshark.wireshark	code	Wireshark	homebrew
+studio.product	code	Anypoint Studio	homebrew
+texmaker	code	Texmaker	hand
+texshop	code	TeXShop	hand
+texstudio	code	TeXstudio	hand
+
+app.yosei.mac	remote	Yosei	homebrew
+cn.crossdesk.app	remote	CrossDesk	homebrew
+co.eclecticlight.vimy	remote	Vimy	homebrew
+codes.rambo.virtualbuddy	remote	VirtualBuddy	homebrew
+com.2x.client.mac	remote	Parallels Client	homebrew
+com.amazon.workspaces	remote	Amazon WorkSpaces	homebrew
+com.apple.remotedesktop	remote	Screen Sharing	hand
+com.apple.screensharing	remote	Screen Sharing	hand
+com.bluestacks.appplayer	remote	BlueStacks	homebrew
+com.bomgar.bomgar-rep	remote	BeyondTrust	hand
+com.boosteroid-games-s-r-l.boosteroid	remote	Boosteroid	homebrew
+com.boosteroid.macclient	remote	Boosteroid	homebrew
+com.carriez.rustdesk	remote	RustDesk	homebrew
+com.cendio.thinlinc.tlclient	remote	ThinLinc	hand
+com.citrix.authmanager	remote	Citrix Workspace	homebrew
+com.citrix.citrixreceiverlauncher	remote	Citrix Workspace	homebrew
+com.citrix.hdxrtcengine	remote	Citrix Workspace	homebrew
+com.citrix.receiver.icaviewer.mac	remote	Citrix Workspace	hand
+com.citrix.receiver.nomas	remote	Citrix Workspace	homebrew
+com.edovia.screens-5	remote	Screens	hand
+com.edovia.screens-connect	remote	Screens Connect	homebrew
+com.edovia.screens.mac	remote	Screens	hand
+com.edovia.screens5.mac	remote	Screens	hand
+com.edovia.screensconnect.shared	remote	Screens Connect	homebrew
+com.genymobile.genymotion	remote	Genymotion	homebrew
+com.genymobile.player	remote	Genymotion	homebrew
+com.genymobile.soft.genymotion	remote	Genymotion	homebrew
+com.genymotion.genymotion	remote	Genymotion	homebrew
+com.hoptodesk.hoptodesk	remote	HopToDesk	homebrew
+com.lemonmojo.royaltsx.app	remote	Royal TS	homebrew
+com.logmein.ignition	remote	LogMeIn Client	homebrew
+com.logmein.logmeinclient	remote	LogMeIn	hand
+com.macstadium.orkadesktop	remote	Orka Desktop	homebrew
+com.meta.virtualdesktop	remote	Meta Quest Virtual Display	homebrew
+com.microsoft.rdc.macos	remote	Windows App	hand
+com.moonlight-stream.moonlight	remote	Moonlight	homebrew
+com.nanosystems.supremo	remote	Supremo	hand
+com.netease.mumuplayer	remote	MuMu Player	hand
+com.netease.uuremote	remote	UU Remote	homebrew
+com.netease.uuremote.server	remote	UU Remote	homebrew
+com.nicesoftware.dcvviewer	remote	Amazon DCV	homebrew
+com.nomachine.nxdock	remote	NoMachine	homebrew
+com.nomachine.nxplayer	remote	NoMachine	hand
+com.nulana.remotixmac	remote	Remotix	hand
+com.nvidia.gfnpc.mall	remote	GeForce NOW	homebrew
+com.nvidia.nvcontainer	remote	NVIDIA GeForce NOW	homebrew
+com.oculus.remotedesktop	remote	Meta Quest Virtual Display	homebrew
+com.oculus.xr2ds.remotedesktop	remote	Meta Quest Virtual Display	homebrew
+com.oculus.xr2dsd	remote	Meta Quest Virtual Display	homebrew
+com.omnissa.horizon.client.mac	remote	Omnissa and VMware Horizon	homebrew
+com.omnissa.horizon.keyboard	remote	Omnissa Horizon Client	homebrew
+com.omnissa.horizonapp	remote	Omnissa Horizon Client	homebrew
+com.oray.sunlogin.macclient	remote	Sunlogin Client	homebrew
+com.p5sys.jump.connect	remote	Jump Desktop Connect	homebrew
+com.p5sys.jump.mac.viewer	remote	Jump Desktop	hand
+com.p5sys.jump.mac.viewer.web	remote	Jump Desktop	homebrew
+com.parallels.desktop.console	remote	Parallels Desktop	homebrew
+com.parallels.desktop.console.lssharedfilelist	remote	Parallels Desktop	homebrew
+com.parallels.parallels	remote	Parallels Desktop	homebrew
+com.parallels.parallels desktop	remote	Parallels Desktop	homebrew
+com.parallels.parallels desktop events	remote	Parallels Desktop	homebrew
+com.parallels.parallels desktop statistics	remote	Parallels Desktop	homebrew
+com.parallels.pdinfo	remote	Parallels Desktop	homebrew
+com.parallels.vm	remote	Parallels Desktop	hand
+com.philandro.anydesk	remote	AnyDesk	homebrew
+com.realvnc.rvncconnect	remote	RealVNC Connect Viewer	homebrew
+com.realvnc.vncviewer	remote	RealVNC Viewer	homebrew
+com.screenconnect.client	remote	ConnectWise ScreenConnect	hand
+com.splashtop.splashtop-business	remote	Splashtop	hand
+com.splashtop.stb.macosx	remote	Splashtop	homebrew
+com.tableplus.vmpal	remote	VMPal	homebrew
+com.teamviewer.teamviewer	remote	TeamViewer	homebrew
+com.teamviewer.teamviewerqs	remote	TeamViewer QuickSupport	homebrew
+com.tencent.start.mac.start	remote	START	homebrew
+com.tencent.start.mac.start.stgame	remote	START	homebrew
+com.teradici.pcoip-client	remote	HP Anyware (Teradici)	hand
+com.tigervnc.tigervnc	remote	TigerVNC	homebrew
+com.utmapp.utm	remote	UTM	homebrew
+com.valvesoftware.steamlink	remote	Steam Link	hand
+com.vmware.fusion	remote	VMware Workstation and Fusion	hand
+com.vmware.horizon	remote	Omnissa and VMware Horizon	hand
+com.zoho.assist	remote	Zoho Assist	hand
+io.nekohasekai.screensharing	remote	Open Screen Sharing	homebrew
+now.gg.bluestacks	remote	BlueStacks	hand
+org.ghostvm.ghostvm	remote	GhostVM	homebrew
+org.qemu.qemu	remote	QEMU	hand
+org.tigervnc.tigervnc	remote	TigerVNC	hand
+org.virtualbox.app.virtualboxvm	remote	VirtualBox	hand
+org.x2go.client	remote	X2Go	hand
+tv.parsec.www	remote	Parsec	homebrew
+
+3.5.0	game	ES-DE	homebrew
+com.bannister.kigb	game	KiGB	homebrew
+com.bannister.smsplus	game	SMS Plus	homebrew
+com.cockatrice.cockatrice	game	Cockatrice	homebrew
+com.cockatrice.oracle	game	Cockatrice	homebrew
+com.cockatrice.servatrice	game	Cockatrice	homebrew
+com.drhelius.gearboy	game	Gearboy	homebrew
+com.drhelius.gearsystem	game	Gearsystem	homebrew
+com.endrift.mgba-qt	game	mGBA	homebrew
+com.github.liji32.sameboy	game	SameBoy	homebrew
+com.google.android.performance.analyzer	game	Android Performance Analyzer	homebrew
+com.hiarcs.chess explorer	game	(Deep) HIARCS Chess Explorer	homebrew
+com.jagex.runescape	game	RuneScape	homebrew
+com.libretro.retroarch	game	RetroArch	homebrew
+com.libretro.retroarchnightly	game	RetroArch Metal Nightly	homebrew
+com.nakiwo.doukutsu	game	Cave Story	homebrew
+com.pokemon.pokemontcgl	game	Pokemon Trading Card Game Live	homebrew
+com.riotgames.leagueoflegends.gameclient	game	League of Legends	homebrew
+com.riotgames.leagueoflegends.leagueclientux	game	League of Legends	homebrew
+com.roblox.roblox	game	Roblox	homebrew
+com.roblox.robloxplayer	game	Roblox	homebrew
+com.roblox.robloxplayer.menubar	game	Roblox	homebrew
+com.roblox.robloxplayerchannel	game	Roblox	homebrew
+com.shatteredpixel.shatteredpixeldungeon.apple	game	Shattered Pixel Dungeon	homebrew
+com.snes9x.macos.snes9x	game	Snes9x	homebrew
+com.square-enix.finalfantasyxiv	game	Final Fantasy XIV	homebrew
+com.thepandemoniuminstitute.botc.app	game	Blood on the Clocktower Online	homebrew
+com.wildfiregames.0ad	game	0 A.D.	homebrew
+com.zwift.zwiftlauncher	game	Zwift	homebrew
+de.cockatrice.cockatrice	game	Cockatrice	homebrew
+edu.washington.foldit	game	Foldit	homebrew
+ganz.webkinz	game	Webkinz Classic	homebrew
+io.jor.billyfrontier	game	Billy Frontier	homebrew
+io.jor.bugdom	game	Bugdom	homebrew
+io.jor.bugdom2	game	Bugdom 2	homebrew
+io.jor.candycrisis	game	Candy Crisis	homebrew
+io.jor.cromagrally	game	Cro-Mag Rally	homebrew
+io.jor.mightymike	game	Mighty Mike	homebrew
+io.jor.nanosaur	game	Nanosaur	homebrew
+io.jor.nanosaur2	game	Nanosaur II: Hatchling	homebrew
+io.jor.ottomatic	game	Otto Matic	homebrew
+me.ignaciosanchez.gearboy	game	Gearboy	homebrew
+me.ignaciosanchez.gearsystem	game	Gearsystem	homebrew
+net.ccxvii.spatterlight	game	Spatterlight	homebrew
+net.openra.mod.hv	game	OpenHV	homebrew
+net.sourceforge.supertuxkart	game	SuperTuxKart	homebrew
+org.bungie.source.marathon	game	Marathon	homebrew
+org.bungie.source.marathon2	game	Marathon 2	homebrew
+org.bungie.source.marathoninfinity	game	Marathon Infinity	homebrew
+org.bzflag.bzflag	game	BZFlag	homebrew
+org.ddnetclient.app	game	DDNet	homebrew
+org.dolphin-emu.dolphin	game	Dolphin	homebrew
+org.es-de.frontend	game	ES-DE	homebrew
+org.luanti.luanti	game	Luanti	homebrew
+org.openttd.openttd	game	OpenTTD	homebrew
+org.scummvm.scummvm	game	ScummVM	homebrew
+sh.ppy.osu.lazer	game	osu!	homebrew
+
+app.bramble.desktop	password	Bramble	homebrew
+app.elpass.macos	password	Elpass	homebrew
+app.padloc	password	Padloc	homebrew
+ch.shiftcrypto.bitboxapp	password	BitBox	homebrew
+ch.shiftcrypto.wallet	password	BitBox	homebrew
+com.1password.1password	password	1Password	homebrew
+com.agilebits.onepassword7	password	1Password	hand
+com.app77.pwsafemac	password	Password Safe	hand
+com.apple.keychainaccess	password	Keychain Access	hand
+com.apple.loginwindow	password	SecurityAgent	hand
+com.apple.passwords	password	Passwords	hand
+com.apple.securityagent	password	SecurityAgent	hand
+com.authy.authy-mac	password	Authy	hand
+com.bitwarden.desktop	password	Bitwarden	homebrew
+com.btcpayserver.vault	password	BTCPayServer Vault	homebrew
+com.callpod.keepermac.lite	password	Keeper	hand
+com.dashlane.dashlane	password	Dashlane	hand
+com.dashlane.dashlanephonefinal	password	Dashlane	hand
+com.dswiss.securesafe.sync	password	SecureSafe	homebrew
+com.electron.daedalus-mainnet	password	Daedalus Mainnet	homebrew
+com.electron.neon	password	Neon Wallet	homebrew
+com.get-scatter.server	password	Scatter	homebrew
+com.greymass.anchordesktop.release	password	Anchor Wallet	homebrew
+com.hicknhacksoftware.macpass	password	MacPass	homebrew
+com.keepassium.mac	password	KeePassium and Strongbox	hand
+com.keepersecurity.passwordmanager	password	Keeper Password Manager	homebrew
+com.lamantine.stickypassword	password	Sticky Password	hand
+com.lastpass.lastpass	password	LastPass	hand
+com.lastpass.lastpassmacdesktop	password	LastPass	homebrew
+com.ledger.live	password	Ledger Live	homebrew
+com.markmcguill.strongbox.mac	password	KeePassium and Strongbox	hand
+com.mymonero.mymonero-desktop	password	MyMonero	homebrew
+com.nordsec.nordpass	password	NordPass	homebrew
+com.siber.roboform	password	RoboForm	hand
+com.sibersystems.roboform	password	RoboForm	homebrew
+com.sibersystems.roboformmac	password	RoboForm	homebrew
+com.sparrowwallet.sparrow	password	Sparrow Bitcoin Wallet	homebrew
+com.strongbox.mac.strongbox	password	KeePassium and Strongbox	hand
+com.yourcompany.monero-wallet-gui	password	Monero Wallet	homebrew
+com.yubico.yubioath	password	Yubico Authenticator	hand
+group.com.1password	password	1Password	homebrew
+in.sinew.enpass-desktop	password	Enpass	homebrew
+io.electrumsv.electrumsv	password	ElectrumSV	homebrew
+io.ente.auth.mac	password	Ente Auth	hand
+io.trezor.trezorsuite	password	Trezor Suite	homebrew
+keepassxc.keepassxc	password	KeePassXC	homebrew
+me.proton.authenticator	password	Proton Authenticator	hand
+me.proton.pass.electron	password	Proton Pass	homebrew
+net.antelle.keeweb	password	KeeWeb	homebrew
+one.mixin.messenger.desktop	password	Mixin Messenger Desktop	homebrew
+org.bitcoin.bitcoin-qt	password	Bitcoin Core	homebrew
+org.bitcoinfoundation.bitcoin-qt	password	Bitcoin Core	homebrew
+org.getmonero.monero-core	password	Monero Wallet	homebrew
+org.idrix.veracrypt	password	VeraCrypt	homebrew
+org.iota.firefly	password	Firefly	homebrew
+org.keepassx.keepassxc	password	KeePassXC	homebrew
+org.keepassxc.keepassxc	password	KeePassXC	homebrew
+org.litecoin.litecoin-qt	password	Litecoin	homebrew
+org.monero-project.monero-wallet-gui	password	Monero Wallet	homebrew
+org.qtpass	password	Pass (QtPass)	hand
+pw.buttercup.desktop	password	Buttercup	hand
+so.onekey.wallet.desktop	password	OneKey	homebrew
+solutions.specter.desktop	password	Specter	homebrew
+zksnacks.wasabiwallet	password	Wasabi Wallet	homebrew

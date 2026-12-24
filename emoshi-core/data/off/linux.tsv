@@ -1,0 +1,2057 @@
+# The programs for Linux emoshi stays off in, one a line: the program's file, or its window's application id, in small letters; why; its name; and
+# where that is from.
+# Why:
+#   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   terminal  what is typed is commands, as vim's ":wq"
+#   code      a colon is part of the language, or of the query
+#   remote    another computer's screen, which has its own emoshi or none
+#   game      its keys are not text
+#   password  what is typed is secret
+# From:
+#   hand         by hand, from what the program is known by
+#   discord      Discord's list of games, as arrpc-bun 2026-05-21 carries it (https://www.npmjs.com/package/arrpc-bun, MIT)
+#   flathub      Flathub's apps (https://flathub.org)
+#   ubuntu       Ubuntu 24.04's packages (https://archive.ubuntu.com)
+
+64gram	picker	64Gram	hand
+8x8-work	picker	8x8 Work	hand
+abaddon	picker	Abaddon	hand
+affine	picker	AFFiNE	hand
+airtable	picker	Airtable	hand
+all-in-one-messenger	picker	All-in-One Messenger	hand
+anytype	picker	Anytype	hand
+app.bluebubbles.bluebubbles	picker	BlueBubbles	flathub
+app.drey.paperplane	picker	Paper Plane	hand
+app.fluxer.fluxer	picker	Fluxer	flathub
+app.legcord.legcord	picker	Legcord	hand
+app.openbubbles.openbubbles	picker	OpenBubbles	flathub
+appflowy	picker	AppFlowy	hand
+armcord	picker	Legcord	hand
+asana	picker	Asana	hand
+awswickr	picker	AWS Wickr	hand
+ayugram-desktop	picker	AyuGram	hand
+basecamp	picker	Basecamp	hand
+beeper	picker	Beeper	hand
+beepertexts	picker	Beeper	hand
+bitrix24	picker	Bitrix24	hand
+briar-desktop	picker	Briar	hand
+bytedance-feishu	picker	Feishu	hand
+bytedance-lark	picker	Lark	hand
+capacities	picker	Capacities	hand
+caprine	picker	Caprine	hand
+cc.retroshare.retroshare-gui	picker	RetroShare-gui	flathub
+ch.threema.threema-desktop	picker	Threema	flathub
+ch.threema.threema-web-desktop	picker	Threema	hand
+ch.threema.threema-work-desktop	picker	Threema Work	flathub
+channel-talk	picker	Channel Talk	hand
+chanty	picker	Chanty	hand
+chat.commet.commetapp	picker	Commet	hand
+chat.delta.desktop	picker	Delta Chat	flathub
+chat.moin.moin	picker	Moin	flathub
+chat.quadrix.quadrix	picker	Quadrix	flathub
+chat.revolt.revoltdesktop	picker	Revolt	flathub
+chat.rocket.rocketchat	picker	Rocket.Chat	flathub
+chat.schildi.desktop	picker	SchildiChat	hand
+chat.simplex.simplex	picker	SimpleX Chat	flathub
+chat.stoat.stoat-desktop	picker	Stoat	hand
+chatterino	picker	Chatterino	hand
+chatwork	picker	Chatwork	hand
+cinny	picker	Cinny	hand
+ciscocollabhost	picker	Webex	hand
+clickup	picker	ClickUp	hand
+cliq	picker	Zoho Cliq	hand
+cn.feishu.feishu	picker	Feishu	flathub
+com.alibabainc.dingtalk	picker	DingTalk	hand
+com.axosoft.gitkraken	picker	GitKraken	flathub
+com.ayugram.desktop	picker	AyuGram	hand
+com.beeper.beeper	picker	Beeper	hand
+com.besoeasy.gupt	picker	GUPT	flathub
+com.chatterino.chatterino	picker	Chatterino	flathub
+com.cisco.webex	picker	Webex	hand
+com.dingtalk.dingtalk	picker	DingTalk	flathub
+com.discordapp.discord	picker	Discord	flathub
+com.discordapp.discordcanary	picker	Discord Canary	hand
+com.discordapp.discordptb	picker	Discord PTB	hand
+com.getferdi.ferdi	picker	Ferdi	hand
+com.getmailspring.mailspring	picker	Mailspring	flathub
+com.github.ismaelmartinez.teams_for_linux	picker	Microsoft Teams	flathub
+com.github.marktext.marktext	picker	MarkText	flathub
+com.github.quaternion	picker	Quaternion	ubuntu
+com.github.xeco23.wasistlos	picker	WasIstLos	hand
+com.github.zadam.trilium	picker	Trilium	hand
+com.guilded.guilded	picker	Guilded	hand
+com.icq.im	picker	ICQ	hand
+com.irccloud.irccloud	picker	IRCCloud	hand
+com.ktechpit.whatsie	picker	WhatSie	flathub
+com.logseq.logseq	picker	Logseq	flathub
+com.mattermost.desktop	picker	Mattermost	flathub
+com.meetfranz.franz	picker	Franz	flathub
+com.microsoft.teams	picker	Microsoft Teams	hand
+com.miro.miro	picker	Miro	hand
+com.poppingmoon.aria	picker	Aria for Misskey	flathub
+com.psi_im.psi	picker	Psi	hand
+com.pumble.pumble	picker	Pumble	hand
+com.qq.qq	picker	QQ	flathub
+com.rambox.rambox	picker	Rambox	hand
+com.ringcentral.ringcentral	picker	RingCentral	hand
+com.rtosta.zapzap	picker	ZapZap	flathub
+com.sindresorhus.caprine	picker	Caprine	flathub
+com.skype.client	picker	Skype	hand
+com.slack.slack	picker	Slack	flathub
+com.teamspeak.teamspeak	picker	TeamSpeak	flathub
+com.teamspeak.teamspeak3	picker	TeamSpeak	flathub
+com.tencent.wechat	picker	WeChat	flathub
+com.tencent.wemeet	picker	Tencent Meeting	flathub
+com.todoist.todoist	picker	Todoist	flathub
+com.tomjwatson.emote	picker	Emote	flathub
+com.valvesoftware.steam	picker	Steam	flathub
+com.viber.viber	picker	Viber	flathub
+com.vk.messenger	picker	VK Messenger	flathub
+com.wickr.wickrme	picker	Wickr Me	hand
+com.wire.wiredesktop	picker	Wire	hand
+com.zalo.zalo	picker	Zalo	hand
+com.zettlr.zettlr	picker	Zettlr	flathub
+com.zoho.cliq	picker	Cliq	flathub
+commet	picker	Commet	hand
+crisp	picker	Crisp	hand
+de.gonicus.gonnect	picker	GOnnect	flathub
+de.schmidhuberj.flare	picker	Flare	flathub
+deltachat	picker	Delta Chat	hand
+deltachat-desktop	picker	Delta Chat	hand
+desktop.clickup	picker	ClickUp	hand
+dev.geopjr.tuba	picker	Tuba	flathub
+dev.vencord.vesktop	picker	Vesktop	flathub
+dialpad	picker	Dialpad	hand
+dingtalk	picker	DingTalk	hand
+dino	picker	Dino	hand
+dino-im	picker	Dino	ubuntu
+discord	picker	Discord	hand
+discord-canary	picker	Discord Canary	hand
+discord-ptb	picker	Discord PTB	hand
+discordcanary	picker	Discord Canary	hand
+discorddevelopment	picker	Discord Development	hand
+discordptb	picker	Discord PTB	hand
+dissent	picker	Dissent	hand
+dorion	picker	Dorion	hand
+electronic-wechat	picker	WeChat	hand
+element	picker	Element	hand
+element-desktop	picker	Element	hand
+element-desktop-nightly	picker	Element Nightly	hand
+emote	picker	Emote	hand
+equibop	picker	Equibop	hand
+evernote	picker	Evernote	hand
+feishu	picker	Feishu	hand
+ferdi	picker	Ferdi	hand
+ferdium	picker	Ferdium	hand
+figma-linux	picker	FigJam and Figma	hand
+flare	picker	Flare	ubuntu
+flock	picker	Flock	ubuntu
+fluffychat	picker	FluffyChat	hand
+fm.cancel.ripcord	picker	Ripcord	flathub
+fractal	picker	Fractal	hand
+franz	picker	Franz	hand
+front	picker	Front	hand
+gajim	picker	Gajim	ubuntu
+gather	picker	Gather	hand
+github-desktop	picker	GitHub Desktop	hand
+gitkraken	picker	GitKraken	hand
+gnome-characters	picker	Emoji pickers of the system	ubuntu
+goofcord	picker	GoofCord	hand
+google-chat-linux	picker	Google Chat	hand
+goto	picker	GoTo	hand
+guilded	picker	Guilded	hand
+halloy	picker	Halloy	hand
+heptabase	picker	Heptabase	hand
+hey-mail	picker	HEY	hand
+icq	picker	ICQ	hand
+im.dino.dino	picker	Dino	flathub
+im.fluffychat.fluffychat	picker	FluffyChat	flathub
+im.kaidan.kaidan	picker	Conversations desktop (Kaidan)	flathub
+im.nheko.nheko	picker	nheko	flathub
+im.pidgin.pidgin	picker	Pidgin	flathub
+im.pidgin.pidgin3	picker	Pidgin	hand
+im.riot.riot	picker	Element	flathub
+imo	picker	imo	hand
+in.cinny.cinny	picker	Cinny	flathub
+info.cinfinity.goldstein	picker	Goldstein	flathub
+io.anytype.anytype	picker	Anytype	flathub
+io.appflowy.appflowy	picker	AppFlowy	flathub
+io.github.alamahant.selene	picker	Selene	flathub
+io.github.equicord.equibop	picker	Equibop	hand
+io.github.figma_linux.figma_linux	picker	FigJam and Figma	hand
+io.github.forkgram.tdesktop	picker	Forkgram	flathub
+io.github.gamingdoom.datcord	picker	Datcord	flathub
+io.github.iptux_src.iptux	picker	iptux	flathub
+io.github.kotatogram	picker	Kotatogram	flathub
+io.github.kukuruzka165.materialgram	picker	materialgram	flathub
+io.github.lanmessenger.lmc	picker	LAN Messenger	flathub
+io.github.mak448a.qtcord	picker	Qtcord	flathub
+io.github.milkshiift.goofcord	picker	GoofCord	hand
+io.github.mlm_games.mages	picker	Mages	flathub
+io.github.orangedrangon.android-messages-desktop	picker	Android Messages	flathub
+io.github.qtox.qtox	picker	Tox (qTox)	flathub
+io.github.quotient_im.quaternion	picker	Quaternion	flathub
+io.github.rabbitgramdesktop.rabbitgramdesktop	picker	rabbitGram	flathub
+io.github.shiftey.desktop	picker	GitHub Desktop	hand
+io.github.spacingbat3.webcord	picker	WebCord	flathub
+io.github.tdesktop_x64.tdesktop	picker	64Gram	hand
+io.github.tobagin.karere	picker	Karere	flathub
+io.github.trufae.parla	picker	Parla	flathub
+io.github.uowuo.abaddon	picker	Abaddon	hand
+io.github.utox.utox	picker	uTox	hand
+io.github.yshurik.ynotbit	picker	ynotbit	flathub
+io.keybase.client	picker	Keybase	hand
+io.typora.typora	picker	Typora	flathub
+io.wavebox.wavebox	picker	Wavebox	flathub
+irccloud	picker	IRCCloud	hand
+it.belloworld.mercurygram	picker	Mercurygram	flathub
+it.mijorus.smile	picker	Smile	flathub
+jami	picker	Jami	ubuntu
+jami-gnome	picker	Jami	hand
+kaidan	picker	Conversations desktop (Kaidan)	ubuntu
+kdeconnect-sms	picker	KDE Connect SMS	ubuntu
+keybase	picker	Keybase	hand
+kopete	picker	Kopete	ubuntu
+kotatogram-desktop	picker	Kotatogram	hand
+lark	picker	Lark	hand
+legcord	picker	Legcord	hand
+linear	picker	Linear	hand
+linuxqq	picker	QQ	hand
+logseq	picker	Logseq	hand
+mailspring	picker	Mailspring	hand
+marktext	picker	MarkText	hand
+mattermost-desktop	picker	Mattermost	hand
+max	picker	Max	hand
+miro	picker	Miro	hand
+missive	picker	Missive	hand
+moe.sable.client	picker	Sable	flathub
+neochat	picker	NeoChat	ubuntu
+net.jami.jami	picker	Jami	flathub
+network.loki.session	picker	Session	flathub
+nheko	picker	nheko	ubuntu
+notion	picker	Notion	ubuntu
+notion-app	picker	Notion	hand
+notion-app-enhanced	picker	Notion	hand
+notion-snap-reborn	picker	Notion	hand
+org.b3log.siyuan	picker	SiYuan	flathub
+org.briarproject.briar	picker	Briar	flathub
+org.equicord.equibop	picker	Equibop	flathub
+org.ferdium.ferdium	picker	Ferdium	flathub
+org.gajim.gajim	picker	Gajim	flathub
+org.gnome.characters	picker	Emoji pickers of the system	flathub
+org.gnome.fractal	picker	Fractal	flathub
+org.gnunet.messenger	picker	GNUnet Messenger	flathub
+org.kde.kdeconnect.sms	picker	KDE Connect SMS	ubuntu
+org.kde.kopete	picker	Kopete	hand
+org.kde.neochat	picker	NeoChat	flathub
+org.kde.ruqola	picker	Ruqola	flathub
+org.kde.spacebar	picker	Spacebar	ubuntu
+org.kde.tokodon	picker	Tokodon	flathub
+org.lightning_matrix.lightning	picker	Lightning	flathub
+org.signal.signal	picker	Signal	flathub
+org.squidowl.halloy	picker	Halloy	flathub
+org.telegram.desktop	picker	Telegram	flathub
+org.wizardchat.wizardchat	picker	WizardChat	flathub
+org.zulip.zulip	picker	Zulip	flathub
+page.codeberg.lk108.deltatouch	picker	DeltaTouch	flathub
+page.codeberg.sesivany.meshy	picker	Meshy	flathub
+paper-plane	picker	Paper Plane	hand
+pidgin	picker	Pidgin	ubuntu
+pro.affine.app	picker	AFFiNE	hand
+psi	picker	Psi	ubuntu
+psi-plus	picker	Psi	ubuntu
+psi-plus-webkit	picker	Psi+ Webkit	ubuntu
+pumble	picker	Pumble	hand
+pumpa	picker	Pumpa	ubuntu
+qq	picker	QQ	hand
+qtox	picker	Tox (qTox)	ubuntu
+quaternion	picker	Quaternion	ubuntu
+rambox	picker	Rambox	hand
+revolt-desktop	picker	Revolt	hand
+ricochet-im	picker	Ricochet IM	ubuntu
+ringcentral	picker	RingCentral	hand
+ripcord	picker	Ripcord	hand
+rocketchat	picker	Rocket.Chat	hand
+rocketchat-desktop	picker	Rocket.Chat	hand
+ru.max.max	picker	MAX	flathub
+ryver	picker	Ryver	hand
+schildichat-desktop	picker	SchildiChat	hand
+session-desktop	picker	Session	hand
+shift	picker	Shift	hand
+signal-desktop	picker	Signal	hand
+signal-desktop-beta	picker	Signal Beta	hand
+simplex	picker	SimpleX Chat	hand
+singlebox	picker	Singlebox	hand
+siyuan	picker	SiYuan	hand
+skype	picker	Skype	hand
+skypeforlinux	picker	Skype	hand
+slack	picker	Slack	hand
+slite	picker	Slite	hand
+sm.puri.chatty	picker	Chats	flathub
+smile	picker	Smile	hand
+so.libdb.dissent	picker	Dissent	flathub
+social.whalebird.whalebirddesktop	picker	Whalebird	hand
+software.haven.havendesktop	picker	Haven	flathub
+spacebar	picker	Spacebar	ubuntu
+spark	picker	Spark	hand
+station	picker	Station	hand
+steam	picker	Steam	ubuntu
+steamwebhelper	picker	Steam	hand
+stoat-desktop	picker	Stoat	hand
+teams	picker	Microsoft Teams	hand
+teams-for-linux	picker	Microsoft Teams	hand
+teamspeak	picker	TeamSpeak	hand
+telegram	picker	Telegram	hand
+telegram-desktop	picker	Telegram	hand
+texts	picker	Texts	hand
+threema-desktop	picker	Threema	hand
+tim	picker	TIM	hand
+todoist	picker	Todoist	hand
+tokodon	picker	Tokodon	ubuntu
+toxic	picker	Toxic	ubuntu
+trello	picker	Trello	hand
+trilium	picker	Trilium	hand
+trillian	picker	Trillian	hand
+ts3client	picker	TeamSpeak	hand
+ts3client_linux_amd64	picker	TeamSpeak	hand
+tuba	picker	Tuba	ubuntu
+twist	picker	Twist	hand
+typora	picker	Typora	hand
+us.zoom.zoom	picker	Zoom	flathub
+utox	picker	uTox	ubuntu
+vc.dion.dion	picker	Dion	flathub
+vesktop	picker	Vesktop	hand
+viber	picker	Viber	hand
+vk-messenger	picker	VK Messenger	hand
+vkteams	picker	VK Teams	hand
+wasistlos	picker	WasIstLos	hand
+wavebox	picker	Wavebox	hand
+webcord	picker	WebCord	hand
+webex	picker	Webex	hand
+wechat	picker	WeChat	hand
+wechat-uos	picker	WeChat	hand
+wemeetapp	picker	Tencent Meeting	hand
+whalebird	picker	Whalebird	hand
+whatsapp	picker	WhatsApp	hand
+whatsapp-desktop-linux	picker	WhatsApp	hand
+whatsapp-for-linux	picker	WhatsApp	hand
+whatsie	picker	WhatSie	hand
+wickrme	picker	Wickr Me	hand
+wire-desktop	picker	Wire	hand
+wxwork	picker	WeCom	hand
+xyz.armcord.armcord	picker	Legcord	hand
+yandex-messenger	picker	Yandex Messenger	hand
+zalo	picker	Zalo	hand
+zapzap	picker	ZapZap	hand
+zettlr	picker	Zettlr	hand
+zoom	picker	Zoom	ubuntu
+zulip	picker	Zulip	hand
+
+alacritty	terminal	Alacritty	ubuntu
+app.devsuite.ptyxis	terminal	Ptyxis	hand
+aterm	terminal	aterm	hand
+blackbox-terminal	terminal	Black Box	ubuntu
+com.gexperts.tilix	terminal	Tilix	ubuntu
+com.github.amezin.ddterm	terminal	Ddterm	hand
+com.github.lanoxx.tilda	terminal	Tilda	hand
+com.mitchellh.ghostty	terminal	Ghostty	hand
+com.raggesilver.blackbox	terminal	Black Box	ubuntu
+com.rioterm.rio	terminal	Rio	hand
+com.system76.cosmicterm	terminal	COSMIC Terminal	hand
+com.termius.termius	terminal	Termius	flathub
+contour	terminal	Contour	hand
+cool-retro-term	terminal	cool-retro-term	ubuntu
+cosmic-term	terminal	COSMIC Terminal	hand
+cutecom	terminal	CuteCom	ubuntu
+debian-uxterm	terminal	UXTerm	ubuntu
+debian-xterm	terminal	XTerm	ubuntu
+deepin-terminal	terminal	Deepin Terminal	ubuntu
+dev.commandline.waveterm	terminal	Wave	hand
+dev.warp.warp	terminal	Warp	hand
+electerm	terminal	electerm	hand
+eterm	terminal	Eterm	ubuntu
+extraterm	terminal	Extraterm	hand
+extratermqt	terminal	Extraterm	hand
+finalshell	terminal	FinalShell	hand
+foot	terminal	foot	ubuntu
+footclient	terminal	foot	ubuntu
+ghostty	terminal	Ghostty	hand
+gnome-terminal	terminal	GNOME Terminal	ubuntu
+gnome-terminal-server	terminal	GNOME Terminal	ubuntu
+guake	terminal	Guake	ubuntu
+hyper	terminal	Hyper	hand
+io.elementary.terminal	terminal	Pantheon Terminal	hand
+io.github.lxqt.qterminal	terminal	QTerminal	ubuntu
+io.github.subhra74.muon	terminal	Muon	flathub
+kgx	terminal	GNOME Console	ubuntu
+kitty	terminal	kitty	ubuntu
+konsole	terminal	Konsole	ubuntu
+lilyterm	terminal	LilyTerm	ubuntu
+lxterm	terminal	xterm	ubuntu
+lxterminal	terminal	LXTerminal	ubuntu
+mate-terminal	terminal	MATE Terminal	ubuntu
+mlterm	terminal	mlterm	ubuntu
+moserial	terminal	moserial	ubuntu
+org.alacritty.alacritty	terminal	Alacritty	hand
+org.codeberg.dnkl.foot	terminal	Foot	ubuntu
+org.codeberg.dnkl.footclient	terminal	Foot Client	ubuntu
+org.contourterminal.contour	terminal	Contour	hand
+org.electerm.electerm	terminal	electerm	hand
+org.gnome.console	terminal	GNOME Console	ubuntu
+org.gnome.moserial	terminal	moserial	flathub
+org.gnome.ptyxis	terminal	Ptyxis	hand
+org.gnome.ratnikov.ev.apps.termit	terminal	Termit	ubuntu
+org.gnome.terminal	terminal	GNOME Terminal	ubuntu
+org.guake.guake	terminal	Guake	hand
+org.kde.konsole	terminal	Konsole	ubuntu
+org.kde.qmlkonsole	terminal	QMLKonsole	ubuntu
+org.kde.yakuake	terminal	Yakuake	ubuntu
+org.wezfurlong.wezterm	terminal	WezTerm	hand
+pangoterm	terminal	PangoTerm	ubuntu
+pterm	terminal	PuTTY	ubuntu
+ptyxis	terminal	Ptyxis	hand
+putty	terminal	PuTTY	ubuntu
+pwsh	terminal	PowerShell	hand
+qterminal	terminal	QTerminal	ubuntu
+qterminal-drop	terminal	QTerminal drop down	ubuntu
+rio	terminal	Rio	ubuntu
+roxterm	terminal	ROXTerm	hand
+rxvt	terminal	urxvt	ubuntu
+rxvt-unicode	terminal	Rxvt Color Unicode Terminal	ubuntu
+sakura	terminal	Sakura	ubuntu
+securecrt	terminal	SecureCRT	hand
+st	terminal	st	ubuntu
+st-256color	terminal	st	hand
+tabby	terminal	Tabby	hand
+terminator	terminal	Terminator	ubuntu
+terminology	terminal	Terminology	ubuntu
+terminus	terminal	Terminus	ubuntu
+termit	terminal	Termit	ubuntu
+termius-app	terminal	Termius	hand
+tilda	terminal	Tilda	ubuntu
+tilix	terminal	Tilix	ubuntu
+uk.org.greenend.chiark.sgtatham.putty	terminal	PuTTY	flathub
+urxvt	terminal	urxvt	ubuntu
+urxvtd	terminal	urxvt	ubuntu
+uxterm	terminal	xterm	ubuntu
+warp-terminal	terminal	Warp	hand
+waveterm	terminal	Wave	hand
+wezterm	terminal	WezTerm	hand
+wezterm-gui	terminal	WezTerm	hand
+windterm	terminal	WindTerm	hand
+x3270	terminal	x3270	ubuntu
+xfce4-terminal	terminal	Xfce Terminal	ubuntu
+xiterm+thai	terminal	Thai X terminal	ubuntu
+xterm	terminal	xterm	ubuntu
+yakuake	terminal	Yakuake	ubuntu
+zutty	terminal	Zutty	ubuntu
+
+android-studio	code	Android Studio	hand
+anjuta	code	Anjuta	ubuntu
+antigravity	code	Antigravity	hand
+app.gummi.gummi	code	Gummi	flathub
+arduino	code	Arduino IDE	ubuntu
+arduino-ide	code	Arduino IDE	hand
+atom	code	Atom	hand
+azuredatastudio	code	Azure Data Studio	hand
+beekeeper-studio	code	Beekeeper Studio	hand
+binaryninja	code	Binary Ninja	hand
+bluefish	code	Bluefish	ubuntu
+bluej	code	BlueJ	hand
+brackets	code	Brackets	hand
+bruno	code	Bruno	hand
+cc.arduino.arduinoide	code	Arduino IDE	flathub
+cc.arduino.ide2	code	Arduino IDE	flathub
+code	code	Visual Studio Code	hand
+code-insiders	code	Visual Studio Code Insiders	hand
+code-oss	code	VSCodium	hand
+codeblocks	code	Code::Blocks	ubuntu
+codelite	code	CodeLite	ubuntu
+codium	code	VSCodium	hand
+com.cursor.cursor	code	Cursor	hand
+com.exafunction.windsurf	code	Windsurf	hand
+com.gesturedevelop.airsqlitemanager	code	Air SQLite Manager	flathub
+com.getpostman.postman	code	Postman	flathub
+com.github.dail8859.notepadnext	code	Notepad Next	flathub
+com.github.ilai_deutel.kibi	code	Kibi	flathub
+com.google.androidstudio	code	Android Studio	flathub
+com.helix_editor.helix	code	Helix	flathub
+com.indomitusgroup.indidatabase	code	indiDatabase	flathub
+com.inform7.ide	code	Inform	flathub
+com.inklestudios.inky	code	Inky	flathub
+com.jetbrains.clion	code	CLion	flathub
+com.jetbrains.datagrip	code	DataGrip	flathub
+com.jetbrains.dataspell	code	DataSpell	hand
+com.jetbrains.goland	code	GoLand	flathub
+com.jetbrains.intellij-idea-community	code	IntelliJ IDEA	flathub
+com.jetbrains.intellij-idea-ultimate	code	IntelliJ IDEA	flathub
+com.jetbrains.phpstorm	code	PhpStorm	flathub
+com.jetbrains.pycharm-community	code	PyCharm	flathub
+com.jetbrains.pycharm-professional	code	PyCharm	flathub
+com.jetbrains.rider	code	Rider	flathub
+com.jetbrains.rubymine	code	RubyMine	flathub
+com.jetbrains.rustrover	code	RustRover	flathub
+com.jetbrains.webstorm	code	WebStorm	flathub
+com.jpexs.decompiler.flash	code	JPEXS Free Flash Decompiler	flathub
+com.lite_xl.litexl	code	Lite XL	hand
+com.mongodb.compass	code	MongoDB Compass	flathub
+com.notepadqq.notepadqq	code	Notepadqq	flathub
+com.one_ware.oneware	code	OneWare	flathub
+com.redis.redisinsight	code	RedisInsight	flathub
+com.sublimemerge.app	code	Sublime Merge	flathub
+com.sublimetext.three	code	Sublime Text	hand
+com.sweetscape.zeroonezeroeditor	code	010 Editor	flathub
+com.usebruno.bruno	code	Bruno	flathub
+com.visualstudio.code	code	Visual Studio Code	flathub
+com.visualstudio.code-oss	code	Code - OSS	flathub
+com.visualstudio.code.insiders	code	Visual Studio Code Insiders	hand
+com.vscodium.codium	code	VSCodium	flathub
+com.vscodium.codium-insiders	code	VSCodium - Insiders	flathub
+com.wonderlandengine.editor	code	Wonderland Editor	flathub
+com.xamarin.monodevelop	code	MonoDevelop	hand
+com.zerobrane.studio	code	ZeroBrane Studio	flathub
+cppcheck-gui	code	Cppcheck	ubuntu
+cudatext	code	Cudatext	hand
+cursor	code	Cursor	ubuntu
+dbeaver	code	DBeaver	hand
+dbeaver-ce	code	DBeaver	hand
+dbgate	code	DbGate	hand
+de.renew.renew	code	Renew	flathub
+defold	code	Defold	hand
+dev.aadhil.webrendie	code	WebRendie	flathub
+dev.ensoft.ecode	code	ecode	flathub
+dev.gbstudio.gb-studio	code	GB Studio	flathub
+dev.k8slens.openlens	code	Lens	hand
+dev.lapce.lapce	code	Lapce	flathub
+dev.manufloso.sim_65c02	code	65C02 SIM	flathub
+dev.neovide.neovide	code	neovide	flathub
+dev.pulsar_edit.pulsar	code	Pulsar	flathub
+dev.skeditor.skeditor	code	SkEditor	flathub
+dev.zed.zed	code	Zed	flathub
+docker-desktop	code	Docker Desktop	hand
+drjava	code	DrJava	hand
+eclipse	code	Eclipse	hand
+edb	code	edb	ubuntu
+emacs	code	Emacs	ubuntu
+emacs-term	code	Emacs (Terminal)	ubuntu
+emacsclient	code	Emacs (Client)	ubuntu
+eric7_ide	code	eric7 IDE	ubuntu
+fleet	code	Fleet	hand
+fr.dwightstudio.jarmemu	code	JArmEmu	flathub
+fritzing	code	Fritzing	ubuntu
+gambas3	code	Gambas 3	ubuntu
+geany	code	Geany	ubuntu
+ghidra	code	Ghidra	hand
+gnome-builder	code	GNOME Builder	ubuntu
+gnuradio-companion	code	GNU Radio Companion	ubuntu
+godot	code	Godot	hand
+godot3	code	Godot	ubuntu
+grcc	code	GNU Radio Companion	ubuntu
+greenfoot	code	Greenfoot	hand
+groovyconsole	code	Groovy Console	ubuntu
+gummi	code	Gummi	ubuntu
+gvim	code	Vim	ubuntu
+heidisql	code	HeidiSQL	hand
+helix	code	Helix	ubuntu
+hoppscotch-desktop	code	Hoppscotch	hand
+httpie	code	HTTPie	ubuntu
+hx	code	Helix	hand
+ida	code	IDA	hand
+ida64	code	IDA	hand
+idle	code	IDLE	ubuntu
+idle3	code	IDLE	hand
+ilspy	code	ILSpy	hand
+insomnia	code	Insomnia	hand
+io.atom.atom	code	Atom	hand
+io.beekeeperstudio.studio	code	Beekeeper Studio	flathub
+io.brackets.brackets	code	Brackets	hand
+io.dbeaver.dbeavercommunity	code	DBeaver	flathub
+io.github.anil_e.codd	code	Codd	flathub
+io.github.comicalsoftwares.antimatter	code	Antimatter	flathub
+io.github.cudatext.cudatext-qt5	code	Cudatext	hand
+io.github.dman95.sasm	code	SASM	flathub
+io.github.epasveer.seer	code	seer	flathub
+io.github.eteran.edb-debugger	code	edb	flathub
+io.github.gnoooo.typst-ide	code	Typst IDE	flathub
+io.github.kanglin.serialportassistant	code	Serial Port Assistant	flathub
+io.github.thethirdone.rars	code	RARS	flathub
+io.github.zyedidia.micro	code	Micro Text Editor	flathub
+io.howl.editor	code	Howl	flathub
+io.httpie.httpie	code	HTTPie	flathub
+io.kurrent.navigator	code	Kurrent Navigator	flathub
+io.neovim.nvim	code	Neovim	flathub
+io.phcode	code	Phoenix Code	hand
+io.qt.qtcreator	code	Qt Creator	flathub
+jdev	code	JDeveloper	hand
+jed	code	Jed	ubuntu
+jetbrains-aqua	code	Aqua	hand
+jetbrains-client	code	JetBrains Gateway	hand
+jetbrains-clion	code	CLion	hand
+jetbrains-datagrip	code	DataGrip	hand
+jetbrains-dataspell	code	DataSpell	hand
+jetbrains-gateway	code	JetBrains Gateway	hand
+jetbrains-goland	code	GoLand	hand
+jetbrains-idea	code	IntelliJ IDEA	hand
+jetbrains-idea-ce	code	IntelliJ IDEA	hand
+jetbrains-mps	code	MPS	hand
+jetbrains-phpstorm	code	PhpStorm	hand
+jetbrains-pycharm	code	PyCharm	hand
+jetbrains-pycharm-ce	code	PyCharm	hand
+jetbrains-rider	code	Rider	hand
+jetbrains-rubymine	code	RubyMine	hand
+jetbrains-rustrover	code	RustRover	hand
+jetbrains-studio	code	Android Studio	hand
+jetbrains-webstorm	code	WebStorm	hand
+jetbrains-writerside	code	Writerside	hand
+jgrasp	code	jGRASP	hand
+juffed	code	JuffEd text editor	ubuntu
+jupyterlab-desktop	code	JupyterLab	hand
+kate	code	Kate	ubuntu
+kdevelop	code	KDevelop	ubuntu
+kile	code	Kile	ubuntu
+kiro	code	Kiro	hand
+labview	code	LabVIEW	hand
+lapce	code	Lapce	hand
+lazarus	code	Lazarus	hand
+lazarus-2.2.6	code	Lazarus (2.2.6)	ubuntu
+lazarus-ide	code	Lazarus	hand
+lens	code	Lens	hand
+lite-xl	code	Lite XL	hand
+lxvile	code	LXVile	ubuntu
+lyx	code	LyX	ubuntu
+mathematica	code	Mathematica	hand
+matlab	code	MATLAB	hand
+mcedit	code	Midnight Commander editor	ubuntu
+micro	code	Micro	ubuntu
+mongodb-compass	code	MongoDB Compass	hand
+monodevelop	code	MonoDevelop	hand
+mu-editor	code	Mu	hand
+mu.codewith.editor	code	Mu	ubuntu
+myeclipse	code	MyEclipse	hand
+mysql-workbench	code	MySQL Workbench	hand
+mysql-workbench-bin	code	MySQL Workbench	hand
+navicat	code	Navicat	hand
+neo4j-desktop	code	Neo4j Desktop	hand
+neovide	code	Neovim	hand
+net.sourceforge.qtspim	code	QtSpim	flathub
+net.sourceforge.squirrel_sql	code	SQuirreL SQL Client	flathub
+net.werwolv.imhex	code	ImHex	flathub
+net.xm1math.texmaker	code	Texmaker	flathub
+net.zdechov.app.lazfuck	code	LazFuck	flathub
+netbeans	code	NetBeans	hand
+nl.openoffice.bluefish	code	Bluefish	flathub
+notepadqq	code	Notepadqq	ubuntu
+nvim	code	Neovim	ubuntu
+nvim-qt	code	Neovim	ubuntu
+octave	code	Octave	ubuntu
+octave-gui	code	Octave	ubuntu
+org.apache.directory.studio	code	Apache Directory Studio	flathub
+org.apache.netbeans	code	NetBeans	flathub
+org.bluej.bluej	code	BlueJ	flathub
+org.codeblocks.codeblocks	code	Code::Blocks	flathub
+org.codelite.codelite	code	CodeLite	hand
+org.dbgate.dbgate	code	DbGate	flathub
+org.eclipse.committers	code	Eclipse	hand
+org.eclipse.iot.fourdiac.ide	code	Eclipse 4DIAC IDE	flathub
+org.eclipse.java	code	Eclipse	flathub
+org.eclipse.javaee	code	Eclipse	hand
+org.fritzing.fritzing	code	Fritzing	ubuntu
+org.geany.geany	code	Geany	flathub
+org.ghidra_sre.ghidra	code	Ghidra	flathub
+org.gnome.builder	code	GNOME Builder	flathub
+org.gnome.glade	code	Glade	ubuntu
+org.gnu.emacs	code	Emacs	flathub
+org.gnuradio.grc	code	GNU Radio Companion	ubuntu
+org.godotengine.godot	code	Godot	flathub
+org.godotengine.godot3	code	Godot 3	flathub
+org.godotengine.godot3sharp	code	Godot 3 (C#/.NET)	flathub
+org.greenfoot.greenfoot	code	Greenfoot	flathub
+org.kde.kate	code	Kate	flathub
+org.kde.kdevelop	code	KDevelop	flathub
+org.kde.kile	code	Kile	flathub
+org.kde.rkward	code	R	ubuntu
+org.lazarus_ide.lazarus	code	Lazarus	hand
+org.lyx.lyx	code	LyX	hand
+org.mirbsd.jupp.jmacs	code	jupp, programmer’s editor — Emacs flavour	ubuntu
+org.mirbsd.jupp.joe	code	jupp, programmer’s editor — JOE flavour	ubuntu
+org.mirbsd.jupp.jpico	code	jupp, programmer’s editor — jpico (pico, GNU nano) flavour	ubuntu
+org.mirbsd.jupp.jstar	code	jupp, programmer’s editor — jstar (old, pre-jupp, WordStar) flavour	ubuntu
+org.mirbsd.jupp.jupp	code	jupp, the Editor which sucks less	ubuntu
+org.notepadng.notepadng	code	Notepadng	flathub
+org.octave.octave	code	Octave	ubuntu
+org.pgadmin.pgadmin4	code	pgAdmin	flathub
+org.processing.processingide	code	Processing	flathub
+org.qt-project.qtcreator	code	Qt Creator	ubuntu
+org.qxmledit.qxmledit	code	QXmlEdit	flathub
+org.radare.iaito	code	Iaito	flathub
+org.scintilla.scite	code	SciTE	flathub
+org.soapui.soapui	code	SoapUI Open Source	flathub
+org.spyder_ide.spyder	code	Spyder	flathub
+org.sqlitebrowser.sqlitebrowser	code	DB Browser for SQLite	flathub
+org.texstudio.texstudio	code	TeXstudio	flathub
+org.thonny.thonny	code	Thonny	flathub
+org.tug.texworks	code	TeXworks	flathub
+org.ultimatepp.theide	code	TheIDE	flathub
+org.vim.vim	code	Vim	flathub
+org.vinegarhq.vinegar	code	Roblox Studio	flathub
+org.wireshark.wireshark	code	Wireshark	flathub
+org.wxhexeditor.wxhexeditor	code	wxHexEditor	flathub
+page.codeberg.jakobdev.jddbusdebugger	code	jdDBusDebugger	flathub
+pearai	code	PearAI	hand
+pgadmin4	code	pgAdmin	hand
+phoenix-code	code	Phoenix Code	hand
+positron	code	Positron	hand
+postman	code	Postman	hand
+processing	code	Processing	hand
+projectcenter	code	ProjectCenter	ubuntu
+proofgeneral	code	Proof General	ubuntu
+psychopy	code	PsychoPy	ubuntu
+pulsar	code	Pulsar	ubuntu
+qtcreator	code	Qt Creator	ubuntu
+re.sonny.commit	code	Commit	flathub
+re.sonny.playhouse	code	Playhouse	flathub
+re.sonny.workbench	code	Workbench	flathub
+redisinsight	code	RedisInsight	hand
+rest.insomnia.insomnia	code	Insomnia	flathub
+rkward	code	R	ubuntu
+rstudio	code	RStudio	hand
+sasm	code	SASM	ubuntu
+scite	code	AutoHotkey	ubuntu
+springtoolsuite4	code	Spring Tool Suite	hand
+spyder	code	Spyder	ubuntu
+spyder3	code	Spyder	hand
+sqldeveloper	code	SQL Developer	hand
+sqlitebrowser	code	DB Browser for SQLite	ubuntu
+stm32cubeide	code	STM32CubeIDE	hand
+studio-3t	code	Studio 3T	hand
+studio.planetpeanut.bobby	code	Bobby	flathub
+subl	code	Sublime Text	hand
+sublime_merge	code	Sublime Merge	hand
+sublime_text	code	Sublime Text	hand
+supercollideride	code	SuperCollider IDE	ubuntu
+tableplus	code	TablePlus	hand
+texmaker	code	Texmaker	ubuntu
+texstudio	code	TeXstudio	ubuntu
+texworks	code	TeXworks	ubuntu
+theia-ide	code	Theia IDE	hand
+thonny	code	Thonny	ubuntu
+trae	code	Trae	hand
+uex	code	UltraEdit	hand
+unity	code	Unity Editor	ubuntu
+unrealeditor	code	Unreal Editor	hand
+uxvile	code	UXVile	ubuntu
+vim	code	Vim	ubuntu
+void	code	Void	hand
+vscodium	code	VSCodium	hand
+windsurf	code	Windsurf	hand
+wing-101	code	Wing	hand
+wing-pro	code	Wing	hand
+wireshark	code	Wireshark	ubuntu
+wolframnb	code	Mathematica	hand
+wxhexeditor	code	wxHexEditor	ubuntu
+xjed	code	XJed	ubuntu
+xmaple	code	Maple	hand
+xmlcopyeditor	code	XML Copy Editor	ubuntu
+xstata	code	Stata	hand
+xstata-mp	code	Stata	hand
+xstata-se	code	Stata	hand
+xvile	code	XVile	ubuntu
+yaak	code	Yaak	hand
+yaak-app	code	Yaak	hand
+zed	code	Zed	hand
+zed-editor	code	Zed	hand
+zeditor	code	Zed	hand
+
+anydesk	remote	AnyDesk	hand
+clusterssh	remote	ClusterSSH	ubuntu
+com.anydesk.anydesk	remote	AnyDesk	flathub
+com.freerdp.freerdp	remote	FreeRDP	flathub
+com.github.muriloventuroso.easyssh	remote	EasySSH	ubuntu
+com.hoptodesk.hoptodesk	remote	HopToDesk	flathub
+com.moonlight_stream.moonlight	remote	Moonlight	flathub
+com.nvidia.geforcenow	remote	GeForce NOW	hand
+com.parsecgaming.parsec	remote	Parsec	flathub
+com.realvnc.vncviewer	remote	RealVNC Viewer	hand
+com.rustdesk.rustdesk	remote	RustDesk	flathub
+com.teamviewer.teamviewer	remote	TeamViewer	hand
+com.thincast.client	remote	Thincast Remote Desktop Client	flathub
+com.valvesoftware.steamlink	remote	Steam Link	flathub
+dcvviewer	remote	Amazon DCV	hand
+geforcenow	remote	GeForce NOW	hand
+genymotion	remote	Genymotion	hand
+genymotion-player	remote	Genymotion	hand
+gnome-boxes	remote	GNOME Boxes	ubuntu
+gnome-connections	remote	GNOME Connections	ubuntu
+horizon-client	remote	Omnissa and VMware Horizon	hand
+io.github.kanglin.rabbitremotecontrol	remote	Rabbit remote control	flathub
+io.github.retgal.dayon	remote	Dayon!	flathub
+io.github.totoshko88.rustconn	remote	RustConn	flathub
+krdc	remote	KRDC	ubuntu
+looking-glass-client	remote	Looking Glass	ubuntu
+moonlight	remote	Moonlight	hand
+moonlight-qt	remote	Moonlight	hand
+nxplayer	remote	NoMachine	hand
+nxplayer.bin	remote	NoMachine	hand
+org.gnome.boxes	remote	GNOME Boxes	ubuntu
+org.gnome.connections	remote	GNOME Connections	flathub
+org.kde.krdc	remote	KRDC	flathub
+org.remmina.remmina	remote	Remmina	flathub
+org.tigervnc.vncviewer	remote	TigerVNC	flathub
+org.virt_manager.virt-manager	remote	virt-manager	hand
+org.virt_manager.virt-viewer	remote	virt-manager	flathub
+parsecd	remote	Parsec	hand
+pcoip-client	remote	HP Anyware (Teradici)	hand
+pyhoca-gui	remote	PyHoca-GUI	ubuntu
+qemu	remote	QEMU	hand
+qemu-system-x86_64	remote	QEMU	ubuntu
+rdesktop	remote	rdesktop	ubuntu
+remmina	remote	Remmina	ubuntu
+remote-viewer	remote	virt-manager	ubuntu
+rustdesk	remote	RustDesk	hand
+scrcpy	remote	scrcpy	ubuntu
+scrcpy-console	remote	scrcpy (console)	ubuntu
+sdl-freerdp	remote	FreeRDP	hand
+se.cendio.tlclient	remote	ThinLinc Client	flathub
+spicy	remote	Spice	ubuntu
+splashtop-business	remote	Splashtop	hand
+ssvnc	remote	SSL/SSH VNC Viewer	ubuntu
+steamlink	remote	Steam Link	hand
+teamviewer	remote	TeamViewer	hand
+tlclient	remote	ThinLinc	hand
+veyon-master	remote	Veyon Master	ubuntu
+vinagre	remote	Vinagre	ubuntu
+virt-manager	remote	virt-manager	ubuntu
+virt-viewer	remote	virt-manager	ubuntu
+virtualboxvm	remote	VirtualBox	ubuntu
+vmplayer	remote	VMware Workstation and Fusion	hand
+vmware	remote	VMware Workstation and Fusion	hand
+vmware-view	remote	Omnissa and VMware Horizon	hand
+vncviewer	remote	RealVNC Viewer	hand
+waydroid	remote	Waydroid	hand
+wfica	remote	Citrix Workspace	hand
+wlfreerdp	remote	FreeRDP	ubuntu
+workspacesclient	remote	Amazon WorkSpaces	hand
+x2goclient	remote	X2Go	ubuntu
+xfreerdp	remote	FreeRDP	ubuntu
+xfreerdp3	remote	FreeRDP	ubuntu
+xpra	remote	Xpra	ubuntu
+xpra-gui	remote	Xpra	ubuntu
+xtigervncviewer	remote	TigerVNC	ubuntu
+
+2048	game	2048	ubuntu
+3dchess	game	3D Chess	ubuntu
+7kaa	game	Seven Kingdoms	ubuntu
+abe	game	Abe's Amazing Adventure	ubuntu
+adonthell-wastesedge	game	Adonthell -- Waste's Edge	ubuntu
+advent	game	Open Adventure	ubuntu
+airstrike	game	Airstrike	ubuntu
+allure	game	Allure of the Stars	ubuntu
+amoebax	game	Amoebax	ubuntu
+angband	game	Angband	ubuntu
+angrydd	game	Angry Drunken Dwarves	ubuntu
+antigravitaattori	game	Antigravitaattori	ubuntu
+app.drey.blurble	game	Blurble	flathub
+app.drey.multiplicationpuzzle	game	Multiplication Puzzle	flathub
+app.irori.irori	game	Irori	flathub
+app.ryujinx.ryujinx	game	Ryujinx (Ryubing)	flathub
+app.twintaillauncher.ttl	game	Twintail Launcher	flathub
+app.xemu.xemu	game	xemu	flathub
+app.xmcl.voxelum	game	X Minecraft Launcher	flathub
+ar.net.covacha.spelloff	game	Spelloff	flathub
+ares	game	ares	ubuntu
+as.may.moat	game	Museum of All Things	flathub
+asc	game	Advanced Strategic Command	ubuntu
+asciijump	game	asciijump	ubuntu
+at.vintagestory.vintagestory	game	Vintage Story	flathub
+atanks	game	Atomic Tanks	ubuntu
+atomix	game	Atomix	ubuntu
+au.org.zap.trader	game	Star Traders	ubuntu
+auralquiz	game	Auralquiz	ubuntu
+ballz	game	B.A.L.L.Z.	ubuntu
+bambam	game	BamBam	ubuntu
+barrage	game	Barrage	ubuntu
+bastet	game	Bastard Tetris	ubuntu
+bb	game	BB	ubuntu
+beneath-a-steel-sky	game	Beneath A Steel Sky	ubuntu
+berusky	game	Berusky	ubuntu
+berusky2	game	Berusky2	ubuntu
+between	game	Between	ubuntu
+billard-gl	game	Billard-GL	ubuntu
+biloba	game	Biloba	ubuntu
+blastem	game	BlastEm	ubuntu
+blinken	game	Blinken	ubuntu
+blobby	game	Blobby Volley 2	ubuntu
+bloboats	game	Bloboats	ubuntu
+blobwars	game	Blob Wars : Metal Blob Solid	ubuntu
+blockattack	game	Block Attack - Rise of the Blocks	ubuntu
+blockout2	game	BlockOut II	ubuntu
+blocks-of-the-undead	game	Blocks Of The Undead	ubuntu
+bomber	game	Bomber	ubuntu
+bovo	game	Bovo	ubuntu
+brainparty	game	Brain Party	ubuntu
+briquolo	game	Briquolo	ubuntu
+btanks	game	Battle Tanks	ubuntu
+bzflag	game	BZFlag	ubuntu
+c-evo-dh-gtk2	game	C-evo-dh GTK2	ubuntu
+c-evo-manual-gtk2	game	C-evo Manual GTK2	ubuntu
+ca._0ldsk00l.nestopia	game	Nestopia	flathub
+ca.parallel_launcher.parallellauncher	game	Parallel Launcher	flathub
+ca.victorz.acr.assaultcubereloaded	game	AssaultCube Reloaded	flathub
+cataclysm-tiles	game	Cataclysm: Dark Days Ahead	ubuntu
+caveexpress	game	CaveExpress	ubuntu
+cavepacker	game	CavePacker	ubuntu
+ceferino	game	Ceferino	ubuntu
+cen64-qt	game	CEN64-Qt	ubuntu
+ch.dragondreams.deigde	game	Dragengine IGDE	flathub
+ch.dragondreams.delauncher	game	Dragengine Launcher	flathub
+chessx	game	ChessX	ubuntu
+chroma	game	Chroma	ubuntu
+chromium-bsu	game	Chromium B.S.U.	ubuntu
+chromono	game	chro.mono	ubuntu
+club.zbridge.zbridge	game	Zbridge	flathub
+colobot	game	Colobot	ubuntu
+com.abagames.noiz2sa	game	noiz2sa	flathub
+com.abagames.rrootage	game	rRootage	flathub
+com.adilhanney.ricochlime	game	Ricochlime	flathub
+com.adilhanney.super_nonogram	game	Super Nonogram	flathub
+com.adilhanney.timing	game	Timing Trainer	flathub
+com.agatanawrot.karambola	game	Karambola	flathub
+com.agateau.pixelwheels	game	Pixel Wheels	flathub
+com.albiononline.albiononline	game	Albion Online	flathub
+com.alientrap.nexuiz-classic	game	Nexuiz Classic	flathub
+com.almaarijstudios.pxjr	game	Pixel Junior	flathub
+com.almaarijstudios.pxjrprof	game	Pixel Junior Prof	flathub
+com.alpineclient.alpineclient	game	Alpine Client	flathub
+com.blitterstudio.amiberry	game	Amiberry	flathub
+com.carpeludum.kegafusion	game	Kega Fusion	flathub
+com.chroniclogic.zatikon	game	Zatikon	flathub
+com.claudiocambra.brickbuster	game	BrickBuster	flathub
+com.coeck_studios.dinonuggys-journey	game	Dinonuggy's Journey	flathub
+com.corsixth.corsixth	game	CorsixTH	flathub
+com.daidouji.oneko	game	oneko	flathub
+com.deepvariations.deepvariations	game	DeepVariations	flathub
+com.dekomote.vermouth	game	Vermouth	flathub
+com.djoffe.davegnukem	game	Dave Gnukem	ubuntu
+com.djoffe.gnukem	game	Dave Gnukem	flathub
+com.donhopkins.micropolis	game	Micropolis	flathub
+com.dosbox.dosbox	game	DOSBox	flathub
+com.dosbox_x.dosbox-x	game	DOSBox-X	flathub
+com.eduke32.eduke32	game	EDuke32	flathub
+com.endlessnetwork.dragonsapprentice	game	Dragon’s Apprentice	flathub
+com.endlessnetwork.frogsquash	game	Frog Squash	flathub
+com.endlessnetwork.midnightmareteddy	game	Midnightmare Teddy	flathub
+com.endlessnetwork.missilemath	game	Missile Math	flathub
+com.endlessnetwork.passage	game	The Passage	flathub
+com.enjoyingfoss.parlera	game	Parlera	flathub
+com.epicgames.launcher	game	Epic Games Launcher	flathub
+com.epicgames.ut2004	game	Unreal Tournament 2004 Launcher	flathub
+com.epicgames.ut99	game	Unreal Tournament Launcher	flathub
+com.etlegacy.etlegacy	game	ET: Legacy	flathub
+com.exok.celeste64	game	Celeste 64	flathub
+com.fafarunner.fafarunner	game	FaFa Runner	flathub
+com.fightcade.fightcade	game	Fightcade	flathub
+com.frogatto.frogatto	game	Frogatto & Friends	flathub
+com.gamestarmechanic.gamestarmechanic	game	Gamestar Mechanic	flathub
+com.github._0negal.viper	game	Viper	flathub
+com.github.amatcoder.mednaffe	game	Mednaffe	flathub
+com.github.anuken.mindustry	game	Mindustry	flathub
+com.github.avojak.paint-spill	game	Paint Spill	flathub
+com.github.avojak.warble	game	Warble	flathub
+com.github.bvschaik.julius	game	Julius	flathub
+com.github.christianrauch.jahresarbeit-2003	game	Jahresarbeit 2003	flathub
+com.github.cubitect.cubiomes-viewer	game	Cubiomes Viewer	flathub
+com.github.iortcw.iortcw	game	IO Return to Castle Wolfenstein	flathub
+com.github.jms55.sandbox	game	Sandbox	flathub
+com.github.jnumm.pegsolitaire	game	Peg Solitaire	ubuntu
+com.github.juzzlin.dustracing2d	game	Dust Racing 2D	flathub
+com.github.k4zmu2a.spacecadetpinball	game	Space Cadet Pinball	flathub
+com.github.keriew.augustus	game	Augustus	flathub
+com.github.lxgr_linux.pokete	game	Pokete	flathub
+com.github.opentyrian.opentyrian	game	OpenTyrian	flathub
+com.github.polymeilex.neothesia	game	Neothesia	flathub
+com.github.rosalie241.rmg	game	Rosalie's Mupen GUI	flathub
+com.github.ryanakca.slingshot	game	Slingshot	flathub
+com.github.sakya.corechess	game	CoreChess	flathub
+com.github.shonumi.gbe-plus	game	GB Enhanced+	flathub
+com.github.sixpounder.gameoflife	game	Game of Life	flathub
+com.github.tkashkin.gamehub	game	GameHub	ubuntu
+com.github.tmewett.broguece	game	Brogue CE	flathub
+com.github.varnholt.dynablaster_revenge	game	Dynablaster Revenge	flathub
+com.github.xenoveritas.abuse	game	Abuse	flathub
+com.gitlab.coringao.cavestory-nx	game	Cave Story NX	flathub
+com.gitlab.coringao.jag	game	JAG	flathub
+com.holypangolin.animatch	game	Animatch	flathub
+com.howlingmoonsoftware.crayonball	game	Crayon Ball	flathub
+com.hylianmodding.modloader64	game	ModLoader64	flathub
+com.identicalsoftware.anagramarama	game	Anagramarama	flathub
+com.infochunk.openmadoola	game	OpenMadoola	flathub
+com.inventwithpython.flippy	game	Flippy	flathub
+com.jagex.runescape	game	RuneScape	flathub
+com.jaquadro.nbtexplorer	game	NBTExplorer	flathub
+com.kaniansky.tunneler	game	Tunneler	flathub
+com.ktechpit.hungrysnake	game	Hungry Snake	flathub
+com.libretro.retroarch	game	RetroArch	ubuntu
+com.lixgame.lix	game	Lix	flathub
+com.locomalito.abbayedesmorts	game	L'Abbaye des morts	flathub
+com.lowfuelmotorsport.lfmapp	game	LFM App	flathub
+com.lumarcgames.miniball	game	Miniball	flathub
+com.lunarclient.lunarclient	game	Lunar Client	flathub
+com.moddb.totalchaos	game	Total Chaos	flathub
+com.moddb.totalchaosretro	game	Total Chaos Retro Edition	flathub
+com.modrinth.modrinthapp	game	Modrinth App	flathub
+com.mojang.minecraft	game	Minecraft Launcher	flathub
+com.moulberry.pandoralauncher	game	Pandora Launcher	flathub
+com.outerwildsmods.owmods_gui	game	Outer Wilds Mod Manager	flathub
+com.overwolf.curseforge	game	CurseForge	flathub
+com.play0ad.zeroad	game	0 A.D.	flathub
+com.pokemmo.pokemmo	game	PokeMMO	flathub
+com.projecthawkthorne.hawkthorne	game	Journey to the Center of Hawkthorne	flathub
+com.q3rally.q3rally	game	Q3Rally	flathub
+com.qzandronum.q-zandronum	game	Q-Zandronum	flathub
+com.realm667.wolfenstein_blade_of_agony	game	Wolfenstein: Blade of Agony	flathub
+com.remnantsoftheprecursors.rotp	game	Remnants of the Precursors	flathub
+com.retrodev.blastem	game	Blastem	flathub
+com.revolutionarygamesstudio.thrivelauncher	game	Thrive	flathub
+com.richwhitehouse.bigpemu	game	BigPEmu	flathub
+com.rq3.reaction	game	Reaction	flathub
+com.scoutshonour.digital	game	Digital: A Love Story	flathub
+com.scoutshonour.dtipbijays	game	don't take it personally, babe, it just ain't your story	flathub
+com.sevenkfans.sevenkaa	game	Seven Kingdoms: Ancient Adversaries	flathub
+com.shatteredpixel.shatteredpixeldungeon	game	Shattered Pixel Dungeon	flathub
+com.simutrans.simutrans	game	Simutrans	flathub
+com.slugchess.slugchess	game	SlugChess	flathub
+com.snes9x.snes9x	game	Snes9x	flathub
+com.spacestation14.launcher	game	Space Station 14	flathub
+com.supermodel3.supermodel	game	Supermodel	flathub
+com.teeworlds.teeworlds	game	Teeworlds	flathub
+com.thebrokenrail.mcpireborn	game	Minecraft: Pi Edition: Reborn	flathub
+com.tic80.tic_80	game	TIC-80	flathub
+com.tuxpusher.tuxpusher	game	TuxPusher	flathub
+com.tuxpusher.tuxpusheraf	game	TuxPusher & Friends	flathub
+com.unfolding_machines.pum_lite	game	PUM Lite	flathub
+com.vba_m.visualboyadvance-m	game	VisualBoyAdvance-M	flathub
+com.viewizard.astromenace	game	AstroMenace	flathub
+com.voxdsp.aigeneratedgame	game	AI Generated Game	flathub
+com.voxdsp.astroimpact	game	AstroImpact	flathub
+com.voxdsp.cubeshooter	game	CubeShooter	flathub
+com.voxdsp.pacgal	game	PAC-GAL	flathub
+com.voxdsp.porydrive	game	PoryDrive	flathub
+com.voxdsp.seriousshooter	game	Serious Shooter	flathub
+com.voxdsp.snowboarder	game	Snowboarder	flathub
+com.voxdsp.snowling	game	Snowling	flathub
+com.voxdsp.spaceminer	game	Spaceminer	flathub
+com.voxdsp.templedriver	game	Temple Driver	flathub
+com.voxdsp.thecatrooms	game	The Catrooms	flathub
+com.voxdsp.tuxfishing	game	Tux Fishing	flathub
+com.voxdsp.tuxocide	game	Tuxocide	flathub
+com.voxdsp.tuxscape	game	TuxScape	flathub
+com.voxdsp.tuxscape2	game	TuxScape2	flathub
+com.voxdsp.tuxvsdragon	game	Tux VS Dragon	flathub
+com.voxdsp.voxelpaint	game	Voxel Paint	flathub
+com.voxdsp.voxelpaintpro	game	Voxel Paint Pro	flathub
+com.vysp3r.protonplus	game	ProtonPlus	flathub
+com.zandronum.zandronum	game	Zandronum	flathub
+com.zquestclassic.zquest	game	ZQuest Classic	flathub
+connectagram	game	Connectagram	ubuntu
+crimson	game	Crimson Fields	ubuntu
+crossfire-client	game	Crossfire Client	ubuntu
+csgo_linux64	game	Counter-Strike: Global Offensive	discord
+cube2	game	Cube2:Demo	ubuntu
+cultivation	game	Cultivation	ubuntu
+cutemaze	game	CuteMaze	ubuntu
+cuyo	game	Cuyo	ubuntu
+dangen	game	dangen	ubuntu
+davegnukem	game	Dave Gnukem	ubuntu
+ddnet	game	DDNet	ubuntu
+de.billardgl.billardgl	game	Billiards	flathub
+de.blobbyvolley.blobbyvolley2	game	Blobby Volley 2	flathub
+de.helden_software.helden5	game	Helden-Software	flathub
+de.informationsanarchistik.teapot.megamichi.duckrun	game	DuckRun	flathub
+de.nicokimmel.shadowcast-electron	game	shadowcast-electron	flathub
+de.sesu8642.feudaltactics	game	Feudal Tactics	flathub
+de.thejackimonster.chuckleexpress	game	Chuckle Express Demo	flathub
+de.thejackimonster.elevenseconds	game	11 Seconds Demo	flathub
+de.til7701.puzzled	game	Puzzled	flathub
+dev.andy128k.hearts	game	Hearts	flathub
+dev.ares.ares	game	ares	flathub
+dev.bambosh.unofficialhomestuckcollection	game	The Unofficial Homestuck Collection	flathub
+dev.bsnes.bsnes	game	bsnes	flathub
+dev.creeperkatze.full-steam-ahead	game	Full Steam Ahead	flathub
+dev.de4th.jazz2	game	Jazz² Resurrection	flathub
+dev.eden_emu.eden	game	Eden	flathub
+dev.ftb.ftb-app	game	FTB Electron App	flathub
+dev.hdos.hdos	game	HDOS	flathub
+dev.invrs.oxide	game	Oxide	flathub
+dev.j7126.combat_tracker	game	Combat Tracker	flathub
+dev.jamiethalacker.window_painter	game	Window Painter	flathub
+dev.mooday.squared	game	squared	flathub
+dev.mrquantumoff.mcmodpackmanager	game	Quadrant for Minecraft	flathub
+dev.project516.titledgames.microwave-man	game	Microwave Man	flathub
+dev.serwin.abere	game	Abe RE	flathub
+dev.serwin.anarchre	game	Anarch RE	flathub
+dev.stewlab.portawar	game	Porta War	flathub
+dk.tangramgames.mrrescue	game	Mr Rescue	flathub
+dodgindiamond2	game	Dodgin' Diamond 2	ubuntu
+dolphin-emu	game	Dolphin Emulator	ubuntu
+doomsday	game	Doomsday Engine	ubuntu
+dosbox	game	DOSBox Emulator	ubuntu
+drascula	game	Drascula: The Vampire Strikes Back	ubuntu
+drascula-french	game	Drascula: The Vampire Strikes Back (Français)	ubuntu
+drascula-german	game	Drascula: The Vampire Strikes Back (Deutsch)	ubuntu
+drascula-italian	game	Drascula: The Vampire Strikes Back (Italiano)	ubuntu
+drascula-spanish	game	Drascula: The Vampire Strikes Back (Español)	ubuntu
+dreamchess	game	DreamChess	ubuntu
+dsda-doom	game	DSDA-Doom	ubuntu
+edgar	game	The Legend of Edgar	ubuntu
+empire	game	VMS Empire	ubuntu
+enigma	game	Enigma	ubuntu
+etw	game	Eat The Whistle	ubuntu
+eu.fortysixandtwo.chessclock	game	Chess Clock	flathub
+eu.planete_kraus.tarot	game	The Amazing Rules Of TAROT	flathub
+eu.usdx.ultrastardeluxe	game	UltraStar Deluxe	flathub
+eu.vcmi.vcmi	game	VCMI	flathub
+explosive-c4	game	Explosive C4	ubuntu
+factorio	game	Factorio	discord
+fceux	game	Fceux	ubuntu
+fillets-ng	game	Fish Fillets	ubuntu
+flblocks	game	FLTK Block Attack!	ubuntu
+flcheckers	game	FLTK Checkers	ubuntu
+flight-of-the-amazon-queen	game	Flight of the Amazon Queen	ubuntu
+flightgear	game	FlightGear	ubuntu
+flsudoku	game	FLTK Sudoku	ubuntu
+foobillardplus	game	FooBillard++	ubuntu
+fr.free.gmassistant	game	GM-Assistant	ubuntu
+freedink	game	GNU FreeDink	ubuntu
+freedroidrpg	game	freedroidRPG	ubuntu
+freegish	game	FreeGish	ubuntu
+freesweep	game	Freesweep	ubuntu
+frozen-bubble	game	Frozen-Bubble	ubuntu
+fs-uae-arcade	game	FS-UAE Arcade	ubuntu
+funguloids	game	Funguloids	ubuntu
+fuse-gtk	game	Fuse (GTK)	ubuntu
+fuse-sdl	game	Fuse (SDL)	ubuntu
+gamazons	game	Gamazons	ubuntu
+games.zetsubou.anadventurersgallantry	game	An Adventurer's Gallantry	flathub
+games.zetsubou.humanitymustperish	game	Humanity Must Perish	flathub
+games.zetsubou.maxmassacre	game	Max Massacre	flathub
+games.zetsubou.sablesgrimoiredemo	game	Sable's Grimoire (Demo)	flathub
+games.zetsubou.wandernomore	game	Wander No More	flathub
+gamine	game	Gamine	ubuntu
+garden	game	Garden of Coloured Lights	ubuntu
+gav	game	GAV	ubuntu
+gbnclient	game	Gnome Batalla Naval client	ubuntu
+gbnserver	game	Gnome Batalla Naval server	ubuntu
+gg.gameglass.hub	game	GameGlass Hub	flathub
+gg.norisk.noriskclientlauncherv3	game	NoRisk Client Launcher	flathub
+ghextris	game	Ghextris	ubuntu
+gigalomania	game	Gigalomania	ubuntu
+gl-117	game	gl-117	ubuntu
+glob2	game	Globulation 2	ubuntu
+gm-assistant	game	GM-Assistant	ubuntu
+gmult	game	Multiplication Puzzle	ubuntu
+gnome-breakout	game	GNOME Breakout	ubuntu
+gnome-mastermind	game	Mastermind	ubuntu
+gnome-video-arcade	game	GNOME Video Arcade	ubuntu
+gnubg	game	GNU Backgammon	ubuntu
+gnugo	game	GnuGo	ubuntu
+gnujump	game	GNUjump	ubuntu
+granatier	game	Granatier	ubuntu
+gravitation	game	Gravitation	ubuntu
+greed	game	Greed	ubuntu
+gtans	game	Tangrams	ubuntu
+gtkatlantic	game	GtkAtlantic	ubuntu
+gweled	game	Gweled	ubuntu
+hatari	game	Hatari	ubuntu
+hedgewars	game	Hedgewars	ubuntu
+hex-a-hop	game	Hex-a-hop	ubuntu
+hexalate	game	Hexalate	ubuntu
+hitori	game	Hitori	ubuntu
+hoi4	game	Hearts of Iron IV	discord
+hyperrogue	game	HyperRogue	ubuntu
+in.org.dawn.wikilynx	game	wikiLYNX	flathub
+in.p1x.tanksoffreedom	game	Tanks of Freedom	flathub
+info.beyondallreason.bar	game	Beyond All Reason	flathub
+info.cemu.cemu	game	Cemu	flathub
+info.exult.exult	game	Exult Ultima VII Engine	flathub
+info.rttr.return-to-the-roots	game	Return to the Roots	flathub
+info.urbanterror.urbanterror	game	Urban Terror	flathub
+instead	game	INSTEAD	ubuntu
+io.blockloader.blockloader	game	BlockLoader	flathub
+io.edcd.edmarketconnector	game	E:D Market Connector	flathub
+io.github.alamahant.pawns	game	Pawns	flathub
+io.github.andrettin.wyrmsun	game	Wyrmsun	flathub
+io.github.appoutlet.gameoutlet	game	GameOutlet	flathub
+io.github.athanor_dev.athanor-launcher	game	Athanor	flathub
+io.github.basshift.recall	game	Recall	flathub
+io.github.benini.scid	game	SCID	flathub
+io.github.benjamimgois.goverlay	game	GOverlay	ubuntu
+io.github.bishop_333.omega-engine	game	OpenArena OmegA	flathub
+io.github.bollos00.libremines	game	LibreMines	flathub
+io.github.bommbomm34.latindefense	game	Latin Defense	flathub
+io.github.catpieleaf.stud	game	Stud	flathub
+io.github.chimi70.cosmic-expansion	game	Cosmic Expansion	flathub
+io.github.cockatrice.cockatrice	game	Cockatrice	flathub
+io.github.cortex_command_community.cortex-command-community-project	game	Cortex Command Community Project	flathub
+io.github.cxong.cdogs-sdl	game	C-Dogs SDL	flathub
+io.github.daid.emptyepsilon	game	EmptyEpsilon	flathub
+io.github.dalerank.akhenaten	game	Akhenaten	flathub
+io.github.dccxxv.dolm	game	Dolm	flathub
+io.github.denzilferreira.asteroid_shooter	game	Asteroid Shooter	flathub
+io.github.diegoivan.gatictactoe	game	GaticTacToe	flathub
+io.github.divverent.aaaaxy	game	AAAAXY	flathub
+io.github.doukutsu_rs.doukutsu-rs	game	doukutsu-rs	flathub
+io.github.dtsudo.symbiosischess	game	Symbiosis Chess	flathub
+io.github.dtsudo.tuxplanetspeedrunanypercent	game	Tux Planet Speedrun Any%	flathub
+io.github.dummerle.rare	game	Rare	flathub
+io.github.dxx_rebirth.dxx-rebirth	game	DXX-Rebirth	flathub
+io.github.ec_.quake3e.openarena	game	OpenArena	flathub
+io.github.eduszesz.evangelion	game	Evangelion	flathub
+io.github.elasota.aerofoil	game	Aerofoil	flathub
+io.github.endless_sky.endless_sky	game	Endless Sky	flathub
+io.github.everestapi.olympus	game	Olympus	flathub
+io.github.ezquake	game	ezQuake	flathub
+io.github.fabiangreffrath.doom	game	Crispy Doom	flathub
+io.github.fabiangreffrath.heretic	game	Crispy Heretic	ubuntu
+io.github.fabiangreffrath.hexen	game	Crispy Hexen	ubuntu
+io.github.fabiangreffrath.strife	game	Crispy Strife	ubuntu
+io.github.fabiangreffrath.woof	game	Woof!	ubuntu
+io.github.fastrizwaan.winezgui	game	WineZGUI	flathub
+io.github.faugus.faugus-launcher	game	Faugus	flathub
+io.github.fezlight.mine4ease	game	Mine4Ease	flathub
+io.github.forward_technologies_llc.pylux	game	Pylux	flathub
+io.github.fragglet.sdl_sopwith	game	Sopwith	flathub
+io.github.freedoom.freedm	game	FreeDM	ubuntu
+io.github.freedoom.phase1	game	Freedoom: Phase 1	ubuntu
+io.github.freedoom.phase2	game	Freedoom: Phase 2	ubuntu
+io.github.garglk.gargoyle	game	Gargoyle	flathub
+io.github.garrett_webb.terminalpolyominos	game	terminalpolyominos	flathub
+io.github.ggalya1.riscvadventure	game	RISC-V Adventure	flathub
+io.github.glaumar.qrookie	game	QRookie	flathub
+io.github.goldengnu.jeveassets	game	jEveAssets	flathub
+io.github.gopher64.gopher64	game	Gopher64	flathub
+io.github.grangerhub.tremulous	game	Tremulous	flathub
+io.github.heathcliff26.go-minesweeper	game	go-minesweeper	flathub
+io.github.hedge_dev.hedgemodmanager	game	Hedge Mod Manager	flathub
+io.github.hepfnepf.blutfest	game	Blutfest	flathub
+io.github.herve4m.hexkudo	game	Hexkudo	flathub
+io.github.hmlendea.geforcenow-electron	game	GeForce NOW Electron	flathub
+io.github.huderlem.porymap	game	Porymap	flathub
+io.github.hugomg.xjump-sdl	game	Xjump	flathub
+io.github.hurricangame.hurrican	game	Hurrican	flathub
+io.github.ihhub.fheroes2	game	fheroes2	flathub
+io.github.islammedmykindle.godotgem	game	godotGem	flathub
+io.github.ja2_stracciatella.ja2-stracciatella	game	Jagged Alliance 2 Stracciatella	flathub
+io.github.jotd666.gods-deluxe	game	Gods Deluxe	flathub
+io.github.kyuyrii.meganimus	game	Meganimus	flathub
+io.github.laserlicht.toweroops	game	Tower Oops!	flathub
+io.github.lavenderdotpet.librequake	game	LibreQuake	flathub
+io.github.lawstorant.boxflat	game	Boxflat	flathub
+io.github.lethal_guitar.rigelengine	game	RigelEngine	flathub
+io.github.lincity_ng.lincity-ng	game	LinCity-NG	flathub
+io.github.lloura.duelpy	game	Duel!	flathub
+io.github.lluciocc.shapebound	game	Shapebound	flathub
+io.github.lxndr.gswatcher	game	Game Server Watcher	flathub
+io.github.maddecoder.classic-rbdoom-3-bfg	game	Doom BFA	flathub
+io.github.masterbillwoo.riseofthepenguinsgb	game	Rise of the Penguins GB	flathub
+io.github.mbugni.alienseradicationtc	game	Aliens Eradication TC	flathub
+io.github.mimoguz.tripeaks-gdx	game	TriPeaks	flathub
+io.github.mimoguz.tripeaks_neue	game	TriPeaks NEUE	flathub
+io.github.mki1967.mki3dgame	game	MKI3D Game	flathub
+io.github.mlm_games.asteroids_revenge	game	Asteroids Revenge	flathub
+io.github.mlm_games.cavern-cravers	game	Cavern Cravers	flathub
+io.github.mlm_games.free-the-bugs	game	FreeTheBugs	flathub
+io.github.mlm_games.plutonic	game	Plutonic	flathub
+io.github.mmp.vice	game	Vice	flathub
+io.github.mrpiggy92.scriptedjourneys	game	Scripted Journeys	flathub
+io.github.msx80.doorsofdoomomicron	game	Doors of Doom	flathub
+io.github.msx80.turnsofwar	game	Turns Of War	flathub
+io.github.myst6re.makoureactor	game	Makou Reactor	flathub
+io.github.naikari.naikari	game	Naikari: Eye of Chaos	flathub
+io.github.neil_morrison44.pocket-sync	game	Pocket Sync	flathub
+io.github.nokse22.trivia-quiz	game	Trivia Quiz	flathub
+io.github.nokse22.ultimate-tic-tac-toe	game	Ultimate Tic Tac Toe	flathub
+io.github.noxworld_dev.opennox	game	OpenNox	flathub
+io.github.openglad.openglad	game	OpenGlad	flathub
+io.github.openhv.openhv	game	OpenHV	flathub
+io.github.openlf2.openlf2	game	OpenLF2	flathub
+io.github.paulwedeck.settlers-remake	game	JSettlers	flathub
+io.github.petitlapin.li-ri	game	Li-Ri	flathub
+io.github.pr_starfighter.starfighter	game	Project: Starfighter	flathub
+io.github.ptitseb.hydracastlelabyrinth	game	Hydra Castle Labyrinth	flathub
+io.github.punesemu.punes	game	puNES	flathub
+io.github.pyfa_org.pyfa	game	Pyfa	flathub
+io.github.querz.mcaselector	game	MCA Selector	flathub
+io.github.randovania.randovania	game	Randovania	flathub
+io.github.rangi42.polished-map	game	Polished Map	flathub
+io.github.rangi42.polished-map-plusplus	game	Polished Map++	flathub
+io.github.rangi42.tilemap-studio	game	Tilemap Studio	flathub
+io.github.rescator7.hearts	game	Hearts	flathub
+io.github.retux_game.retux	game	ReTux	flathub
+io.github.riftr.intelpy	game	IntelPy	flathub
+io.github.robertbeckebans.rbdoom-3-bfg	game	RBDOOM-3-BFG	flathub
+io.github.robertbeckebans.rbdoom3bfg-gl	game	RBDoom3BFG OpenGL	flathub
+io.github.sameboy.sameboy	game	SameBoy	flathub
+io.github.santiagocezar.maniatic-launcher	game	Maniatic Launcher	flathub
+io.github.savantsavior.lettersfall	game	LettersFall 110%	flathub
+io.github.savantsavior.t-crisis4	game	T-Crisis 4 110% A.I. Turbo Remix	flathub
+io.github.savantsavior.t-story	game	T-Story 110%	flathub
+io.github.searchandrescue2.sar2	game	Search and Rescue II	flathub
+io.github.sepehr_rs.sudoku	game	Sudoku	flathub
+io.github.sharkwouter.minigalaxy	game	Minigalaxy	flathub
+io.github.sharkwouter.oceanpop	game	OceanPop	flathub
+io.github.shiiion.primehack	game	PrimeHack	flathub
+io.github.signus_game.signus	game	Signus: The Artefact Wars	flathub
+io.github.sithlord48.blackchocobo	game	Black Chocobo	flathub
+io.github.smcameron.space-nerds-in-space	game	Space Nerds in Space	flathub
+io.github.snesrev.zelda3	game	zelda3	flathub
+io.github.soumyak4.swhub	game	SWHub	flathub
+io.github.srb2.rphys	game	SRB2 Reveries	flathub
+io.github.stella_emu.stella	game	Stella	flathub
+io.github.streetpea.chiaki4deck	game	chiaki-ng	flathub
+io.github.strikerx3.ymir	game	Ymir	flathub
+io.github.swordpuffin.hunt	game	Hunt	flathub
+io.github.swordpuffin.splices	game	Splices	flathub
+io.github.teamwheelwizard.wheelwizard	game	Wheel Wizard	flathub
+io.github.tfuxu.floodit	game	Flood It	flathub
+io.github.theforceengine.tfe	game	The Force Engine	flathub
+io.github.timcharper.emojiclu	game	EmojiClu	flathub
+io.github.tobagin.draughts	game	Draughts	flathub
+io.github.tomluchowski.opendungeonsplus	game	OpenDungeonsPlus	flathub
+io.github.trackballs.trackballs	game	Trackballs	flathub
+io.github.twanvl.magicseteditor2	game	MagicSetEditor	flathub
+io.github.vipaol.mobapp-game	game	Mobapp Game	flathub
+io.github.voidforce.qsprawl	game	SPRAWL 96	flathub
+io.github.voidworks_interactive.dronefallgame	game	Dronefall	flathub
+io.github.whelanh.scidcommunity	game	scidCommunity	flathub
+io.github.wivrn.wivrn	game	WiVRn server	flathub
+io.github.xolatgames.marknpaul	game	Mark versus Paul!	flathub
+io.github.xyproto.zsnes	game	ZSNES	flathub
+io.github.yairm210.unciv	game	Unciv	flathub
+io.github.yamanqd.antware	game	AntWare	flathub
+io.github.yesser_studios.bdgm	game	BDGM Player	flathub
+io.github.yesser_studios.pong	game	Pong	flathub
+io.github.youda008.doomrunner	game	Doom Runner	flathub
+io.github.zerospades.zerospades	game	ZeroSpades	flathub
+io.gitlab.aimtrain.aimtrain	game	Aim Train	flathub
+io.gitlab.ballz.ballz	game	B.A.L.L.Z.	flathub
+io.gitlab.cyberphantom52.sudoku_solver	game	Sudoku Solver	flathub
+io.gitlab.jazztickets.choria	game	choria	flathub
+io.gitlab.jazztickets.emptyclip	game	Empty Clip	flathub
+io.gitlab.jazztickets.irrlamb	game	irrlamb	flathub
+io.gitlab.jazztickets.openflap	game	openflap	flathub
+io.gitlab.lekernelpanic.sound-probe	game	Sound Probe	flathub
+io.gitlab.libregames.jumpnbump	game	Jump 'n Bump	flathub
+io.gitlab.stone_kingdoms.stonekingdoms	game	Stone Kingdoms	flathub
+io.itch.amcsquad.amcsquad	game	The AMC Squad	flathub
+io.itch.doctorm64.skippybot	game	Skippy The Bot	flathub
+io.itch.domestique_baston.domestique_baston	game	Domestique Baston	flathub
+io.itch.domestique_baston.errore_404_sprint_non_trovato	game	Errore 404: Sprint Non Trovato!	flathub
+io.itch.domestique_baston.java_jolt	game	Java Jolt!	flathub
+io.itch.domestique_baston.kindergarten_massaker	game	Kindergarten Massaker	flathub
+io.itch.keyikedalube_ndang.type-off	game	Type Off	flathub
+io.itch.tx00100xt.serioussamclassic	game	SeriousSamClassic	flathub
+io.itch.tx00100xt.serioussamclassic-vk	game	SeriousSamClassic-VK	flathub
+io.jor.bugdom	game	Bugdom	flathub
+io.jor.bugdom2	game	Bugdom 2	flathub
+io.jor.cromagrally	game	Cro-Mag Rally	flathub
+io.jor.mightymike	game	Mighty Mike	flathub
+io.jor.nanosaur	game	Nanosaur	flathub
+io.jor.nanosaur2	game	Nanosaur 2: Hatchling	flathub
+io.jor.ottomatic	game	Otto Matic	flathub
+io.mgba.mgba	game	mGBA	flathub
+io.openrct2.openrct2	game	OpenRCT2	flathub
+io.osdn.simplesok	game	Simple Sokoban	flathub
+io.sourceforge.clonekeenplus	game	Commander Genius	flathub
+io.sourceforge.pentobi	game	Pentobi	flathub
+io.sourceforge.pipewalker.pipewalker	game	PipeWalker	flathub
+io.sourceforge.pysolfc.pysolfc	game	PySolFC	flathub
+io.sourceforge.trigger_rally.triggerrally	game	Trigger Rally	flathub
+io.sourceforge.ysoccer	game	YSoccer	flathub
+io.sourceforge.zaz	game	Zaz	flathub
+io.thenexusavenger.nexus-lu-launcher	game	Nexus LU Launcher	flathub
+io.thp.numptyphysics	game	Numpty Physics	flathub
+ironseed	game	Ironseed	ubuntu
+it.mq1.tinywiibackupmanager	game	TinyWiiBackupManager	flathub
+jag	game	JAG	ubuntu
+jester	game	Jester	ubuntu
+jp.yvt.openspades	game	OpenSpades	flathub
+jumpnbump	game	Jump 'n Bump	ubuntu
+jumpnbump-menu	game	Jump 'n Bump Menu	ubuntu
+kaces	game	KAces	ubuntu
+kajongg	game	Kajongg	ubuntu
+kanagram	game	Kanagram	ubuntu
+kapman	game	Kapman	ubuntu
+katomic	game	KAtomic	ubuntu
+kblackbox	game	KBlackbox	ubuntu
+kblocks	game	KBlocks	ubuntu
+kbounce	game	KBounce	ubuntu
+kbreakout	game	KBreakOut	ubuntu
+kcanfield	game	KCanfield	ubuntu
+kcribbage	game	KCribbage	ubuntu
+kdiamond	game	KDiamond	ubuntu
+kdominos	game	KDominos	ubuntu
+kfourinline	game	KFourInLine	ubuntu
+kgoldrunner	game	KGoldrunner	ubuntu
+khangman	game	KHangMan	ubuntu
+kigo	game	Kigo	ubuntu
+killbots	game	Killbots	ubuntu
+kiriki	game	Kiriki	ubuntu
+kjumpingcube	game	KJumpingCube	ubuntu
+kklondike	game	KKlondike	ubuntu
+klickety	game	Klickety	ubuntu
+klickety --ksamemode	game	KSame	ubuntu
+klines	game	Kolor Lines	ubuntu
+kmahjongg	game	KMahjongg	ubuntu
+kmcarlo	game	KMCarlo	ubuntu
+kmines	game	KMines	ubuntu
+kmontana	game	KMontana	ubuntu
+knavalbattle	game	Naval Battle	ubuntu
+knetwalk	game	KNetWalk	ubuntu
+knights	game	KNights	ubuntu
+kolf	game	Kolf	ubuntu
+kollision	game	Kollision	ubuntu
+konquest	game	Konquest	ubuntu
+kpat	game	KPatience	ubuntu
+krank	game	Krank	ubuntu
+kraptor	game	Kraptor	ubuntu
+kreversi	game	KReversi	ubuntu
+kshisen	game	KShisen	ubuntu
+ksirk	game	KsirK	ubuntu
+ksirkskineditor	game	KsirK	ubuntu
+kslyfox	game	KSlyfox	ubuntu
+ksnakeduel	game	KSnakeDuel	ubuntu
+kspaceduel	game	KSpaceDuel	ubuntu
+kspider	game	KSpider	ubuntu
+ksquares	game	KSquares	ubuntu
+ksudoku	game	KSudoku	ubuntu
+ktabby	game	KTabby	ubuntu
+kthieves	game	KThieves	ubuntu
+ktowers	game	KTowers	ubuntu
+ktuberling	game	Potato Guy	ubuntu
+kubrick	game	Kubrick	ubuntu
+laby	game	Laby	ubuntu
+late	game	Late	ubuntu
+lbreakouthd	game	LBreakoutHD	ubuntu
+lierolibre	game	lierolibre	ubuntu
+lincity-ng	game	Lincity-NG	ubuntu
+liquidwar	game	Liquid War	ubuntu
+lmarbles	game	LMarbles	ubuntu
+lol.siembra.tuxtypeplus	game	Tux Typing+	flathub
+lordsawar	game	LordsAWar!	ubuntu
+lskat	game	LSkat	ubuntu
+lugaru	game	Lugaru HD	ubuntu
+lure-of-the-temptress	game	Lure of the Temptress	ubuntu
+lv.martinsz.millionaire	game	Who Wants To Be a Millionaire	flathub
+maelstrom	game	Maelstrom	ubuntu
+mame	game	MAME™ Arcade Emulator	ubuntu
+manaplus	game	ManaPlus	ubuntu
+marsshooter	game	M.A.R.S.	ubuntu
+matanza	game	Matanza	ubuntu
+me.breakgim.runa	game	Runa	flathub
+me.drewol.unnamed-sdvx-clone	game	Unnamed SDVX Clone	flathub
+me.njean.shootingpactris	game	Shooting Pactris	flathub
+mednaffe	game	Mednaffe	ubuntu
+megaglest	game	MegaGlest	ubuntu
+miceamaze	game	MiceAmaze	ubuntu
+micropolis	game	Micropolis	ubuntu
+minigalaxy	game	Minigalaxy	ubuntu
+mobi.snowball.snowball	game	Snowball	flathub
+moe.launcher.an-anime-game-launcher	game	An Anime Game Launcher	flathub
+moe.launcher.honkers-launcher	game	Honkers Launcher	flathub
+moe.launcher.sleepy-launcher	game	Sleepy Launcher	flathub
+moe.launcher.the-honkers-railway-launcher	game	The Honkers Railway Launcher	flathub
+moe.nomm.nomm	game	NOMM	flathub
+mokomaze	game	Mokomaze	ubuntu
+moon-lander	game	Moon Lander	ubuntu
+moria	game	Moria	ubuntu
+morris	game	Morris	ubuntu
+mousetrap	game	Mousetrap	ubuntu
+mrboom	game	Mr.Boom	ubuntu
+mrrescue	game	Mr Rescue	ubuntu
+naev	game	Naev	ubuntu
+nbsdgames	game	NBSDGAMES!	ubuntu
+nestopia	game	Nestopia	ubuntu
+net.andyofniall.missingno	game	Missingno	flathub
+net.asceai.meritous	game	Meritous	ubuntu
+net.blockattack.game	game	Block Attack - Rise of the Blocks	flathub
+net.blockout.blockoutii	game	BlockOut II	flathub
+net.clonehero.clonehero	game	Clone Hero	flathub
+net.cubers.assault.assaultcube	game	AssaultCube	flathub
+net.darkradiant.darkradiant	game	DarkRadiant	flathub
+net.dengine.doomsday	game	Doomsday Engine	flathub
+net.exofactory.exofactorydemo	game	Exofactory Demo 2	flathub
+net.freerct.freerct	game	FreeRCT	flathub
+net.froemling.bombsquad	game	BombSquad	flathub
+net.goatattack.goatattack	game	Goat Attack	flathub
+net.gpro.gproapp	game	GPRO	flathub
+net.gradator.gtkatlantic	game	GtkAtlantic	flathub
+net.hhoney.candy	game	Candy Wrapper	flathub
+net.hhoney.rota	game	ROTA Bend Gravity	flathub
+net.hhoney.tinycrate	game	Tiny Crate	flathub
+net.huitsi.paralleloverhead	game	Parallel Overhead	flathub
+net.huitsi.phantomoverload	game	Phantom Overload	flathub
+net.jockx.kulki	game	Kulki	flathub
+net.krafting.hexcolordle	game	Hex Colordle	flathub
+net.krafting.pedantik	game	PedantiK	flathub
+net.krafting.semantik	game	SemantiK	flathub
+net.kubux.muehle	game	Muehle	flathub
+net.kuribo64.melonds	game	melonDS	flathub
+net.labymod.labymod	game	Laby Launcher	flathub
+net.launchpad.gmult	game	Multiplication Puzzle	ubuntu
+net.launchpad.pybik	game	Pybik	ubuntu
+net.leatherclient.leatherclient	game	Leather Client	flathub
+net.longturn.freeciv21	game	Freeciv21	flathub
+net.mccompanion.mccompanion	game	MCCompanion	flathub
+net.minetest.minetest	game	Minetest	ubuntu
+net.nmlgc.rec98.sh01	game	Shuusou Gyoku (Engine)	flathub
+net.nogasgofast.adventure_wrench	game	Adventure Wrench	flathub
+net.odamex.odamex	game	Odamex	flathub
+net.olofson.kobodeluxe	game	Kobo Deluxe	flathub
+net.openbve_project.openbve	game	OpenBVE	flathub
+net.openra.openra	game	OpenRA	flathub
+net.pcsx2.pcsx2	game	PCSX2	flathub
+net.pioneerspacesim.pioneer	game	Pioneer	flathub
+net.pistegamez.pekkakana2	game	Pekka Kana 2	flathub
+net.pokerth.pokerth	game	PokerTH	flathub
+net.ptilouk.littlebrats	game	Little Brats!	flathub
+net.ptilouk.nokta	game	Nokta	flathub
+net.ptilouk.superfluous	game	Superfluous Returnz	flathub
+net.qcde.qcde	game	QC: Doom Edition	flathub
+net.redeclipse.redeclipse	game	Red Eclipse	flathub
+net.rpcs3.rpcs3	game	RPCS3	flathub
+net.runelite.runelite	game	RuneLite	flathub
+net.sf.vice	game	VICE	flathub
+net.shadps4.shadps4	game	shadPS4	flathub
+net.sourceforge.atanks	game	Atomic Tanks	flathub
+net.sourceforge.btanks	game	Battle Tanks	flathub
+net.sourceforge.chessx	game	ChessX	flathub
+net.sourceforge.dunelegacy	game	Dune Legacy	flathub
+net.sourceforge.extremetuxracer	game	Extreme Tux Racer	flathub
+net.sourceforge.fillets	game	Fish Fillets	flathub
+net.sourceforge.fretsonfire	game	Frets on Fire	flathub
+net.sourceforge.fuse_emulator.fuse	game	Fuse	flathub
+net.sourceforge.lgames.barrage	game	Barrage	flathub
+net.sourceforge.lgames.lbreakouthd	game	LBreakoutHD	flathub
+net.sourceforge.lgames.lgeneral	game	LGeneral	flathub
+net.sourceforge.lgames.lmarbles	game	LMarbles	flathub
+net.sourceforge.lgames.lpairs2	game	LPairs2	flathub
+net.sourceforge.lgames.ltris	game	LTris2	flathub
+net.sourceforge.m64py.m64py	game	M64Py	flathub
+net.sourceforge.mars-game	game	M.A.R.S. - A ridiculous shooter	flathub
+net.sourceforge.openlierox	game	OpenLieroX	flathub
+net.sourceforge.pipewalker.pipewalker	game	Pipewalker	ubuntu
+net.sourceforge.quakespasm.quakespasm	game	Quakespasm	flathub
+net.sourceforge.ri-li	game	Ri-li	flathub
+net.sourceforge.scidvspc.scidvspc	game	ScidvsPC	flathub
+net.sourceforge.sdl-ball	game	SDL-Ball	flathub
+net.sourceforge.teo	game	Teo	flathub
+net.sourceforge.tomatoes.ihavenotomatoes	game	I Have No Tomatoes	flathub
+net.sourceforge.torcs	game	TORCS	flathub
+net.sourceforge.tuxfootball	game	Tux Football	flathub
+net.sourceforge.uhexen2.uhexen2	game	Hexen II: Hammer of Thyrion	flathub
+net.sourceforge.uqm_mods.uqm-megamod	game	The Ur-Quan Masters HD MegaMod	flathub
+net.stabyourself.nottetris2	game	Not Tetris 2	flathub
+net.supertuxkart.supertuxkart	game	SuperTuxKart	flathub
+net.tabletopclub.tabletopclub	game	Tabletop Club	flathub
+net.tedomum.capbattleship	game	Cap: Pirate Battleship	flathub
+net.unvanquished.unvanquished	game	Unvanquished	flathub
+net.veloren.airshipper	game	Airshipper	flathub
+net.veloren.veloren	game	Veloren	flathub
+net.warsow.warsow	game	Warsow	flathub
+net.windower.lumoria	game	Lumoria	flathub
+net.worldofpadman.wop	game	World of PADMAN	flathub
+net.wz2100.warzone2100	game	Warzone 2100	ubuntu
+net.wz2100.wz2100	game	Warzone 2100	flathub
+net.zdechov.app.c-evo	game	C-evo: New Horizons	flathub
+net.zdechov.app.translines	game	TransLines	flathub
+net.zdechov.app.tunneler	game	Tunneler	flathub
+net.zdechov.app.x2048	game	2048	flathub
+net.zdechov.app.xtactics	game	xTactics	flathub
+net.zgcoder.skycheckers	game	Sky Checkers	flathub
+nethack-console	game	NetHack (No GUI)	ubuntu
+nethack-qt	game	NetHack Qt	ubuntu
+nethack-x11	game	X NetHack	ubuntu
+neverball	game	Neverball	ubuntu
+neverputt	game	Neverputt	ubuntu
+nexuiz	game	Nexuiz Classic	ubuntu
+nikos.chantziaras.qtads	game	QTads	ubuntu
+nikwi	game	Nikwi Deluxe	ubuntu
+nl.lostboys.rollemup	game	Roll 'm Up	flathub
+oneko	game	Oneko	ubuntu
+openarena	game	OpenArena	ubuntu
+opencity	game	OpenCity	ubuntu
+openclonk	game	OpenClonk	ubuntu
+openmsx-catapult	game	openMSX Catapult	ubuntu
+openssn	game	OpenSSN	ubuntu
+openttd	game	OpenTTD	ubuntu
+openyahtzee	game	Open Yahtzee	ubuntu
+orbital-eunuchs-sniper	game	Orbital Eunuchs Sniper	ubuntu
+org._2006scape.launcher	game	2006Scape	flathub
+org._2009scape.launcher	game	2009scape	flathub
+org._99managers.futsal-edition	game	99Managers Futsal	flathub
+org.alienarena.alienarena	game	Alien Arena	flathub
+org.armagetronad.armagetronad	game	Armagetron Advanced	ubuntu
+org.armagetronad.armagetronadvanced	game	Armagetron Advanced	flathub
+org.artsoft.rocksndiamonds	game	Rocks'n'Diamonds	flathub
+org.asc_hq.asc	game	Advanced Strategic Command	flathub
+org.azahar_emu.azahar	game	Azahar	flathub
+org.bitbucket.puzzle-jigsaw	game	puzzle-jigsaw	ubuntu
+org.bitbucket.sudoku-solver	game	Sudoku Solver	ubuntu
+org.bitbucket.ulcc	game	ulcc	ubuntu
+org.bitfighter.bitfighter	game	Bitfighter	flathub
+org.blue_nebula.bluenebula	game	Blue Nebula	flathub
+org.blupi.planetblupi	game	Planet Blupi	ubuntu
+org.bzflag.bzflag	game	BZFlag	flathub
+org.cataclysmbn.cataclysmbn	game	Cataclysm BN	flathub
+org.cataclysmdda.cataclysmdda	game	Cataclysm: Dark Days Ahead	flathub
+org.chessmd.chessmd	game	ChessMD	flathub
+org.chocolate_doom.chocolatedoom	game	Chocolate Doom	flathub
+org.chocolate_doom.doom	game	Chocolate Doom	ubuntu
+org.chocolate_doom.heretic	game	Chocolate Heretic	ubuntu
+org.chocolate_doom.hexen	game	Chocolate Hexen	ubuntu
+org.chocolate_doom.strife	game	Chocolate Strife	ubuntu
+org.debian.tuxpuck	game	Tuxpuck	flathub
+org.desmume.desmume	game	DeSmuME	flathub
+org.develz.crawl	game	Dungeon Crawl Stone Soup	flathub
+org.dhewm3.dhewm3	game	Dhewm 3	flathub
+org.diasurgical.devilutionx	game	DevilutionX	flathub
+org.dolphinemu.dolphin-emu	game	Dolphin Emulator	flathub
+org.duckstation.duckstation	game	DuckStation	flathub
+org.dupot.beatmatchtopass	game	Beat And Match To Pass	flathub
+org.dupot.littleadventure	game	Little Adventure	flathub
+org.dupot.littleescape	game	Little Escape	flathub
+org.dupot.savethesheep	game	Save the Sheep	flathub
+org.dupot.typetofight	game	Type to Fight	flathub
+org.easyrpg.player	game	EasyRPG Player	flathub
+org.endlessaccess.threadbare	game	Threadbare	flathub
+org.flarerpg.flare	game	Flare: Empyrean Campaign	flathub
+org.flightgear.flightgear	game	FlightGear	flathub
+org.flycast.flycast	game	Flycast	flathub
+org.freeciv.gtk322	game	Freeciv gtk+-3.22 client	flathub
+org.freeciv.gtk4	game	Freeciv gtk4 client	flathub
+org.freeciv.mp.gtk3	game	Freeciv gtk+-3 modpack installer	ubuntu
+org.freeciv.qt	game	Freeciv Qt client	flathub
+org.freeciv.sdl2	game	Freeciv SDL2 client	flathub
+org.freeciv.server	game	Freeciv server	ubuntu
+org.freecol.freecol	game	FreeCol	flathub
+org.freedroid.freedroidrpg	game	freedroidRPG	ubuntu
+org.freeorion.freeorion	game	FreeOrion	flathub
+org.frozen_bubble.frozen-bubble	game	Frozen Bubble	flathub
+org.gemrb.gemrb	game	GemRB	flathub
+org.gna.warmux	game	Warmux	flathub
+org.gnome.aisleriot	game	Aisleriot Solitaire	flathub
+org.gnome.atomix	game	Atomix	flathub
+org.gnome.chess	game	GNOME Chess	flathub
+org.gnome.crosswords	game	Crosswords	flathub
+org.gnome.crosswords.editor	game	Crossword Editor	flathub
+org.gnome.five-or-more	game	Five or More	flathub
+org.gnome.four-in-a-row	game	Four-in-a-row	flathub
+org.gnome.gbrainy	game	gbrainy	ubuntu
+org.gnome.gitlab.bazylevnik0.convolution	game	Convolution	flathub
+org.gnome.gitlab.msduman.meshmc	game	MeshMC	flathub
+org.gnome.gitlab.wwarner.solitaire	game	Solitaire	flathub
+org.gnome.hexgl	game	HexGL	flathub
+org.gnome.hitori	game	Hitori	flathub
+org.gnome.klotski	game	GNOME Klotski	flathub
+org.gnome.lightsoff	game	Lights Off	flathub
+org.gnome.mahjongg	game	Mahjongg	flathub
+org.gnome.mines	game	Mines	flathub
+org.gnome.nibbles	game	Nibbles	flathub
+org.gnome.officerunner	game	Office Runner	flathub
+org.gnome.quadrapassel	game	Quadrapassel	flathub
+org.gnome.reversi	game	Reversi	flathub
+org.gnome.robots	game	Robots	flathub
+org.gnome.sudoku	game	GNOME Sudoku	flathub
+org.gnome.swellfoop	game	Swell Foop	flathub
+org.gnome.tali	game	Tali	flathub
+org.gnome.taquin	game	GNOME Taquin	flathub
+org.gnome.tetravex	game	Tetravex	flathub
+org.gnome.twentyfortyeight	game	2048	flathub
+org.gnu.liquidwar6	game	Liquid War 6	flathub
+org.gottcode.connectagram	game	Connectagram	flathub
+org.gottcode.cutemaze	game	CuteMaze	flathub
+org.gottcode.gottet	game	Gottet	flathub
+org.gottcode.hexalate	game	Hexalate	flathub
+org.gottcode.peg-e	game	Peg-E	flathub
+org.gottcode.simsu	game	Simsu	flathub
+org.gottcode.tanglet	game	Tanglet	flathub
+org.gottcode.tetzle	game	Tetzle	flathub
+org.hedgewars.hedgewars	game	Hedgewars	flathub
+org.hikounomizu.hikounomizu	game	Hikou no mizu	flathub
+org.hnefatafl.hnefatafl_client	game	Hnefatafl	flathub
+org.icculus.tennix	game	Tennix	flathub
+org.imitationpickles.barbie	game	Seahorse Adventures	flathub
+org.ioquake3.ioquake3	game	ioquake3	flathub
+org.kartkrew.ringracers	game	Dr. Robotnik's Ring Racers	flathub
+org.kde.atlantik	game	Atlantik	flathub
+org.kde.blinken	game	Blinken	ubuntu
+org.kde.bomber	game	Bomber	flathub
+org.kde.bovo	game	Bovo	flathub
+org.kde.granatier	game	Granatier	flathub
+org.kde.kajongg	game	Kajongg	ubuntu
+org.kde.kanagram	game	Kanagram	ubuntu
+org.kde.kapman	game	Kapman	flathub
+org.kde.katomic	game	KAtomic	flathub
+org.kde.kblackbox	game	KBlackbox	flathub
+org.kde.kblocks	game	KBlocks	flathub
+org.kde.kbounce	game	KBounce	flathub
+org.kde.kbreakout	game	KBreakOut	flathub
+org.kde.kdiamond	game	KDiamond	flathub
+org.kde.kdominate	game	KDominate	flathub
+org.kde.kfourinline	game	KFourInLine	flathub
+org.kde.kgoldrunner	game	KGoldrunner	flathub
+org.kde.khangman	game	KHangMan	ubuntu
+org.kde.kigo	game	Kigo	flathub
+org.kde.killbots	game	Killbots	flathub
+org.kde.kiriki	game	Kiriki	flathub
+org.kde.kjumpingcube	game	KJumpingCube	flathub
+org.kde.klickety	game	Klickety	flathub
+org.kde.klines	game	Kolor Lines	flathub
+org.kde.kmahjongg	game	KMahjongg	flathub
+org.kde.kmines	game	KMines	flathub
+org.kde.knavalbattle	game	Naval Battle	flathub
+org.kde.knetwalk	game	KNetWalk	flathub
+org.kde.knights	game	KNights	flathub
+org.kde.kolf	game	Kolf	flathub
+org.kde.kollision	game	Kollision	flathub
+org.kde.konquest	game	Konquest	flathub
+org.kde.kpat	game	KPatience	flathub
+org.kde.kreversi	game	KReversi	flathub
+org.kde.ksame	game	KSame	ubuntu
+org.kde.kshisen	game	KShisen	flathub
+org.kde.ksirk	game	KsirK	flathub
+org.kde.ksnakeduel	game	KSnakeDuel	flathub
+org.kde.kspaceduel	game	KSpaceDuel	ubuntu
+org.kde.ksquares	game	KSquares	flathub
+org.kde.ksudoku	game	KSudoku	flathub
+org.kde.ktuberling	game	KTuberling	flathub
+org.kde.kubrick	game	Kubrick	flathub
+org.kde.lskat	game	LSkat	flathub
+org.kde.palapeli	game	Palapeli	flathub
+org.kde.picmi	game	Picmi	flathub
+org.libretrainsim.libre-trainsim	game	Libre TrainSim	flathub
+org.libretro.retroarch	game	RetroArch	flathub
+org.libsdl.maelstrom	game	Maelstrom	flathub
+org.love2d.love2d	game	LÖVE	flathub
+org.luanti.luanti	game	Luanti	flathub
+org.mamedev.mame	game	MAME	flathub
+org.manasource.mana	game	The Mana Client	flathub
+org.mattdm.icebreaker	game	IceBreaker	flathub
+org.megaglest.megaglest	game	MegaGlest	flathub
+org.megamek.megamek	game	MegaMek Launcher	flathub
+org.metamuffin.hurrycurry.client	game	Hurry Curry!	flathub
+org.mume.mmapper	game	MMapper	flathub
+org.muttum.muttum	game	muttum	flathub
+org.naev.naev	game	Naev	flathub
+org.neverball.neverball	game	Neverball	flathub
+org.nongnu.enigma	game	Enigma	flathub
+org.nongnu.galois	game	Galois	ubuntu
+org.nongnu.wastesedge	game	Adonthell -- Waste's Edge	ubuntu
+org.openclonk.openclonk	game	OpenClonk	flathub
+org.openfodder.openfodder	game	OpenFodder	flathub
+org.openjkdf2.openjkdf2	game	OpenJKDF2	flathub
+org.openmsx.openmsx	game	openMSX	flathub
+org.openmw.openmw	game	OpenMW	flathub
+org.openomf.openomf	game	OpenOMF	flathub
+org.openomsi.openomsi	game	openOMSI	flathub
+org.opensurge2d.opensurge	game	Surge Engine	flathub
+org.opensurge2d.surgescript	game	SurgeScript	ubuntu
+org.openttd.openttd	game	OpenTTD	flathub
+org.pegasus_frontend.pegasus	game	Pegasus	flathub
+org.pjbroad.eternallandsclient	game	Eternal Lands	flathub
+org.ppsspp.ppsspp	game	PPSSPP	flathub
+org.projecttick.meshmc	game	MeshMC Qt	flathub
+org.purei.play	game	Play!	flathub
+org.quadrahq.quadra	game	Quadra	flathub
+org.quetoo.quetoo	game	Quetoo	flathub
+org.raceintospace.raceintospace	game	Race into Space	flathub
+org.regular_dev.biplanes_revival	game	Biplanes Revival	flathub
+org.robocode.robocode	game	Robocode	flathub
+org.rolisteam.rolisteam	game	Rolisteam RPG Client	flathub
+org.sauerbraten.sauerbraten	game	Sauerbraten	flathub
+org.scummvm.scummvm	game	ScummVM	flathub
+org.seul.crimson	game	Crimson Fields	flathub
+org.simondalvai.ball2box	game	Ball2Box	flathub
+org.simondalvai.pocket-broomball	game	Pocket Broomball	flathub
+org.solarus_games.solarus.launcher	game	Solarus Launcher	flathub
+org.sonic3air.sonic3air	game	Sonic 3: A.I.R	flathub
+org.srb2.srb2	game	Sonic Robo Blast 2	flathub
+org.srb2.srb2kart	game	Sonic Robo Blast 2 Kart	flathub
+org.srb2.srb2kart-saturn	game	Sonic Robo Blast 2 Kart Saturn	flathub
+org.srb2.srb2persona	game	Sonic Robo Blast 2 Persona	flathub
+org.sugarlabs.chess	game	Sugar Chess	flathub
+org.sugarlabs.colordeducto	game	ColorDeducto	flathub
+org.sugarlabs.dimensions	game	Dimensions	flathub
+org.sugarlabs.flipsticks	game	Flip Sticks	flathub
+org.sugarlabs.implodeactivity	game	Implode	flathub
+org.sugarlabs.makethemfall	game	Make Them Fall	flathub
+org.sugarlabs.mathhurdler	game	Math Hurdler	flathub
+org.sugarlabs.maze	game	Maze	flathub
+org.sugarlabs.memorize	game	Memorize	flathub
+org.sugarlabs.pukllanapac	game	Pukllanapac	flathub
+org.sugarlabs.turtlepondactivity	game	Turtle in a Pond	flathub
+org.supertuxproject.supertux	game	SuperTux	flathub
+org.tabos.twofun	game	TwoFun	flathub
+org.taisei_project.taisei	game	Taisei Project	flathub
+org.tuxfamily.hatari	game	Hatari	flathub
+org.tuxfamily.stuntrally	game	Stunt Rally	flathub
+org.tuxfamily.xmoto	game	X-Moto	flathub
+org.vassalengine.vassal	game	Vassal	flathub
+org.vinegarhq.sober	game	Roblox	flathub
+org.wesnoth.wesnoth	game	Battle for Wesnoth	flathub
+org.wesnoth.wesnoth-1.16	game	Battle for Wesnoth	ubuntu
+org.widelands.widelands	game	Widelands	flathub
+org.xonotic.xonotic	game	Xonotic	flathub
+org.yamagi.yamagiq2	game	Yamagi Quake II	flathub
+org.yuzu_emu.yuzu	game	yuzu	ubuntu
+org.zdoom.raze	game	Raze	flathub
+org.zdoom.uzdoom	game	UZDoom	flathub
+osmose-emulator	game	Osmose Emulator	ubuntu
+page.codeberg.elth0r0.iqpuzzle	game	iQPuzzle	flathub
+page.codeberg.friedrich.dnd-dice-roller	game	DND Dice Roller	flathub
+page.codeberg.gwync.glerm	game	Glerm	flathub
+page.codeberg.ilijaculap.snux	game	Snux	flathub
+page.codeberg.jaerrib.attack-vector-alpha	game	Attack Vector Alpha	flathub
+page.codeberg.jaerrib.rngremlin	game	RNGremlin	flathub
+page.codeberg.jaerrib.wightwatch_keep	game	Wightwatch Keep	flathub
+page.codeberg.jakobdev.cclite	game	CCLite	flathub
+page.codeberg.jakobdev.jdmrpackinstaller	game	jdMrpackInstaller	flathub
+page.codeberg.jakobdev.jdnbtexplorer	game	jdNBTExplorer	flathub
+page.codeberg.maerchenfeeimgarten.antibillard	game	AntiBillard	flathub
+page.codeberg.maerchenfeeimgarten.doors_app	game	DOORS app	flathub
+page.codeberg.maerchenfeeimgarten.pfeilspiel	game	Pfeilspiel TNG international	flathub
+page.codeberg.outfly.outfly	game	Outfly	flathub
+page.codeberg.papojari.find_billy	game	Find Billy!	flathub
+page.codeberg.petsoi.coronet	game	Coronet	flathub
+page.codeberg.petsoi.griddle	game	Griddle	flathub
+page.codeberg.petsoi.pully	game	Pully	flathub
+page.codeberg.petsoi.words	game	Words!	flathub
+page.codeberg.terratactician_expandoria.game	game	TerraTactician Expandoria	flathub
+page.codeberg.yeldham.librerama	game	Librerama	flathub
+palapeli	game	Palapeli	ubuntu
+parolottero	game	Parolottero	ubuntu
+passage	game	Passage	ubuntu
+pathogen	game	Pathogen	ubuntu
+pax-britannica	game	Pax Britannica	ubuntu
+pcsxr	game	PCSXR	ubuntu
+peg-e	game	Peg-E	ubuntu
+pegsolitaire	game	Peg Solitaire	ubuntu
+pekka-kana-2	game	Pekka Kana 2	ubuntu
+pente	game	Pente	ubuntu
+pentobi	game	Pentobi	ubuntu
+performous	game	Performous	ubuntu
+petris	game	Petris	ubuntu
+picmi	game	Picmi	ubuntu
+pingus	game	Pingus	ubuntu
+pink-pony	game	Pink Pony	ubuntu
+pioneers	game	Pioneers	ubuntu
+pioneers-server-gtk	game	Pioneers Server	ubuntu
+pipenightdreams	game	Pipenightdreams	ubuntu
+pl.suve.colorful	game	Colorful	flathub
+plee-the-bear	game	Plee the Bear	ubuntu
+pokerth	game	PokerTH	ubuntu
+pong2	game	Pong2	ubuntu
+primrose	game	Primrose	ubuntu
+pushover	game	Pushover	ubuntu
+pybik	game	Pybik	ubuntu
+pychess	game	PyChess	ubuntu
+pysiogame	game	pySioGame	ubuntu
+pysol	game	PySol Fan Club Edition	ubuntu
+qgo	game	qGo	ubuntu
+qjoypad	game	QJoyPad	ubuntu
+qtads	game	QTads	ubuntu
+qxw	game	Qxw	ubuntu
+raincat	game	Raincat	ubuntu
+re.chiaki.chiaki	game	Chiaki	ubuntu
+re.fossplant.hammerfest	game	The Caverns of Hammerfest	flathub
+renpy	game	Ren'Py	ubuntu
+renpy-demo	game	Ren'Py Demo	ubuntu
+renpy-thequestion	game	The Question	ubuntu
+ri-li	game	Ri-li	ubuntu
+ricochet	game	Ricochet	ubuntu
+rlvm	game	rlvm	ubuntu
+ro.go.hmlendea.sokogrump	game	SokoGrump	flathub
+robocode	game	Robocode	ubuntu
+robotfindskitten	game	robotfindskitten	ubuntu
+ru.linux_gaming.portproton	game	PortProton	flathub
+scorched3d	game	Scorched 3D	ubuntu
+scummvm	game	ScummVM	ubuntu
+seahorse-adventures	game	Seahorse Adventures	ubuntu
+sgt-blackbox	game	Black Box	ubuntu
+sgt-bridges	game	Bridges	ubuntu
+sgt-cube	game	Cube	ubuntu
+sgt-dominosa	game	Dominosa	ubuntu
+sgt-fifteen	game	Fifteen	ubuntu
+sgt-filling	game	Filling	ubuntu
+sgt-flip	game	Flip	ubuntu
+sgt-flood	game	Flood	ubuntu
+sgt-galaxies	game	Galaxies	ubuntu
+sgt-guess	game	Guess	ubuntu
+sgt-inertia	game	Inertia	ubuntu
+sgt-keen	game	Keen	ubuntu
+sgt-lightup	game	Light Up	ubuntu
+sgt-loopy	game	Loopy	ubuntu
+sgt-magnets	game	Magnets	ubuntu
+sgt-map	game	Map	ubuntu
+sgt-mines	game	Mines	ubuntu
+sgt-mosaic	game	Mosaic	ubuntu
+sgt-net	game	Net	ubuntu
+sgt-netslide	game	Netslide	ubuntu
+sgt-palisade	game	Palisade	ubuntu
+sgt-pattern	game	Pattern	ubuntu
+sgt-pearl	game	Pearl	ubuntu
+sgt-pegs	game	Pegs	ubuntu
+sgt-range	game	Range	ubuntu
+sgt-rect	game	Rectangles	ubuntu
+sgt-samegame	game	Same Game	ubuntu
+sgt-signpost	game	Signpost	ubuntu
+sgt-singles	game	Singles	ubuntu
+sgt-sixteen	game	Sixteen	ubuntu
+sgt-slant	game	Slant	ubuntu
+sgt-solo	game	Solo	ubuntu
+sgt-tents	game	Tents	ubuntu
+sgt-towers	game	Towers	ubuntu
+sgt-tracks	game	Tracks	ubuntu
+sgt-twiddle	game	Twiddle	ubuntu
+sgt-undead	game	Undead	ubuntu
+sgt-unequal	game	Unequal	ubuntu
+sgt-unruly	game	Unruly	ubuntu
+sgt-untangle	game	Untangle	ubuntu
+sh.fhs.ksre	game	Katawa Shoujo: Re-Engineered	flathub
+sh.ppy.osu	game	osu!	flathub
+slimevolley	game	Slime Volley	ubuntu
+sludge-engine	game	SLUDGE Engine	ubuntu
+sober	game	Roblox	hand
+sol	game	AisleRiot Solitaire	ubuntu
+solarwolf	game	SolarWolf	ubuntu
+sopwith	game	Sopwith	ubuntu
+space.bigrat.mocktail	game	Mocktail	flathub
+springlobby	game	Springlobby	ubuntu
+starfighter	game	Project: Starfighter	ubuntu
+stella	game	Stella	ubuntu
+studio.eufonia.eufoniaclient	game	Eufonia Client	flathub
+sudoku	game	Sudoku	ubuntu
+supertransball2	game	Super Transball 2	ubuntu
+supertux2	game	SuperTux	ubuntu
+supertuxkart	game	SuperTuxKart	ubuntu
+surgescript	game	SurgeScript	ubuntu
+tanglet	game	Tanglet	ubuntu
+teeworlds	game	Teeworlds	ubuntu
+teg	game	T.E.G. client	ubuntu
+tennix	game	Tennix!	ubuntu
+terraria.bin.x86	game	Terraria	discord
+tetzle	game	Tetzle	ubuntu
+throneoflies.x86	game	Throne of Lies: Medieval Politics	discord
+tint	game	TINT	ubuntu
+tintin++	game	TinTin++	ubuntu
+tomatoes	game	I Have No Tomatoes	ubuntu
+trackballs	game	Trackballs	ubuntu
+trader	game	Star Traders	ubuntu
+transcend	game	Transcend	ubuntu
+triplea	game	TripleA	ubuntu
+trophy	game	Trophy	ubuntu
+tuxfootball	game	Tux Football	ubuntu
+tuxpuck	game	TuxPuck	ubuntu
+tw.ddnet.ddnet	game	DDNet	flathub
+uk.co._69_studios.kublit	game	Kublit	flathub
+uk.co.mangobrain.infector	game	Infector	flathub
+uk.co.parallelrealities.games.edgar	game	The Legend of Edgar	flathub
+uk.co.powdertoy.tpt	game	The Powder Toy	flathub
+uk.co.studiopond.spiderbro	game	Spiderbro	flathub
+uk.co.studiopond.spiderbro2	game	Spiderbro 2	flathub
+uk.me.doof.lander	game	Lander	flathub
+uk.org.greenend.chiark.sgtatham.puzzles	game	Simon Tatham's Portable Puzzle Collection	flathub
+unknown-horizons	game	Unknown Horizons	ubuntu
+us.acei.absoluteinfinity	game	Absolute Infinity	flathub
+vbaexpress	game	VBA Express	ubuntu
+vet.rsc.openrsc.launcher	game	OpenRSC	flathub
+virtualjaguar	game	Virtual Jaguar	ubuntu
+vitetris	game	vitetris	ubuntu
+vn.suika3.engine	game	Suika3	flathub
+vonsh	game	Vonsh	ubuntu
+vor	game	VoR	ubuntu
+wesnoth	game	Battle for Wesnoth	ubuntu
+wesnothd	game	Battle for Wesnoth	ubuntu
+whichwayisup	game	Which Way is Up	ubuntu
+widelands	game	Widelands	ubuntu
+wordwarvi	game	Word War vi	ubuntu
+xboard	game	Xboard	ubuntu
+xgalaga++	game	xgalaga++	ubuntu
+xmahjongg	game	xmahjongg	ubuntu
+xmille	game	XMille	ubuntu
+xreversi	game	XReversi	ubuntu
+xscorch	game	Xscorch	ubuntu
+xsok	game	Xsokoban	ubuntu
+xye	game	Xye	ubuntu
+xyz.aguno.cubetimer	game	CubeTimer	flathub
+xyz.rust4diva.rust4diva	game	Rust4Diva	flathub
+xyz.stuerz.billigsweeper	game	BilligSweeper	flathub
+yuzu	game	yuzu	ubuntu
+yuzu-cmd	game	yuzu	ubuntu
+zaz	game	Zaz	ubuntu
+
+1password	password	1Password	hand
+app.authpass.authpass	password	AuthPass	flathub
+app.keeweb.keeweb	password	KeeWeb	hand
+authy	password	Authy	hand
+bitwarden	password	Bitwarden	hand
+buttercup	password	Buttercup	ubuntu
+com.belmoussaoui.authenticator	password	Authenticator	flathub
+com.bitwarden.desktop	password	Bitwarden	flathub
+com.gitlab.guillermop.masterkey	password	Master Key	flathub
+com.gitlab.j0chn.nextcloud_password_client	password	Nextcloud Password Client	flathub
+com.glitchedpolygons.argon2gui	password	Argon2 GUI	flathub
+com.onekeepass.onekeepass	password	OneKeePass	flathub
+com.onepassword.onepassword	password	1Password	flathub
+com.polydez.keyvault	password	OTP Authenticator App	flathub
+com.yubico.yubioath	password	Yubico Authenticator	flathub
+enpass	password	Enpass	hand
+enteauth	password	Ente Auth	hand
+gcr-prompter	password	Password prompts	ubuntu
+io.enpass.enpass	password	Enpass	flathub
+io.ente.auth	password	Ente Auth	flathub
+io.github.alamahant.kerveros	password	Kerveros	flathub
+io.github.bkueng.qmasterpassword	password	qMasterPassword	flathub
+io.github.noobping.keycord	password	Keycord	flathub
+keepass2	password	KeePass	ubuntu
+keepassxc	password	KeePassXC	ubuntu
+keeperpassword	password	Keeper	hand
+keeperpasswordmanager	password	Keeper	hand
+keeweb	password	KeeWeb	hand
+kleopatra	password	Kleopatra	ubuntu
+ksshaskpass	password	Password prompts	ubuntu
+kwalletd5	password	Password prompts	ubuntu
+kwalletd6	password	Password prompts	hand
+kwalletmanager	password	KWallet	hand
+kwalletmanager5	password	KWallet	ubuntu
+ledger-live-desktop	password	Ledger Live	hand
+lxqt-policykit-agent	password	Password prompts	ubuntu
+mate-polkit	password	Password prompts	ubuntu
+me.proton.authenticator	password	Proton Authenticator	flathub
+me.proton.pass	password	Proton Pass	flathub
+nordpass	password	NordPass	hand
+org.gnome.seahorse.application	password	Seahorse	flathub
+org.gnome.world.secrets	password	GNOME Secrets	flathub
+org.ijhack.qtpass	password	Pass (QtPass)	hand
+org.kde.kleopatra	password	Kleopatra	flathub
+org.kde.kwalletmanager	password	KWallet	hand
+org.kde.kwalletmanager5	password	KWallet	ubuntu
+org.keepassxc.keepassxc	password	KeePassXC	flathub
+org.pwsafe.pwsafe	password	Password Safe	flathub
+padloc	password	Padloc	hand
+pinentry	password	Password prompts	hand
+pinentry-gnome3	password	Password prompts	ubuntu
+pinentry-gtk-2	password	Password prompts	ubuntu
+pinentry-qt	password	Password prompts	ubuntu
+pinentry-qt5	password	Password prompts	hand
+polkit-gnome-authentication-agent-1	password	Password prompts	hand
+polkit-kde-authentication-agent-1	password	Password prompts	hand
+proton-authenticator	password	Proton Authenticator	hand
+proton-pass	password	Proton Pass	hand
+pw.buttercup.buttercup	password	Buttercup	hand
+pwsafe	password	Password Safe	ubuntu
+qtpass	password	Pass (QtPass)	ubuntu
+se.sjoerd.lockpicker	password	Lockpicker	flathub
+seahorse	password	Seahorse	ubuntu
+trezor-suite	password	Trezor Suite	hand
+veracrypt	password	VeraCrypt	hand
