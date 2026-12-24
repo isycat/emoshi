@@ -72,18 +72,25 @@ internal class Emoshi(private val report: Report) : Preferences {
         startWithWindows(settings.startsWithSystem)
     }
 
-    /** Draws both pickers once unseen: the first drawing takes several times as long as the next. */
-    fun rehearse() {
+    /**
+     * Draws both pickers once unseen, then does [then]: the first drawing takes several times as long as the next, and so
+     * does one after Windows has put emoshi's memory away.
+     */
+    fun rehearse(then: () -> Unit = {}) {
+        if (overlay.open) return then()
         val style = style()
         picker = PickerState(index, recents.of(index))
         overlay.rehearse(style, EmojiPickerSize.of(style.look))
         onMain {
-            if (overlay.open) return@onMain
+            if (overlay.open) return@onMain then()
             val items = index.search("sm", 5)
             picker = null
             shown = Suggestions("sm", items, 0)
             overlay.rehearse(style, SuggestionListSize.of(style.look, items.size))
-            onMain { if (!overlay.open) shown = null }
+            onMain {
+                if (!overlay.open) shown = null
+                then()
+            }
         }
     }
 

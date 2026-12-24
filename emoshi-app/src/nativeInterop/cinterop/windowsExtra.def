@@ -1,8 +1,8 @@
 package = windowsextra
-linkerOpts = -lpsapi -loleacc -lole32 -loleaut32 -luuid -lversion
+linkerOpts = -lpsapi -loleacc -lole32 -loleaut32 -luuid -lversion -lwtsapi32
 ---
 // What Kotlin/Native's platform.windows leaves out: a process's memory, what programs tell screen readers, their names,
-// and Windows' acrylic.
+// Windows' acrylic, and keeping a program ready.
 #define COBJMACROS
 #define CINTERFACE
 #include <windows.h>
@@ -11,11 +11,44 @@ linkerOpts = -lpsapi -loleacc -lole32 -loleaut32 -luuid -lversion
 #include <psapi.h>
 #include <stdlib.h>
 #include <wchar.h>
+#include <wtsapi32.h>
 
 static unsigned long long private_bytes(void) {
     PROCESS_MEMORY_COUNTERS_EX counters;
     counters.cb = sizeof counters;
     return GetProcessMemoryInfo(GetCurrentProcess(), (PROCESS_MEMORY_COUNTERS *)&counters, sizeof counters) ? counters.PrivateUsage : 0;
+}
+
+// Has Windows run this program at full speed though it has no window in front: ahead of ordinary programs, and not slowed
+// to save power. It costs nothing while the program waits.
+static void run_promptly(void) {
+    // PROCESS_POWER_THROTTLING_STATE and ProcessPowerThrottling, Windows 10 and later: of the execution speed (1), none.
+    struct { ULONG version, controls, state; } throttling = { 1, 1, 0 };
+    BOOL (WINAPI *set)(HANDLE, int, void *, DWORD) = (BOOL (WINAPI *)(HANDLE, int, void *, DWORD))(void *)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "SetProcessInformation");
+    if (set) set(GetCurrentProcess(), 4, &throttling, sizeof throttling);
+    SetPriorityClass(GetCurrentProcess(), ABOVE_NORMAL_PRIORITY_CLASS);
+}
+
+// Has Windows leave this program as much memory as it uses now, but no more than most bytes, however long it is idle.
+static int keep_in_memory(SIZE_T most) {
+    PROCESS_MEMORY_COUNTERS counters;
+    SIZE_T kept;
+    counters.cb = sizeof counters;
+    if (!GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof counters)) return 0;
+    kept = counters.WorkingSetSize < most ? counters.WorkingSetSize : most;
+    return SetProcessWorkingSetSizeEx(GetCurrentProcess(), kept, 2 * most, QUOTA_LIMITS_HARDWS_MIN_ENABLE | QUOTA_LIMITS_HARDWS_MAX_DISABLE);
+}
+
+// How many bytes Windows leaves this program in memory; 0 where it promises none.
+static unsigned long long kept_in_memory(void) {
+    SIZE_T least = 0, most = 0;
+    DWORD flags = 0;
+    return GetProcessWorkingSetSizeEx(GetCurrentProcess(), &least, &most, &flags) && flags & QUOTA_LIMITS_HARDWS_MIN_ENABLE ? least : 0;
+}
+
+// Has Windows tell window (an HWND) as the person locks and unlocks the screen (WM_WTSSESSION_CHANGE).
+static void follow_session(void *window) {
+    WTSRegisterSessionNotification((HWND)window, NOTIFY_FOR_THIS_SESSION);
 }
 
 // The caret of window (an HWND) on the screen as left, top, width, height; 0 where its program tells none.

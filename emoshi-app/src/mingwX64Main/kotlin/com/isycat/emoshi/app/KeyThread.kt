@@ -30,6 +30,7 @@ import kotlinx.cinterop.toCPointer
 import kotlinx.cinterop.value
 import kotlinx.cinterop.wcstr
 import platform.windows.*
+import windowsextra.follow_session
 import windowsextra.hides_typing
 
 /**
@@ -80,6 +81,12 @@ internal object KeyThread {
     /** Told the keys pressed next, for the preferences. */
     private var asking: ((String?) -> Unit)? = null
     private var hook: HHOOK? = null
+
+    /** The keys pressed since the hook last heard of one. */
+    private var unheard = 0
+
+    /** When the person last did something that emoshi hears of. */
+    private var lastSeen = micros()
 
     /** The keys taken and still held down: their repeats and their releases are taken too. */
     private val held = BooleanArray(256)
@@ -142,6 +149,7 @@ internal object KeyThread {
     }
 
     private fun run() = memScoped {
+        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST)
         session = Session(config.index)
         // The names are searched once before the first key needs them.
         config.index.search("sm", 1)
@@ -157,6 +165,7 @@ internal object KeyThread {
         tray = Tray(window, TRAY)
         tray.show(paused = false)
         follow(KEYBOARD, true)
+        follow_session(window)
         SetWinEventHook(
             EVENT_SYSTEM_FOREGROUND.toUInt(), EVENT_SYSTEM_FOREGROUND.toUInt(), null, staticCFunction(::foregroundChanged),
             0u, 0u, WINEVENT_OUTOFCONTEXT.toUInt(),
@@ -174,6 +183,11 @@ internal object KeyThread {
         when (message) {
             WM_INPUT -> rawInput(lParam)
             WM_HOTKEY -> togglePicker()
+            WM_POWERBROADCAST -> {
+                if (wParam.toInt() == PBT_APMRESUMEAUTOMATIC) wake()
+                return false
+            }
+            SESSION_CHANGED -> if (wParam.toInt() in SESSION_RETURNS) wake()
             // The picker opening under a pointer at rest is no choice of the person's.
             SELECT -> if (pointer() != pointerAtOpening) {
                 session.select(wParam.toInt())
@@ -248,6 +262,7 @@ internal object KeyThread {
     /** The program in front changed, to [front]. */
     fun foreground(front: HWND?) {
         this.front = front
+        seen(micros())
         for (key in held.indices) if (held[key]) letGo(key)
         if (menuOpen) closeMenu()
         if (pickerOpen) closePicker()
@@ -281,10 +296,37 @@ internal object KeyThread {
         }
         val key = raw.data.keyboard
         if (key.Flags.toInt() and RI_KEY_BREAK != 0 || key.ExtraInformation.toULong() == OWN_KEYS) return
+        seen(start)
+        // Windows drops a hook without a word where it was answered late: then keys come here that it never heard of.
+        if (hook != null && ++unheard >= MOST_UNHEARD) renewHook()
         // Off in this program, whatever it shows.
         if (works == false && !inBrowser()) return
         typed(key.VKey.toInt(), key.MakeCode.toUInt(), start)
         report.typing.record(micros() - start)
+    }
+
+    /** The person did something: after a long rest, emoshi is made ready before it is needed. */
+    private fun seen(at: Long) {
+        val rested = at - lastSeen > LONG_REST
+        lastSeen = at
+        if (rested) wake()
+    }
+
+    /** The person is back, or about to be: what a picker needs is brought back to memory, and the hook made sure of. */
+    private fun wake() {
+        lastSeen = micros()
+        report.rests++
+        renewHook()
+        config.index.search("sm", 1)
+        onMain { app.rehearse() }
+    }
+
+    private fun renewHook() {
+        unheard = 0
+        if (hook == null || answering) return
+        hook?.let(::UnhookWindowsHookEx)
+        hook = null
+        settle()
     }
 
     /** A button of the mouse was pressed: anywhere but on emoshi's own, it moves the caret. */
@@ -386,6 +428,7 @@ internal object KeyThread {
         val keys = published != null || works == true && session.restorable || pickerOpen || menuOpen || asking != null ||
             settings.takesWinPeriod && !paused || heldCount > 0
         if (keys && hook == null) {
+            unheard = 0
             hook = SetWindowsHookExW(WH_KEYBOARD_LL, staticCFunction(::hookedKey), GetModuleHandleW(null), 0u)
         } else if (!keys && !answering) {
             hook?.let(::UnhookWindowsHookEx)
@@ -419,6 +462,7 @@ internal object KeyThread {
     fun hooked(key: KBDLLHOOKSTRUCT): Boolean {
         val start = micros()
         answering = true
+        unheard = 0
         val takes = answer(key)
         answering = false
         report.keys.record(micros() - start)
@@ -588,6 +632,16 @@ internal object KeyThread {
 
     /** In microseconds: Windows' slowest start of repeats is a second. */
     private const val LONGEST_REPEAT = 1_500_000L
+
+    /** In microseconds. */
+    private const val LONG_REST = 300_000_000L
+
+    /** A key may come here before the hook hears of it, but not several. */
+    private const val MOST_UNHEARD = 4
+
+    // WM_WTSSESSION_CHANGE, and its WTS_CONSOLE_CONNECT, WTS_REMOTE_CONNECT and WTS_SESSION_UNLOCK.
+    private const val SESSION_CHANGED = 0x02B1
+    private val SESSION_RETURNS = setOf(1, 3, 8)
 
     /** Sent as part of another key's sequence. */
     private const val NO_KEY = 0xFF

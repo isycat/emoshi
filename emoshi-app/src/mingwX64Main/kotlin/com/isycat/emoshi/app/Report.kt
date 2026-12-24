@@ -10,6 +10,7 @@ import kotlinx.cinterop.ptr
 import platform.windows.FILETIME
 import platform.windows.GetCurrentProcess
 import platform.windows.GetProcessTimes
+import windowsextra.kept_in_memory
 import windowsextra.private_bytes
 
 /** How emoshi keeps to its limits, written to ~/.emoshi/timings.txt as it quits. It holds times alone, no text. */
@@ -19,6 +20,9 @@ internal class Report {
     val showing = Timings("Key typed to picker shown")
 
     val opening = Timings("Key pressed to full picker shown")
+
+    /** How often emoshi made itself ready again after a rest. */
+    var rests = 0
 
     private val startedAt = micros()
 
@@ -30,6 +34,8 @@ internal class Report {
             showing,
             opening,
             "Private memory: ${private_bytes() / 1_048_576uL} MB",
+            "Kept in memory by Windows: ${kept_in_memory() / 1_048_576uL} MB",
+            "Made ready again after a rest: $rests",
             "Processor time: ${cpuMicros() / 1_000} ms in $seconds s",
         ).joinToString("\r\n", postfix = "\r\n")
     }
