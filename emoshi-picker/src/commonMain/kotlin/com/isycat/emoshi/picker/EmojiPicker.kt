@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -43,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.SolidColor
@@ -58,12 +57,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.isycat.emoshi.Emoji
 import com.isycat.emoshi.EmojiGroup
 import com.isycat.emoshi.EmojiGroup.Activities
@@ -207,8 +204,7 @@ fun EmojiPicker(
 private fun SearchField(state: PickerState, style: PickerStyle, takesFocus: Boolean) {
     val windows = style.windows
     val shape = RoundedCornerShape(if (windows) 4.dp else 24.dp)
-    val text = if (windows) TextStyle(color = style.text, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = style.textFont)
-    else TextStyle(color = style.text, fontSize = 16.sp, lineHeight = 24.sp, fontFamily = style.textFont)
+    val text = if (windows) style.words(14, 20) else style.words(16, 24)
     Row(
         Modifier
             .padding(end = 12.dp)
@@ -243,7 +239,7 @@ private fun SearchField(state: PickerState, style: PickerStyle, takesFocus: Bool
         } else {
             BasicText(
                 state.selected?.toString().orEmpty(), Modifier.widthIn(max = 150.dp),
-                TextStyle(color = style.match, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = style.textFont),
+                style.words(14, 20, style.match),
                 overflow = TextOverflow.Ellipsis, maxLines = 1,
             )
         }
@@ -305,7 +301,7 @@ private fun EmojiGrid(state: PickerState, onPick: (Emoji) -> Unit, style: Picker
     if (state.selected == null) {
         BasicText(
             "No emoji found", modifier.padding(top = 32.dp, end = 12.dp),
-            TextStyle(color = style.quietText, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center, fontFamily = style.textFont),
+            style.words(14, 20, style.quietText).copy(textAlign = TextAlign.Center),
         )
         return
     }
@@ -335,10 +331,7 @@ private fun EmojiGrid(state: PickerState, onPick: (Emoji) -> Unit, style: Picker
                     BasicText(
                         line.heading,
                         Modifier.height(heading).padding(start = if (windows) 8.dp else 10.dp, top = if (windows) 8.dp else 10.dp),
-                        TextStyle(
-                            color = if (windows) style.text else style.quietText, fontSize = 14.sp, lineHeight = 20.sp,
-                            fontWeight = style.strong, fontFamily = style.textFont,
-                        ),
+                        style.words(14, 20, if (windows) style.text else style.quietText).copy(fontWeight = style.strong),
                     )
                 } else {
                     Row {
@@ -409,7 +402,7 @@ private fun Scrollbar(scroll: LazyListState, heights: List<Float>, style: Picker
                 val top = (size.height - length) * (above / (whole - size.height)).coerceIn(0f, 1f)
                 drawRoundRect(
                     style.scrollbar, Offset(room, top + room), Size(size.width - room * 2, length - room * 2),
-                    androidx.compose.ui.geometry.CornerRadius(size.width / 2 - room),
+                    CornerRadius(size.width / 2 - room),
                 )
             },
     )

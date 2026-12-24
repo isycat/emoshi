@@ -99,7 +99,7 @@ internal fun PreferencesScreen(preferences: Preferences, buttons: WindowButtons,
         TitleBar(buttons)
         Row(Modifier.weight(1f)) {
             Column(
-                Modifier.width(152.dp).fillMaxHeight().background(Ink.rail).padding(horizontal = 6.dp, vertical = 8.dp),
+                Modifier.width(150.dp).fillMaxHeight().background(Ink.rail).padding(horizontal = 6.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 for (each in PreferencesPage.entries) {
@@ -149,7 +149,10 @@ private fun ColumnScope.General(preferences: Preferences) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Sample(preferences.style(look))
-                Words(if (look == Look.Windows) "Windows" else "ditto", weight = FontWeight.Medium)
+                BasicText(
+                    if (look == Look.Windows) "Windows" else "ditto",
+                    style = Ink.words(Ink.text).copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp),
+                )
             }
         }
     }

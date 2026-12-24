@@ -9,9 +9,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,6 +30,12 @@ internal val PickerStyle.windows get() = look == Look.Windows
 
 /** The weight of what was typed, and of headings. */
 internal val PickerStyle.strong get() = if (windows) FontWeight.SemiBold else FontWeight.Medium
+
+/** Words [size] high in lines of [line], which keep their whole height as CSS's do, where Compose trims the first and last. */
+internal fun PickerStyle.words(size: Int, line: Int, color: Color = text) = TextStyle(
+    color = color, fontSize = size.sp, lineHeight = line.sp, fontFamily = textFont,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+)
 
 /**
  * The panel behind the picker's parts: its shadow, colour, border and round corners. Not [framed] where a window of its
@@ -48,7 +56,7 @@ internal fun EmojiPicture(emoji: Emoji, tone: SkinTone, side: Int, style: Picker
     BasicText(
         emoji.toned(tone),
         modifier,
-        TextStyle(color = style.text, fontSize = (side * .8f).sp, lineHeight = side.sp, fontFamily = style.fontOf(emoji)),
+        style.words(side, side).copy(fontSize = (side * .8f).sp, fontFamily = style.fontOf(emoji)),
         softWrap = false,
         maxLines = 1,
     )

@@ -60,6 +60,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,7 +87,10 @@ internal object Ink {
 
     private val font by lazy(::dittoFont)
 
-    fun words(color: Color) = TextStyle(color = color, fontSize = 13.sp, lineHeight = 20.sp, fontFamily = font)
+    fun words(color: Color) = TextStyle(
+        color = color, fontSize = 13.sp, lineHeight = 20.sp, fontFamily = font,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    )
 }
 
 @Composable

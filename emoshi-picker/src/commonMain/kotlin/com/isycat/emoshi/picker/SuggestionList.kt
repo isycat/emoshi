@@ -24,7 +24,6 @@ import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
@@ -90,9 +89,7 @@ private fun SuggestionRow(
     val select by rememberUpdatedState(onSelect)
     val pick by rememberUpdatedState(onPick)
     val menu by rememberUpdatedState(onMenu)
-    val text = TextStyle(
-        color = style.text, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = if (windows) 0.sp else .1.sp, fontFamily = style.textFont,
-    )
+    val text = style.words(14, 20).copy(letterSpacing = if (windows) 0.sp else .1.sp)
     Box(
         Modifier
             .fillMaxWidth()

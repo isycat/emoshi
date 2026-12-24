@@ -18,9 +18,11 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.runWindows
 import com.isycat.emoshi.EmojiIndex
 import com.isycat.emoshi.Look
+import com.isycat.emoshi.OwnShortcut
 import com.isycat.emoshi.Recents
 import com.isycat.emoshi.Session
 import com.isycat.emoshi.Settings
+import com.isycat.emoshi.Where
 import com.isycat.emoshi.picker.EmojiPicker
 import com.isycat.emoshi.picker.EmojiPickerSize
 import com.isycat.emoshi.picker.MenuItem
@@ -81,11 +83,17 @@ private fun TypingPreview(typed: String, style: PickerStyle, menu: Boolean, onPi
     }
 }
 
+/** What the mocks show chosen. */
+private val SAMPLE = Settings(
+    own = listOf(OwnShortcut("shrug", "¯\\_(ツ)_/¯"), OwnShortcut("lgtm", "Looks good to me 👍"), OwnShortcut("ship", "🚀")),
+    where = Where(never = listOf("Windows Terminal", "figma.com"), always = listOf("Microsoft Teams"), only = listOf("Notepad")),
+)
+
 @Composable
 private fun PreferencesPreview(page: PreferencesPage, styles: Styles) {
     val preferences = remember {
         object : Preferences {
-            override var settings by mutableStateOf(Settings())
+            override var settings by mutableStateOf(SAMPLE)
             override val keysTaken = false
             override val system = "Windows"
             override fun change(settings: Settings) {

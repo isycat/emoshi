@@ -22,10 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** One choice of a [PickerMenu]. */
 class MenuItem(val label: String, val onChoose: () -> Unit)
@@ -65,7 +63,7 @@ fun PickerMenu(
             ) {
                 BasicText(
                     item.label,
-                    style = TextStyle(color = style.text, fontSize = if (windows) 14.sp else 13.sp, lineHeight = 20.sp, fontFamily = style.textFont),
+                    style = style.words(if (windows) 14 else 13, 20),
                     softWrap = false,
                     maxLines = 1,
                 )
