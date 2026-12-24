@@ -72,6 +72,21 @@ internal class Emoshi(private val report: Report) : Preferences {
         startWithWindows(settings.startsWithSystem)
     }
 
+    /** Draws both pickers once unseen: the first drawing takes several times as long as the next. */
+    fun rehearse() {
+        val style = style()
+        picker = PickerState(index, recents.of(index))
+        overlay.rehearse(style, EmojiPickerSize.of(style.look))
+        onMain {
+            if (overlay.open) return@onMain
+            val items = index.search("sm", 5)
+            picker = null
+            shown = Suggestions("sm", items, 0)
+            overlay.rehearse(style, SuggestionListSize.of(style.look, items.size))
+            onMain { if (!overlay.open) shown = null }
+        }
+    }
+
     /** What [KeyThread] works by. */
     val config: KeyThread.Config get() = KeyThread.Config(settings, index)
 
@@ -84,6 +99,7 @@ internal class Emoshi(private val report: Report) : Preferences {
 
     /** Shows [suggestions], found at a key typed at [typedAt] ([micros]). */
     fun show(suggestions: Suggestions, typedAt: Long) {
+        picker = null
         shown = suggestions
         val style = style()
         overlay.show(style, SuggestionListSize.of(style.look, suggestions.items.size), caret.topLeft, { report.showing.record(micros() - typedAt) }) { area, scale, size ->

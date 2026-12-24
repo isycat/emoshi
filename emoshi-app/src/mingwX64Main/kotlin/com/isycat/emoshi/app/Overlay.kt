@@ -122,6 +122,17 @@ internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, fr
         }
     }
 
+    /** Draws the content once unseen, [size] large, so the first time it is shown its fonts and pictures are at hand. */
+    fun rehearse(style: PickerStyle, size: DpSize) {
+        if (open) return
+        surface(style)
+        Snapshot.sendApplyNotifications()
+        onMain {
+            val scale = scaleOf(handle)
+            if (!open) window.draw(IntSize((size.width.value * scale).roundToInt(), (size.height.value * scale).roundToInt()))
+        }
+    }
+
     fun hide() {
         if (!open) return
         open = false

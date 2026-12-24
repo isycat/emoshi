@@ -9,7 +9,7 @@ Backspace right after brings back what was typed. `:tada:` written out becomes i
 - Looks like Windows 11, light or dark, or like the ditto apps.
 - The icon by the clock pauses it, opens the preferences or quits.
 
-emoshi has not been run on Windows yet, so everything under `emoshi-app/src/mingwX64Main` is untested.
+On Windows 11 its windows have been checked on a hidden desktop only; typing with it has not been tried yet.
 
 | Module | What it is | Targets |
 | --- | --- | --- |

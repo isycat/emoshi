@@ -16,6 +16,8 @@ fun main() {
     CoInitializeEx(null, COINIT_APARTMENTTHREADED)
     MainLoop.prepare()
     val report = Report()
-    KeyThread.start(Emoshi(report), report)
+    val emoshi = Emoshi(report)
+    KeyThread.start(emoshi, report)
+    emoshi.rehearse()
     MainLoop.run()
 }
