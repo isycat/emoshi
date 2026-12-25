@@ -16,9 +16,10 @@ val windowsIcon by tasks.registering(Exec::class) {
     inputs.dir(source)
     outputs.file(made)
     workingDir(source)
-    // Kotlin/Native brings a Windows one.
+    // Kotlin/Native brings a Windows one, which a machine that has built nothing yet does not have: there it is the PATH's.
     val windres = if (org.gradle.internal.os.OperatingSystem.current().isWindows) {
-        providers.systemProperty("user.home").get() + "/.konan/dependencies/msys2-mingw-w64-x86_64-2/bin/windres.exe"
+        file(providers.systemProperty("user.home").get() + "/.konan/dependencies/msys2-mingw-w64-x86_64-2/bin/windres.exe")
+            .takeIf { it.exists() }?.path ?: "windres"
     } else {
         "x86_64-w64-mingw32-windres"
     }

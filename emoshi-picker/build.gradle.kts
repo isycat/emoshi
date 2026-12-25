@@ -4,12 +4,16 @@ plugins {
     kotlin("plugin.compose")
 }
 ditto.gradle.ComposeNativeVariants.apply(project)
+ditto.gradle.SkiaWindowsRuntime.apply(project)
 publishToIsycat("emoshi picker", "An emoji picker in Compose, in the ditto and Windows 11 looks, and suggestions while typing")
 
 kotlin {
     jvmToolchain(21)
     jvm()
-    linuxX64()
+    linuxX64 {
+        // The tests are a program, which links the system's X11, OpenGL and fontconfig.
+        binaries.all { linkerOpts("-L/usr/lib/x86_64-linux-gnu", "--allow-shlib-undefined") }
+    }
     mingwX64()
     macosArm64()
 

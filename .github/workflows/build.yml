@@ -1,0 +1,66 @@
+name: Build
+
+# Builds emoshi and runs its tests on every system it is for: a system's own code is only tested there.
+#
+# Runs only while the repository is public: GitHub Actions are not for private repositories' everyday work. While it is
+# private every job is skipped, which costs no minutes; README.md has the checks to run from a Linux machine.
+
+on:
+    workflow_dispatch:
+    push:
+        branches: [ dev ]
+        paths-ignore:
+            - "**.md"
+    pull_request:
+        paths-ignore:
+            - "**.md"
+
+concurrency:
+    group: build-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        if: ${{ !github.event.repository.private }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: ubuntu-24.04
+                      tasks: jvmTest linuxX64Test :emoshi-app:linkReleaseExecutableLinuxX64
+                    - os: windows-latest
+                      tasks: jvmTest mingwX64Test :emoshi-app:windowsZip
+                    # The libraries alone: the program has no macOS version yet.
+                    - os: macos-latest
+                      tasks: jvmTest macosArm64Test
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 45
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-java@v4
+              with:
+                  java-version: '21'
+                  distribution: 'temurin'
+
+            # Written by the runs on dev, which is not the default branch the action writes it on otherwise.
+            - uses: gradle/actions/setup-gradle@v4
+              with:
+                  cache-read-only: ${{ github.ref != 'refs/heads/dev' }}
+
+            - name: What the picker links on Linux
+              if: runner.os == 'Linux'
+              run: sudo apt-get update && sudo apt-get install -y libx11-dev libx11-xcb-dev libxcb1-dev libxcb-present-dev libgl-dev libfontconfig-dev
+
+            - name: Build and test
+              shell: bash
+              run: ./gradlew --continue ${{ matrix.tasks }}
+
+            - uses: actions/upload-artifact@v4
+              if: failure()
+              with:
+                  name: test-results-${{ matrix.os }}
+                  path: "*/build/test-results"
+                  if-no-files-found: ignore

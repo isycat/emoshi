@@ -48,6 +48,14 @@ libraries build for Linux, macOS and the JVM too.
 
 The Windows program builds on Linux too, which needs `mingw-w64`.
 
+Each system's own tests run on that system: `linuxX64Test`, `mingwX64Test` or `macosArm64Test`. A Linux machine checks the
+most at once, before a push; it runs the JVM's and Linux's tests, and compiles the code and tests for Windows and macOS:
+
+    sudo apt-get install mingw-w64 libx11-dev libx11-xcb-dev libxcb1-dev libxcb-present-dev libgl-dev libfontconfig-dev
+    ./gradlew --continue jvmTest linuxX64Test linkDebugTestMingwX64 compileTestKotlinMacosArm64 :emoshi-app:compileKotlinMingwX64 :emoshi-app:compileKotlinLinuxX64
+
+`.github/workflows/build.yml` builds and tests on all three systems at every push to `dev`, while the repository is public.
+
 ## In another app
 
     implementation("com.isycat:emoshi-picker:<version>")
