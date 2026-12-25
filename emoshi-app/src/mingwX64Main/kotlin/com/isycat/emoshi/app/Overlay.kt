@@ -40,7 +40,8 @@ import platform.windows.*
  * main thread owns it.
  *
  * In Windows' look on Windows 11 the window is the panel, with the system's corners, border and shadow, in the colour
- * Windows' own flyouts have where nothing shows through them. Otherwise [content] draws them itself, in a window with room round the panel for its shadow.
+ * Windows' own flyouts have where nothing shows through them. Otherwise [content] draws them itself, in a window with room
+ * round the panel for its shadow.
  */
 internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, framed: Boolean) -> Unit) {
     private val look = Appearance(style)
