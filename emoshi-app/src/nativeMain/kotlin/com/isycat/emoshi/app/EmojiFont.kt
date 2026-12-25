@@ -23,8 +23,20 @@ internal fun systemEmojiTypeface(): Typeface? {
 }
 
 /** Whether the font has one picture for the whole of [emoji], rather than none or one for each of its parts. */
-internal fun Typeface.draws(emoji: String): Boolean =
-    TextLine.make(emoji, Font(this, 16f)).glyphs.let { it.size == 1 && it[0] != 0.toShort() }
+internal fun Typeface.draws(emoji: String): Boolean {
+    // Asked for each character by itself first: a line of text takes what its font lacks from another.
+    var at = 0
+    while (at < emoji.length) {
+        val pair = emoji[at].isHighSurrogate()
+        val point = if (pair) 0x10000 + ((emoji[at].code - 0xD800) shl 10) + (emoji[at + 1].code - 0xDC00) else emoji[at].code
+        if (point != JOINER && point != PICTURE_SELECTOR && getUTF32Glyph(point) == 0.toShort()) return false
+        at += if (pair) 2 else 1
+    }
+    return TextLine.make(emoji, Font(this, 16f)).glyphs.size == 1
+}
+
+private const val JOINER = 0x200D
+private const val PICTURE_SELECTOR = 0xFE0F
 
 /** The font of Windows 11's own controls, or Windows 10's; elsewhere Roboto. */
 @OptIn(ExperimentalTextApi::class)
