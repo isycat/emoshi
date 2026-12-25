@@ -103,6 +103,10 @@ internal open class SceneWindow(style: UInt, extended: UInt, title: String, cont
                 ValidateRect(handle, null)
                 frame?.show(handle)
             }
+            WM_SETTINGCHANGE, ACCENT_CHANGED -> {
+                MainLoop.onTheme()
+                return null
+            }
             WM_SETCURSOR -> if (low(lParam) == HTCLIENT) SetCursor(cursor) else return null
             WM_SETFOCUS, WM_KILLFOCUS -> scene.focused(message == WM_SETFOCUS)
             WM_MOUSEMOVE -> {
@@ -188,6 +192,9 @@ internal open class SceneWindow(style: UInt, extended: UInt, title: String, cont
 
     companion object {
         private const val CLASS_NAME = "emoshi.window"
+
+        /** WM_DWMCOLORIZATIONCOLORCHANGED */
+        private const val ACCENT_CHANGED = 0x0320
 
         /** The keys that emoshi's own text fields know. */
         private val KEYS = mapOf(

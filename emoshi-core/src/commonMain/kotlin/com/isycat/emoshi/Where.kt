@@ -11,7 +11,7 @@ data class Program(val name: String, val file: String) {
             entry.equals(file.substringBeforeLast('.'), ignoreCase = true)
 }
 
-/** Where emoshi works. Each list holds programs' names and sites' addresses. */
+/** Where emoshi works. Each list holds programs' names, sites' addresses, and in quotes the titles of pages without one. */
 data class Where(
     /** Everywhere but in [never]; else only in [only]. */
     val everywhere: Boolean = true,
@@ -22,9 +22,14 @@ data class Where(
     val always: List<String> = emptyList(),
     val only: List<String> = emptyList(),
 ) {
-    /** Whether emoshi works in [program], at [site] (a host, "app.slack.com") where the program shows one. */
-    fun worksIn(program: Program, site: String?): Boolean {
-        fun List<String>.has() = any { if (isSite(it)) site != null && isAt(site, it) else program.isNamed(it) }
+    /**
+     * Whether emoshi works in [program], at [site] (a host, "app.slack.com") where the program shows one, or on the page
+     * titled [page] where it is a browser that shows none.
+     */
+    fun worksIn(program: Program, site: String?, page: String? = null): Boolean {
+        fun List<String>.has() = any {
+            if (isPage(it)) it.equals(page?.let(::entryOf), ignoreCase = true) else if (isSite(it)) site != null && isAt(site, it) else program.isNamed(it)
+        }
         if (!everywhere) return only.has()
         if (never.has()) return false
         if (always.has()) return true
@@ -38,17 +43,29 @@ data class Where(
     /** Whether the person listed any site. */
     val namesSites: Boolean get() = (if (everywhere) never + always else only).any(::isSite)
 
-    /** Turned off in [entry], a program's name or a site. */
+    /** Turned off in [entry], a program's name, a site or a page. */
     fun without(entry: String): Where = when {
         everywhere -> copy(never = never.filter { it != entry } + entry, always = always.filter { it != entry })
-        else -> copy(only = only.filterNot { it.equals(entry, ignoreCase = true) })
+        else -> copy(only = only.filterNot { it.equals(entry, ignoreCase = true) || isSite(it) && isSite(entry) && isAt(entry, it) })
     }
 
     companion object {
         private val site = Regex("[^ ]+\\.[a-z]{2,}", RegexOption.IGNORE_CASE)
 
         /** Whether [entry] is a site's address rather than a program's name. */
-        fun isSite(entry: String): Boolean = site.matches(entry) && !entry.endsWith(".exe", ignoreCase = true)
+        fun isSite(entry: String): Boolean = !isPage(entry) && site.matches(entry) && !entry.endsWith(".exe", ignoreCase = true)
+
+        private fun isPage(entry: String) = entry.length > 2 && entry.startsWith('"') && entry.endsWith('"')
+
+        /** The page titled [title] as the lists hold it. */
+        fun entryOf(title: String): String = "\"$title\""
+
+        /** The page's own title in a browser's window [title], without the browser's name; null where it has none. */
+        fun pageTitled(title: String): String? {
+            val ours = title.replace(EDGE, "")
+            val name = if (ours != title) ours else ours.substring(0, TITLE_PARTS.findAll(ours).lastOrNull()?.range?.first ?: return null)
+            return name.trim().replace(UNREAD, "").takeIf { it.isNotEmpty() }
+        }
 
         /** Whether [host] is [site] or a part of it. */
         internal fun isAt(host: String, site: String): Boolean =
@@ -79,6 +96,8 @@ data class Where(
         }
 
         private val TITLE_PARTS = Regex(" [-–—|/·•] ")
+        /** "News and 3 more pages - Personal - Microsoft Edge", its name with a character that does not show. */
+        private val EDGE = Regex("( and \\d+ more pages?)?( - [^-]+)? - Microsoft\\W+Edge$")
         private val UNREAD = Regex("^\\(\\d+\\+?\\) *")
     }
 }

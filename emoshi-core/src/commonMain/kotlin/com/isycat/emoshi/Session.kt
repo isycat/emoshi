@@ -5,9 +5,10 @@ data class Suggestions(val query: String, val items: List<Suggestion>, val selec
 
 /**
  * [text] to put in place of what stands before the caret: the last [erase] characters, and before those, where
- * [eraseCluster], an emoji of several characters that show as one. All that goes is [replaced], but for capitals.
+ * [eraseCluster], an emoji of several characters that show as one. All that goes is [replaced], but for capitals. Where there is
+ * a [command], it is to be done after.
  */
-data class Completion(val erase: Int, val text: String, val eraseCluster: Boolean = false, val replaced: String = "")
+data class Completion(val erase: Int, val text: String, val eraseCluster: Boolean = false, val replaced: String = "", val command: Command? = null)
 
 /**
  * Follows typing and offers emoji for what comes after a colon. It keeps only the shortcode or smiley being typed, never
@@ -26,6 +27,9 @@ class Session(
 
     /** Whether smileys, as :) and <3, become emoji at the space after them. */
     var replacesSmileys = false
+
+    /** Whether emoshi's own commands, as :ignore:, are offered among the emoji. */
+    var takesCommands = false
 
     var tone = SkinTone.Default
 
@@ -60,6 +64,8 @@ class Session(
         if (char == ':') {
             val named = if (finishes) typed?.let { index.named(it.toString()) } else null
             if (typed != null && named != null) return complete(":$typed:", named.toned(tone), null)
+            val command = if (finishes && takesCommands) typed?.let { Command.named(it.toString()) } else null
+            if (command != null) return command(":$typed:", command)
             val starts = atBoundary
             stop()
             if (starts) this.typed = StringBuilder()
@@ -124,7 +130,9 @@ class Session(
     /** The selected emoji for what was typed; closes the picker. */
     fun accept(): Completion? {
         val shown = suggestions ?: return null
-        return complete(":${shown.query}", shown.items[shown.selected].emoji.toned(tone), shown.query)
+        val item = shown.items[shown.selected]
+        item.command?.let { return command(":${shown.query}", it) }
+        return item.emoji?.let { complete(":${shown.query}", it.toned(tone), shown.query) }
     }
 
     /** What was typed, in place of the emoji it became just now. The picker stays closed until more is typed. */
@@ -167,10 +175,22 @@ class Session(
         return Completion(typed.length, text, replaced = typed)
     }
 
+    private fun command(typed: String, command: Command): Completion {
+        cancel()
+        return Completion(typed.length, "", replaced = typed, command = command)
+    }
+
     private fun find() {
         val query = typed.toString()
-        val items = if (!suggests || query.length < shortestQuery) emptyList() else index.search(query, limit)
+        val items = if (!suggests || query.length < shortestQuery) emptyList() else offered(query)
         suggestions = if (items.isEmpty()) null else Suggestions(query, items, 0)
+    }
+
+    /** The emoji for [query], and the command, which is last unless written in full. */
+    private fun offered(query: String): List<Suggestion> {
+        val command = (if (takesCommands) Command.search(query) else emptyList()).firstOrNull() ?: return index.search(query, limit)
+        val emoji = index.search(query, limit - 1)
+        return if (command.shortcode == query) listOf(command) + emoji else emoji + command
     }
 
     private companion object {

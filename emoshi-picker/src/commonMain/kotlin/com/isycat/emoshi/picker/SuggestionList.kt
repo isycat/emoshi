@@ -118,12 +118,16 @@ private fun SuggestionRow(
         ) {
             val side = if (windows) 18 else 20
             // Words of the person's own have no picture: they follow their name, as far as there is room.
-            val words = item.emoji.group == null && item.emoji.text.length > LONGEST_PICTURE
-            if (!words) EmojiPicture(item.emoji, tone, side, style, Modifier.width(side.dp).wrapContentWidth(unbounded = true))
+            val emoji = item.emoji
+            val words = emoji != null && emoji.group == null && emoji.text.length > LONGEST_PICTURE
+            item.command?.let {
+                Icon((if (windows) FluentPaths.commands else MaterialPaths.commands)[it.ordinal], style, style.quietText, Modifier.size(side.dp))
+            }
+            if (emoji != null && !words) EmojiPicture(emoji, tone, side, style, Modifier.width(side.dp).wrapContentWidth(unbounded = true))
             BasicText(item.label(style), Modifier.weight(1f, fill = !words), text, overflow = TextOverflow.Ellipsis, maxLines = 1)
-            if (words) {
+            if (emoji != null && words) {
                 BasicText(
-                    item.emoji.text.replace('\n', ' '), Modifier.weight(1f), text.copy(color = style.quietText),
+                    emoji.text.replace('\n', ' '), Modifier.weight(1f), text.copy(color = style.quietText),
                     overflow = TextOverflow.Ellipsis, maxLines = 1,
                 )
             }

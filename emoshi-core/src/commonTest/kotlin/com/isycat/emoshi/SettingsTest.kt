@@ -89,4 +89,21 @@ class SettingsTest {
         assertEquals("claude.ai", Where.siteTitled("Holiday plans - Claude — Mozilla Firefox"))
         assertEquals(null, Where.siteTitled("Slack is down, again — Mozilla Firefox"))
     }
+
+    @Test
+    fun turnsOffAPageWithoutAnAddress() {
+        val chrome = Program("Google Chrome", "chrome.exe")
+        for ((title, page) in listOf(
+            "Notes - Google Chrome" to "Notes",
+            "(2) A - B — Mozilla Firefox" to "A - B",
+            "News and 3 more pages - Personal - Microsoft\u200B Edge" to "News",
+        )) assertEquals(page, Where.pageTitled(title))
+        assertNull(Where.pageTitled("Google Chrome"))
+        val where = Where().without(Where.entryOf("Notes"))
+        assertFalse(where.worksIn(chrome, null, "Notes"))
+        assertTrue(where.worksIn(chrome, null, "News"))
+        assertTrue(where.worksIn(chrome, "example.com"))
+        assertEquals(where, Settings.parse(Settings(where = where).toString()).where)
+        assertFalse(Where(everywhere = false, only = listOf("slack.com")).without("app.slack.com").worksIn(chrome, "app.slack.com"))
+    }
 }

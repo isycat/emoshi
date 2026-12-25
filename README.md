@@ -6,6 +6,7 @@ Backspace right after brings back what was typed. `:tada:` written out becomes i
 
 - **Ctrl + Shift + ;** opens the full picker, for looking around or searching. The keys can be changed.
 - A right-click on the list turns emoshi off in that app or on that site; "Always in", in the preferences, turns it on.
+- `:ignore:` does the same from the keyboard, and `:preferences:` or `:settings:` opens the preferences.
 - The icon by the clock pauses it, opens the preferences or quits.
 
 ## What makes it different

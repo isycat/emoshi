@@ -42,8 +42,8 @@ class EmojiIndexTest {
     @Test
     fun knowsFlagsByCodeAndCountry() {
         for (code in listOf("gb", "flag_gb", "flag-gb", "united_kingdom")) assertEquals("🇬🇧", index.named(code)?.text, code)
-        assertEquals("🇳🇿", index.search("nz", 5).single().emoji.text)
-        assertEquals("🇩🇪", index.search("germ", 5).first().emoji.text)
+        assertEquals("🇳🇿", index.search("nz", 5).single().emoji?.text)
+        assertEquals("🇩🇪", index.search("germ", 5).first().emoji?.text)
         assertEquals("🇯🇵", index.named("flag_japan")?.text)
     }
 
@@ -83,7 +83,7 @@ class EmojiIndexTest {
     @Test
     fun hasTheNewestEmoji() {
         assertEquals("\uD83E\uDECD", index.named("orca")?.text)
-        assertEquals("orca", index.search("or", 5).first { it.emoji.isNew }.shortcode)
+        assertEquals("orca", index.search("or", 5).first { it.emoji?.isNew == true }.shortcode)
         assertEquals(53, index.emoji.count { it.isNew })
     }
 

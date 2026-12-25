@@ -20,6 +20,9 @@ internal fun onMain(work: () -> Unit) = DesktopNativeMainThread.dispatcher.dispa
 internal object MainLoop {
     val windows = HashMap<Long, SceneWindow>()
 
+    /** Runs as the person changes how Windows looks, once for each window. */
+    var onTheme: () -> Unit = {}
+
     /** The character the key press being handled types, 0 where none. */
     var typed = 0
         private set

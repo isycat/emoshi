@@ -2,7 +2,7 @@ package = windowsextra
 linkerOpts = -lpsapi -loleacc -lole32 -loleaut32 -luuid -lversion -lwtsapi32
 ---
 // What Kotlin/Native's platform.windows leaves out: a process's memory, what programs tell screen readers, their names,
-// Windows' acrylic, and keeping a program ready.
+// and keeping a program ready.
 #define COBJMACROS
 #define CINTERFACE
 #include <windows.h>
@@ -144,13 +144,4 @@ static int hides_typing(void) {
     if (!GetClassNameW(info.hwndFocus, name, 64)) return 0;
     CharLowerW(name);
     return wcsstr(name, L"edit") != NULL && GetWindowLongW(info.hwndFocus, GWL_STYLE) & ES_PASSWORD;
-}
-
-// Windows' acrylic behind a window (an HWND) in tint (0xAABBGGRR), or none for 0. Kept while the window is inactive,
-// which the documented backdrops are not. 0 where Windows has none.
-static int acrylic(void *window, unsigned tint) {
-    struct { int state, flags; unsigned color; int animation; } accent = { tint ? 4 : 0, 2, tint, 0 };
-    struct { int attribute; void *data; SIZE_T size; } change = { 19, &accent, sizeof accent };
-    BOOL (WINAPI *set)(HWND, void *) = (BOOL (WINAPI *)(HWND, void *))(void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "SetWindowCompositionAttribute");
-    return set && set((HWND)window, &change);
 }

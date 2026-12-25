@@ -27,8 +27,11 @@ import platform.windows.*
 import windowsextra.address_bar
 import windowsextra.file_description
 
-/** Where the person types: the [window] in front, its [program] and the [site] it shows, where it is a browser. */
-internal class Place(val window: HWND?, val program: Program, val site: String?)
+/**
+ * Where the person types: the [window] in front, its [program] and the [site] it shows, where it is a browser, or
+ * else its [page]'s title.
+ */
+internal class Place(val window: HWND?, val program: Program, val site: String?, val page: String?)
 
 /**
  * Finds out where the person types, on a thread of its own: reading a program's name takes a file, and a browser answers
@@ -45,16 +48,35 @@ internal object Places {
         val program = programOf(window, programs)
         val file = program.file.lowercase()
         val site = if (file in Where.BROWSERS && where.asksForSite()) siteIn(window, file, where) else null
-        KeyThread.answer(Place(window, program, site))
+        val page = if (file in Where.BROWSERS && site == null) Where.pageTitled(titleOf(window)) else null
+        KeyThread.answer(Place(window, program, site, page))
     }
 
-    private fun siteIn(window: HWND?, file: String, where: Where): String? = memScoped {
+    /**
+     * Tells [answer], on the main thread, what to call [place] in the lists: in a browser the site it shows, or its page
+     * where that has no address, never the browser; null where neither is known.
+     */
+    fun nameOf(place: Place, answer: (String?) -> Unit) = worker.executeAfter {
+        val name = if (place.program.file.lowercase() in Where.BROWSERS) {
+            place.site ?: siteAddressed(place.window) ?: titleOf(place.window).let { Where.siteTitled(it) ?: Where.pageTitled(it)?.let(Where::entryOf) }
+        } else {
+            place.program.name
+        }
+        onMain { answer(name) }
+    }
+
+    private fun siteIn(window: HWND?, file: String, where: Where): String? {
         // Firefox slows itself down for whoever reads its window, so it is read only for sites the person listed.
         if (file !in Where.FIREFOXES || where.namesSites) {
-            val text = allocArray<UShortVar>(LONGEST_TEXT)
-            if (address_bar(window, text, LONGEST_TEXT) != 0) Where.hostOf(text.toKStringFromUtf16())?.let { return@memScoped it }
+            siteAddressed(window)?.let { return it }
         }
-        Where.siteTitled(titleOf(window))
+        return Where.siteTitled(titleOf(window))
+    }
+
+    /** The site in the browser [window]'s address bar. */
+    private fun siteAddressed(window: HWND?): String? = memScoped {
+        val text = allocArray<UShortVar>(LONGEST_TEXT)
+        if (address_bar(window, text, LONGEST_TEXT) == 0) null else Where.hostOf(text.toKStringFromUtf16())
     }
 
     /** The names of the programs with a window open, in order. */

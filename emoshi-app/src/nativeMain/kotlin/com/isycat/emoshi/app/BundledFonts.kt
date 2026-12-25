@@ -1,5 +1,6 @@
 package com.isycat.emoshi.app
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
@@ -22,6 +23,9 @@ internal fun dittoFont(): FontFamily {
  */
 private fun otherEmojiFont(): FontFamily? = readBesideProgram("NotoColorEmoji-More.ttf")?.let { FontFamily(Font("NotoColorEmoji-More", it)) }
 
+/** How the person has the system look; [accent] is null where it does not tell. */
+internal data class Theme(val dark: Boolean, val accent: Color? = null)
+
 /** The picker's looks with emoshi's fonts and the system's. */
 internal class Styles {
     private val system = systemEmojiTypeface()
@@ -33,11 +37,16 @@ internal class Styles {
     }
     private val words = systemTextFont()
     private val ditto = PickerStyle.Ditto.copy(textFont = dittoFont(), emojiFont = emoji, otherEmojiFont = others ?: emoji, lacks = lacks)
-    private val light = PickerStyle.WindowsLight.copy(textFont = words, emojiFont = emoji, otherEmojiFont = others ?: emoji, lacks = lacks)
-    private val dark = PickerStyle.WindowsDark.copy(textFont = words, emojiFont = emoji, otherEmojiFont = others ?: emoji, lacks = lacks)
+    private var light = PickerStyle.WindowsLight.copy(textFont = words, emojiFont = emoji, otherEmojiFont = others ?: emoji, lacks = lacks)
+    private var dark = PickerStyle.WindowsDark.copy(textFont = words, emojiFont = emoji, otherEmojiFont = others ?: emoji, lacks = lacks)
 
-    /** [look]'s style; Windows' own follows whether the system is [dark]. */
-    fun of(look: Look, dark: Boolean): PickerStyle = if (look == Look.Ditto) ditto else if (dark) this.dark else light
+    /** [look]'s style; Windows' own follows the person's [theme]. */
+    fun of(look: Look, theme: Theme): PickerStyle {
+        if (look == Look.Ditto) return ditto
+        val style = if (theme.dark) dark else light
+        if (theme.accent == null || theme.accent == style.accent) return style
+        return style.copy(accent = theme.accent).also { if (theme.dark) dark = it else light = it }
+    }
 }
 
 /** The file [name] in the program's own directory; null where there is none. */

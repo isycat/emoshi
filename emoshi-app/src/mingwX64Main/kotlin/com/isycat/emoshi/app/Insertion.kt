@@ -27,12 +27,12 @@ internal const val OWN_KEYS = 0x656D6F73uL
 
 /**
  * Puts [completion] into the program that has the keyboard: what stood there erased, then the text. Windows' own text fields
- * take it whole; for any other it is typed.
+ * take it whole; for any other it is typed. Then does [then].
  */
-internal fun insert(completion: Completion) {
+internal fun insert(completion: Completion, then: () -> Unit = {}) {
     if (replaceInField(completion)) {
         Insertions.whole++
-        return
+        return then()
     }
     Insertions.typed++
     val keys = ArrayList<Stroke>()
@@ -44,7 +44,7 @@ internal fun insert(completion: Completion) {
         keys += Stroke(VK_LSHIFT, SHIFT_SCAN, KEYEVENTF_KEYUP)
     }
     for (char in completion.text) keys.press(0, char.code, KEYEVENTF_UNICODE)
-    KeyThread.type(keys)
+    KeyThread.type(keys, then)
 }
 
 /** How often each way was taken, for the report. */
@@ -115,6 +115,14 @@ private fun focus(): HWND? = memScoped {
 
 /** A key that means nothing: Windows opens Start for a Win key that nothing was pressed with. */
 internal fun pressNothing() = send(ArrayList<Stroke>().apply { press(MEANINGLESS, 0) })
+
+/** Has Windows let emoshi bring a window of its own to the front, which it does for whoever sent it input last: a mouse that does not move. */
+internal fun mayComeToFront() = memScoped {
+    val input = alloc<INPUT>()
+    input.type = INPUT_MOUSE.toUInt()
+    input.mi.dwExtraInfo = OWN_KEYS
+    SendInput(1u, input.ptr, sizeOf<INPUT>().toInt())
+}
 
 internal class Stroke(val key: Int, val scan: Int, val flags: Int)
 

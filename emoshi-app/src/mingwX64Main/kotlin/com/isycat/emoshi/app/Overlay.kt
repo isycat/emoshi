@@ -33,24 +33,19 @@ import kotlinx.cinterop.readValue
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.value
 import platform.windows.*
-import windowsextra.acrylic
 
 /**
  * A window over every other that never has the keyboard's focus, for the picker and for its menus. It is made once, so
  * showing it is only drawing and placing it; while closed it is cloaked (kept by the compositor, not on the screen). The
  * main thread owns it.
  *
- * In Windows' look on Windows 11 the window is the panel, with the system's corners, border, shadow and acrylic.
- * Otherwise [content] draws them itself, in a window with room round the panel for its shadow.
+ * In Windows' look on Windows 11 the window is the panel, with the system's corners, border and shadow, in the colour
+ * Windows' own flyouts have where nothing shows through them. Otherwise [content] draws them itself, in a window with room round the panel for its shadow.
  */
 internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, framed: Boolean) -> Unit) {
     private val look = Appearance(style)
     private val window = SceneWindow(WS_POPUP, (WS_EX_NOACTIVATE or WS_EX_TOOLWINDOW or WS_EX_TOPMOST).toUInt(), "emoshi") {
-        val surface = when {
-            !look.native -> Modifier.padding(look.style.shadowRoom)
-            look.translucent -> Modifier
-            else -> Modifier.background(look.style.panel)
-        }
+        val surface = if (look.native) Modifier.background(look.style.panel) else Modifier.padding(look.style.shadowRoom)
         Box(surface) {
             Box(Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { look.measured = it }) {
                 content(look.style, !look.native)
@@ -65,9 +60,6 @@ internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, fr
 
         /** Whether the system draws the panel's frame. */
         var native by mutableStateOf(false)
-
-        /** Whether the system draws the panel's surface. */
-        var translucent by mutableStateOf(false)
         var measured = IntSize.Zero
     }
 
@@ -133,6 +125,11 @@ internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, fr
         }
     }
 
+    /** The system's colours changed: takes [style] at once where it is open. */
+    fun restyle(style: PickerStyle) {
+        if (open && look.style.look == style.look) surface(style)
+    }
+
     fun hide() {
         if (!open) return
         open = false
@@ -152,8 +149,6 @@ internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, fr
         look.native = attribute(CORNERS, if (windows) ROUND else SQUARE) && windows
         val dark = style.panel == PickerStyle.WindowsDark.panel
         if (look.native) attribute(DARK, if (dark) 1 else 0)
-        look.translucent = look.native && systemIsTransparent() && acrylic(handle, if (dark) DARK_TINT else LIGHT_TINT) != 0
-        if (!look.translucent) acrylic(handle, 0u)
     }
 
     /** The room round the panel for its shadow, in pixels. */
@@ -200,10 +195,6 @@ internal class Overlay(style: PickerStyle, content: @Composable (PickerStyle, fr
         const val CORNERS = 33u
         const val SQUARE = 1
         const val ROUND = 2
-
-        /** The acrylic of Windows' menus over what is behind them, as 0xAABBGGRR. */
-        const val LIGHT_TINT = 0xD9FCFCFCu
-        const val DARK_TINT = 0xF52C2C2Cu
     }
 }
 

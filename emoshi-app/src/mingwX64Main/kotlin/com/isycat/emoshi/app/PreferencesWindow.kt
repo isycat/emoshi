@@ -24,6 +24,7 @@ internal object PreferencesWindow {
     fun open(preferences: Preferences) {
         val shown = window ?: FramelessWindow(preferences).also { window = it }
         if (IsIconic(shown.handle) != 0) ShowWindow(shown.handle, SW_RESTORE)
+        mayComeToFront()
         SetForegroundWindow(shown.handle)
     }
 

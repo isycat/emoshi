@@ -2,12 +2,15 @@
 
 package com.isycat.emoshi.app
 
+import androidx.compose.ui.graphics.Color
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.UIntVar
 import kotlinx.cinterop.UShortVar
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.allocArray
+import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.sizeOf
@@ -91,11 +94,29 @@ internal fun startWithWindows(on: Boolean) = memScoped {
 
 private const val RUN = "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 
-/** Whether the person's Windows shows programs dark. */
-internal fun systemIsDark(): Boolean = personalization("AppsUseLightTheme") == 0
+/** Windows' colours for programs, as the person has them now. */
+internal fun systemTheme(): Theme {
+    val dark = personalization("AppsUseLightTheme") == 0
+    return Theme(dark, accent(if (dark) LIGHTER_ACCENT else DARKER_ACCENT))
+}
 
-/** Whether the person lets Windows show what is behind its surfaces. */
-internal fun systemIsTransparent(): Boolean = personalization("EnableTransparency") != 0
+/** One of the shades of the person's accent colour, which Windows keeps from the lightest to the darkest. */
+private fun accent(shade: Int): Color? = memScoped {
+    val palette = allocArray<UByteVar>(SHADES * 4)
+    val size = alloc<UIntVar>()
+    size.value = (SHADES * 4).toUInt()
+    val key = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent"
+    val read = RegGetValueW(HKEY_CURRENT_USER, key, "AccentPalette", RRF_RT_REG_BINARY, null, palette, size.ptr)
+    if (read != ERROR_SUCCESS || size.value < (shade * 4 + 3).toUInt()) return@memScoped null
+    Color(palette[shade * 4].toInt(), palette[shade * 4 + 1].toInt(), palette[shade * 4 + 2].toInt())
+}
+
+private const val SHADES = 8
+private const val RRF_RT_REG_BINARY = 8u
+
+// WinUI's AccentFillColorDefault: SystemAccentColorLight2 on dark, SystemAccentColorDark1 on light.
+private const val LIGHTER_ACCENT = 1
+private const val DARKER_ACCENT = 4
 
 private fun personalization(name: String): Int? = memScoped {
     val value = alloc<UIntVar>()

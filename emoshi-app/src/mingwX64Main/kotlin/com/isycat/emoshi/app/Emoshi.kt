@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.isycat.emoshi.Command
 import com.isycat.emoshi.Completion
 import com.isycat.emoshi.Emoji
 import com.isycat.emoshi.EmojiIndex
@@ -49,6 +50,7 @@ internal class Emoshi(private val report: Report) : Preferences {
     private var index = EmojiIndex.of(settings.names, settings.own)
     private val recents = Recents(readText(RECENT)?.lines()?.filter(String::isNotBlank).orEmpty())
     private val styles = Styles()
+    private var theme by mutableStateOf(systemTheme())
 
     private var shown by mutableStateOf<Suggestions?>(null)
     private var picker by mutableStateOf<PickerState?>(null)
@@ -68,6 +70,10 @@ internal class Emoshi(private val report: Report) : Preferences {
     }
 
     init {
+        MainLoop.onTheme = {
+            theme = systemTheme()
+            overlay.restyle(style())
+        }
         if (readText(SETTINGS) == null) writeOwnFile(SETTINGS, settings.toString())
         startWithWindows(settings.startsWithSystem)
     }
@@ -121,9 +127,18 @@ internal class Emoshi(private val report: Report) : Preferences {
     }
 
     fun complete(completion: Completion) {
+        completion.command?.let { command -> return insert(completion) { run(command) } }
         insert(completion)
         index.emoji.find { it.toned(settings.tone) == completion.text.trimEnd() }?.let(::used)
     }
+
+    private fun run(command: Command) = when (command) {
+        Command.Ignore -> KeyThread.place?.let { place -> Places.nameOf(place) { it?.let(::turnOff) } } ?: Unit
+        Command.Preferences -> PreferencesWindow.open(this)
+    }
+
+    /** Stays off in [entry], a program, site or page, from now on. */
+    private fun turnOff(entry: String) = change(settings.copy(where = settings.where.without(entry)))
 
     private fun used(emoji: Emoji) {
         recents.add(emoji)
@@ -186,12 +201,15 @@ internal class Emoshi(private val report: Report) : Preferences {
     /** The menu of the suggestions, asked with the pointer's other button. */
     private fun askToTurnOff() {
         val place = KeyThread.place ?: return
-        val entry = place.site ?: place.program.name
+        Places.nameOf(place) { entry -> if (entry != null && overlay.open && shown != null) askToTurnOff(entry) }
+    }
+
+    private fun askToTurnOff(entry: String) {
         val style = style()
         val list = overlay.panel
         openMenu(
             listOf(
-                MenuItem("Turn off in $entry") { change(settings.copy(where = settings.where.without(entry))) },
+                MenuItem("Turn off in $entry") { turnOff(entry) },
                 MenuItem("Preferences") { PreferencesWindow.open(this) },
             ),
             style, list.topLeft,
@@ -214,7 +232,7 @@ internal class Emoshi(private val report: Report) : Preferences {
                 MenuItem("Preferences") { PreferencesWindow.open(this) },
                 MenuItem("Quit") { KeyThread.quit() },
             ),
-            TRAY_STYLE.copy(textFont = styles.of(Look.Ditto, dark = true).textFont), pointer, TRAY_MENU_WIDTH.dp,
+            TRAY_STYLE.copy(textFont = styles.of(Look.Ditto, theme).textFont), pointer, TRAY_MENU_WIDTH.dp,
         ) { area, _, size ->
             // Towards the middle of the screen from wherever the taskbar is.
             inside(area, size, if (pointer.x + size.width > area.right) pointer.x - size.width else pointer.x, if (pointer.y + size.height > area.bottom) pointer.y - size.height else pointer.y)
@@ -264,7 +282,7 @@ internal class Emoshi(private val report: Report) : Preferences {
     override fun openPrograms(): List<String> = Places.open()
     override fun askKeys(answer: (String?) -> Unit) = KeyThread.askKeys(answer)
     override fun stopAskingKeys() = KeyThread.askKeys(null)
-    override fun style(look: Look): PickerStyle = styles.of(look, systemIsDark())
+    override fun style(look: Look): PickerStyle = styles.of(look, theme)
     private fun style() = style(settings.look)
 
     /** Closes every window and ends the program. */

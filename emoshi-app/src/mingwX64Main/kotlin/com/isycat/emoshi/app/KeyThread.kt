@@ -47,6 +47,8 @@ internal object KeyThread {
     /** What the person chose, and the emoji's names by it. */
     class Config(val settings: Settings, val index: EmojiIndex)
 
+    private class Typing(val keys: List<Stroke>, val then: () -> Unit)
+
     private lateinit var app: Emoshi
     private lateinit var report: Report
     private lateinit var tray: Tray
@@ -132,9 +134,9 @@ internal object KeyThread {
     fun pause(on: Boolean) = post(PAUSE, if (on) 1 else 0)
     fun quit() = post(QUIT)
 
-    /** Types [keys] into the program in front. */
-    fun type(keys: List<Stroke>) {
-        val kept = StableRef.create(keys)
+    /** Types [keys] into the program in front, then does [then] on the main thread. */
+    fun type(keys: List<Stroke>, then: () -> Unit) {
+        val kept = StableRef.create(Typing(keys, then))
         if (PostMessageW(window, TYPE.toUInt(), 0u, kept.asCPointer().toLong()) == 0) kept.dispose()
     }
 
@@ -161,6 +163,7 @@ internal object KeyThread {
     private fun run() = memScoped {
         SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST)
         session = Session(config.index)
+        session.takesCommands = true
         // The names are searched once before the first key needs them.
         config.index.search("sm", 1)
         trayCreated = RegisterWindowMessageW("TaskbarCreated")
@@ -228,8 +231,9 @@ internal object KeyThread {
             }
             PAUSE -> pauseNow(wParam.toInt() != 0)
             QUIT -> PostQuitMessage(0)
-            TYPE -> lParam.toCPointer<ByteVar>()?.asStableRef<List<Stroke>>()?.let {
-                typeUnhooked(it.get())
+            TYPE -> lParam.toCPointer<ByteVar>()?.asStableRef<Typing>()?.let {
+                typeUnhooked(it.get().keys)
+                onMain(it.get().then)
                 it.dispose()
             }
             TRAY -> if (lParam.toInt() == WM_RBUTTONUP || lParam.toInt() == WM_LBUTTONUP) paused.let { onMain { app.openTrayMenu(it) } }
@@ -295,7 +299,7 @@ internal object KeyThread {
     private fun take(place: Place) {
         if (place.window != front) return
         this.place = place
-        works = settings.where.worksIn(place.program, place.site)
+        works = settings.where.worksIn(place.program, place.site, place.page)
         publish(micros())
     }
 

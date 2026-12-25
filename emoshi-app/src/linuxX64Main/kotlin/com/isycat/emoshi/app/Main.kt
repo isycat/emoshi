@@ -34,14 +34,15 @@ import com.isycat.emoshi.picker.SuggestionListSize
 
 /**
  * emoshi's parts in an ordinary window: "typing", "picker", "menu", "general", "shortcuts" or "places", then the look
- * ("ditto", "light" or "dark"), then what has been typed.
+ * ("ditto", "light" or "dark"), then what has been typed, then the accent colour of the person's Windows, as "743E74".
  */
 fun main(args: Array<String>) {
     val part = args.getOrElse(0) { "typing" }
     val look = args.getOrElse(1) { "ditto" }
     val typed = args.getOrElse(2) { if (part == "typing") "smi" else "" }
     val styles = Styles()
-    val style = styles.of(if (look == "ditto") Look.Ditto else Look.Windows, dark = look == "dark")
+    val accent = args.getOrNull(3)?.let { Color(0xFF000000 or it.hexToLong()) }
+    val style = styles.of(if (look == "ditto") Look.Ditto else Look.Windows, Theme(dark = look == "dark", accent))
     val page = PreferencesPage.entries.find { it.name.equals(part, ignoreCase = true) }
     if (page != null) {
         Window("emoshi preview", PREFERENCES_SIZE) { PreferencesPreview(page, styles) }
@@ -64,7 +65,7 @@ fun main(args: Array<String>) {
 
 @Composable
 private fun TypingPreview(typed: String, style: PickerStyle, menu: Boolean, onPick: () -> Unit) {
-    val session = remember { Session(EmojiIndex.standard).apply { for (char in if (menu) ":ta" else typed) type(char) } }
+    val session = remember { Session(EmojiIndex.standard).apply { takesCommands = true; for (char in if (menu) ":ta" else typed) type(char) } }
     var suggestions by remember { mutableStateOf(session.suggestions) }
     suggestions?.let { shown ->
         SuggestionList(
@@ -102,7 +103,7 @@ private fun PreferencesPreview(page: PreferencesPage, styles: Styles) {
             override fun openPrograms() = listOf("Google Chrome", "Notepad", "Windows Terminal")
             override fun askKeys(answer: (String?) -> Unit) = Unit
             override fun stopAskingKeys() = Unit
-            override fun style(look: Look) = styles.of(look, dark = false)
+            override fun style(look: Look) = styles.of(look, Theme(dark = false))
         }
     }
     val buttons = object : WindowButtons {

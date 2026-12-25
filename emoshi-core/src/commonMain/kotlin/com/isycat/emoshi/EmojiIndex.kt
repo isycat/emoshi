@@ -40,7 +40,7 @@ class EmojiIndex private constructor(
 
     /** The emoji for [query] asked of the whole picker: as [search], then those with it anywhere in a shortcode. */
     fun find(query: String, limit: Int): List<Emoji> =
-        ranked(emoji, query.trim().removeSurrounding(":").removePrefix(":").replace(' ', '_'), limit, inside = true).map { it.emoji }
+        ranked(emoji, query.trim().removeSurrounding(":").removePrefix(":").replace(' ', '_'), limit, inside = true).mapNotNull { it.emoji }
 
     private fun ranked(among: List<Emoji>, query: String, limit: Int, inside: Boolean): List<Suggestion> {
         if (query.isEmpty()) return emptyList()

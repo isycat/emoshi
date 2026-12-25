@@ -49,8 +49,29 @@ class Emoji(
     }
 }
 
-/** An emoji found by [shortcode], in which the query stands at [match]. */
-class Suggestion(val emoji: Emoji, val shortcode: String, val match: IntRange)
+/** What is offered for [shortcode], in which the query stands at [match]: an [emoji], or else a [command]. */
+class Suggestion private constructor(val emoji: Emoji?, val command: Command?, val shortcode: String, val match: IntRange) {
+    constructor(emoji: Emoji, shortcode: String, match: IntRange) : this(emoji, null, shortcode, match)
+    constructor(command: Command, shortcode: String, match: IntRange) : this(null, command, shortcode, match)
+}
+
+/** What can be asked of emoshi itself where an emoji is typed; nothing is written for it. */
+enum class Command(vararg val shortcodes: String) {
+    /** Stays off in the program in front, or on the site it shows, from now on. */
+    Ignore("ignore"),
+    Preferences("preferences", "settings");
+
+    companion object {
+        private const val SHORTEST_QUERY = 3
+
+        fun named(shortcode: String): Command? = entries.find { shortcode in it.shortcodes }
+
+        /** Those with a shortcode that starts with [query], once it is long enough to be meant. */
+        fun search(query: String): List<Suggestion> = if (query.length < SHORTEST_QUERY) emptyList() else entries.mapNotNull { command ->
+            command.shortcodes.find { it.startsWith(query) }?.let { Suggestion(command, it, query.indices) }
+        }
+    }
+}
 
 /** Whose names the emoji go by. */
 enum class NameSource { GitHub, Slack, Discord, Unicode }

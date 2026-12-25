@@ -109,7 +109,7 @@ class SessionTest {
         session.move(1)
         assertEquals(0, session.suggestions!!.selected)
         session.select(2)
-        assertEquals(session.suggestions!!.items[2].emoji.text, session.accept()?.text)
+        assertEquals(session.suggestions!!.items[2].emoji?.text, session.accept()?.text)
     }
 
     @Test
@@ -213,5 +213,22 @@ class SessionTest {
             assertEquals(1, texts.toSet().size)
             texts.first()?.let { assertEquals(it, it.encodeToByteArray(throwOnInvalidSequence = true).decodeToString()) }
         }
+    }
+
+    @Test
+    fun offersCommandsWhereAsked() {
+        type(":ignore")
+        assertNull(session.suggestions?.items?.find { it.command != null })
+        session.cancel()
+        session.takesCommands = true
+        type(":ig")
+        assertNull(session.suggestions?.items?.find { it.command != null })
+        type("nore")
+        assertEquals(Command.Ignore, session.suggestions?.items?.first()?.command)
+        assertEquals(Completion(7, "", replaced = ":ignore", command = Command.Ignore), session.accept())
+        assertFalse(session.restorable)
+        for (name in listOf("preferences", "settings")) assertEquals(Command.Preferences, type(" :$name:")?.command)
+        type(" :pre")
+        assertEquals(Command.Preferences, session.suggestions?.items?.last()?.command)
     }
 }
