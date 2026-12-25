@@ -2,6 +2,7 @@
 # where that is from.
 # Why:
 #   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   ai        a prompt for an AI, where Enter sends and a colon is seldom an emoji
 #   terminal  what is typed is commands, as vim's ":wq"
 #   code      a colon is part of the language, or of the query
 #   remote    another computer's screen, which has its own emoshi or none
@@ -256,6 +257,49 @@ top.thedesk	picker	TheDesk	homebrew
 tv.twitch.studio	picker	Twitch Studio	hand
 us.zoom.xos	picker	Zoom	homebrew
 xyz.blueskyweb.app	picker	Bluesky	hand
+
+ai.chatall	ai	ChatALL	homebrew
+ai.elementlabs.lmstudio	ai	LM Studio	homebrew
+ai.mistral.lechat.desktop	ai	Le Chat	homebrew
+ai.openclaw.mac	ai	OpenClaw	homebrew
+ai.opencode.desktop	ai	OpenCode	homebrew
+ai.perplexity.mac	ai	Perplexity	hand
+ai.perplexity.macv3	ai	Perplexity	homebrew
+app.chatwise	ai	ChatWise	homebrew
+app.mindmac.macos	ai	MindMac	homebrew
+app.msty.app	ai	Msty	homebrew
+bot.cline.app	ai	Cline	homebrew
+co.podzim.boltai-mobile	ai	BoltAI	homebrew
+com.5ire.5ire	ai	5ire	homebrew
+com.alibaba.tongyi	ai	Qwen	homebrew
+com.anthropic.aibo.macos	ai	Claude	homebrew
+com.anthropic.claudefordesktop	ai	Claude	homebrew
+com.anythingllm	ai	AnythingLLM	homebrew
+com.bot.pc.doubao	ai	Doubao	homebrew
+com.deepseek.dsh	ai	DeepSeek	homebrew
+com.electron.ollama	ai	Ollama	homebrew
+com.glean.desktop	ai	Glean	homebrew
+com.google.geminimacos	ai	Google Gemini	homebrew
+com.kangfenmao.cherrystudio	ai	Cherry Studio	homebrew
+com.lobehub.lobehub-desktop	ai	LobeHub	homebrew
+com.microsoft.copilot	ai	Microsoft Copilot	hand
+com.microsoft.copilot-mac	ai	Microsoft Copilot	hand
+com.microsoft.m365copilot	ai	Microsoft Copilot	homebrew
+com.moonshot.kimichat	ai	Kimi	homebrew
+com.nomic-ai.gpt4all	ai	GPT4All	homebrew
+com.openai.atlas	ai	ChatGPT	hand
+com.openai.chat	ai	ChatGPT	homebrew
+com.openai.codex	ai	ChatGPT	homebrew
+com.openwebui.desktop	ai	Open WebUI	homebrew
+com.quora.poe.electron	ai	Poe	homebrew
+com.tencent.yuanbao	ai	Yuanbao	homebrew
+com.wefonk.deepchat	ai	DeepChat	homebrew
+com.zhipu.chatglm	ai	ChatGLM	homebrew
+jan.ai.app	ai	Jan	homebrew
+me.proton.lumo-app	ai	Lumo	homebrew
+tech.baye.opencat	ai	OpenCat	homebrew
+tv.medal.highlight	ai	Highlight	homebrew
+xyz.chatboxapp.app	ai	Chatbox	homebrew
 
 app.supabit.supacode	terminal	supacode	homebrew
 be.zenjoy.zentty	terminal	Zentty	homebrew

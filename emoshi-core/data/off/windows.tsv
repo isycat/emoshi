@@ -2,6 +2,7 @@
 # where that is from.
 # Why:
 #   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   ai        a prompt for an AI, where Enter sends and a colon is seldom an emoji
 #   terminal  what is typed is commands, as vim's ":wq"
 #   code      a colon is part of the language, or of the query
 #   remote    another computer's screen, which has its own emoshi or none
@@ -249,6 +250,45 @@ zapzap.exe	picker	ZapZap	hand
 zettlr.exe	picker	Zettlr	hand
 zoom.exe	picker	Zoom	hand
 zulip.exe	picker	Zulip	hand
+
+5ire.exe	ai	5ire	hand
+anythingllm.exe	ai	AnythingLLM	hand
+chatall.exe	ai	ChatALL	hand
+chatbox.exe	ai	Chatbox	hand
+chatglm.exe	ai	ChatGLM	hand
+chatgpt.exe	ai	ChatGPT	hand
+chatwise.exe	ai	ChatWise	hand
+cherry studio.exe	ai	Cherry Studio	hand
+claude.exe	ai	Claude	hand
+codex.exe	ai	ChatGPT	hand
+copilot.exe	ai	Microsoft Copilot	hand
+deepchat.exe	ai	DeepChat	hand
+deepseek.exe	ai	DeepSeek	hand
+doubao.exe	ai	Doubao	hand
+gemini.exe	ai	Google Gemini	hand
+glean.exe	ai	Glean	hand
+grok.exe	ai	Grok	hand
+highlight.exe	ai	Highlight	hand
+jan.exe	ai	Jan	hand
+kimi.exe	ai	Kimi	hand
+lm studio.exe	ai	LM Studio	hand
+lobehub.exe	ai	LobeHub	hand
+lumo.exe	ai	Lumo	hand
+m365copilot.exe	ai	Microsoft Copilot	hand
+mscopilot.exe	ai	Microsoft Copilot	hand
+msty.exe	ai	Msty	hand
+mstystudio.exe	ai	Msty	hand
+ollama app.exe	ai	Ollama	hand
+open webui.exe	ai	Open WebUI	hand
+opencode.exe	ai	OpenCode	hand
+perplexity.exe	ai	Perplexity	hand
+poe.exe	ai	Poe	hand
+proton lumo.exe	ai	Lumo	hand
+qianwen.exe	ai	Qwen	hand
+qwen.exe	ai	Qwen	hand
+tongyi.exe	ai	Qwen	hand
+witsy.exe	ai	Witsy	hand
+yuanbao.exe	ai	Yuanbao	hand
 
 alacritty.exe	terminal	Alacritty	hand
 bash.exe	terminal	Git Bash (mintty)	hand

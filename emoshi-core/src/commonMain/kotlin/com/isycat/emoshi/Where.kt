@@ -15,7 +15,7 @@ data class Program(val name: String, val file: String) {
 data class Where(
     /** Everywhere but in [never]; else only in [only]. */
     val everywhere: Boolean = true,
-    /** Whether to stay off where there is a picker already. Terminals, games and the like are off without it too. */
+    /** Whether to stay off where there is a picker already. AI chats, terminals, games and the like are off without it too. */
     val dodges: Boolean = true,
     val never: List<String> = emptyList(),
     /** Where emoshi works although it would stay off by itself. */

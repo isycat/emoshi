@@ -1,7 +1,7 @@
 package com.isycat.emoshi
 
 /** Why emoshi stays off somewhere from the start; data/off says what each means. */
-enum class Off { Picker, Terminal, Code, Remote, Game, Password }
+enum class Off { Picker, Terminal, Code, Remote, Game, Password, Ai }
 
 /**
  * Thousands of names and why emoshi stays off in each. They stay the text they are in the program, sorted, and are searched

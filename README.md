@@ -16,7 +16,7 @@ system.**
 - **The names you already type.** `:shortcodes:` as GitHub, Slack and Discord spell them, in the apps that never had them.
   You can add your own.
 - **It knows when to stay out.** Where an app or a site has an emoji picker, that one is left to work. emoshi also stays off
-  in terminals, code editors, remote desktops, games and password managers, and in anything full screen. The
+  in AI chats, terminals, code editors, remote desktops, games and password managers, and in anything full screen. The
   [lists](#where-it-stays-off) of thousands of apps and sites come with it, and yours come before them.
 - **Your typing goes on.** The list never takes the focus, and Backspace undoes an emoji you did not mean.
 - **Light enough to forget.** A native program, with no browser inside. Speed, memory and idle work have
@@ -87,10 +87,10 @@ programs only, as sorted text that is searched where it lies: a lookup takes no 
 
 | File | Entries | From |
 | --- | --- | --- |
-| `sites.tsv` | 5,540 | by hand; joinmastodon.org; ArchiveTeam's list of Discourse forums |
-| `windows.tsv` | 10,243 | by hand; Discord's list of games |
-| `mac.tsv` | 741 | by hand; Homebrew |
-| `linux.tsv` | 2,037 | by hand; Flathub; Ubuntu; Discord's list of games |
+| `sites.tsv` | 5,772 | by hand; joinmastodon.org; ArchiveTeam's list of Discourse forums |
+| `windows.tsv` | 10,281 | by hand; Discord's list of games |
+| `mac.tsv` | 783 | by hand; Homebrew |
+| `linux.tsv` | 2,068 | by hand; Flathub; Ubuntu; Discord's list of games |
 
 An entry marked `hand` was not checked against the program or site itself. In Firefox only the sites whose titles are
 listed are recognised.

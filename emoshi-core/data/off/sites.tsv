@@ -3,6 +3,7 @@
 # "gitlab.*" is any address whose first part is that, for what people run themselves.
 # Why:
 #   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   ai        a prompt for an AI, where Enter sends and a colon is seldom an emoji
 #   terminal  what is typed is commands, as vim's ":wq"
 #   code      a colon is part of the language, or of the query
 #   remote    another computer's screen, which has its own emoshi or none
@@ -60,6 +61,8 @@ almanac.io	picker	-	hand
 almohandes.org	picker	منتدى المهندس - منتدى هندسى لجميع التخصصات	archiveteam
 alternatehistory.com	picker	-	hand
 amcforum.wiki	picker	Active Member Chat	archiveteam
+ameba.jp	picker	Ameba	hand
+ameblo.jp	picker	Ameba	hand
 ami.comunidadeeleitoral.com.br	picker	Comunidade Eleitoral - Lugar para compartilhar o que temos d	archiveteam
 amplenote.com	picker	-	hand
 analystforum.com	picker	AnalystForum - CFA Exam, CAIA Exam, FRM Exam Forums	archiveteam
@@ -75,14 +78,11 @@ api-discuss.freeagent.com	picker	FreeAgent API Discussion Forum	archiveteam
 apobangpo.space	picker	Mastodon	joinmastodon
 app.anytype.io	picker	-	hand
 app.archbee.com	picker	-	hand
-app.box.com	picker	-	hand
 app.cinny.in	picker	Cinny	hand
 app.convos.chat	picker	-	hand
-app.dropbox.com	picker	-	hand
 app.element.io	picker	Element	hand	Element
 app.logseq.com	picker	-	hand
 app.schildi.chat	picker	-	hand
-app.wire.com	picker	Wire	hand
 appflowy.com	picker	-	hand
 appinventores.com	picker	مجتمع Appi - مجتمع آب آي هو مكان لتبادل المهارات والمعارف وا	archiveteam
 ar.sec4ever.com	picker	الحماية للأبد	archiveteam
@@ -236,6 +236,7 @@ bldgsim.onebuilding.org	picker	bldgsim - A place for users of building energy si
 blink.com	picker	-	hand
 blog.blake.app	picker	blake.app - An experiement using Discourse as a blog.	archiveteam
 blog.decryption.net.au	picker	decryption.net.au - decryption's internet home	archiveteam
+blog.naver.com	picker	Naver Blog	hand
 bloghunt.io	picker	BlogHunt(ブログハント) - ブロガーとブログ愛好家のためのキュレーションサイト - BlogHunt(ブログハ	archiveteam
 blorbo.social	picker	Mastodon	joinmastodon
 blstcommunity.com	picker	BLST	archiveteam
@@ -258,6 +259,7 @@ boti.ru	picker	Ботинок - Не ссорьте Платона с Арист
 boulette.advantaged.net	picker	Boulette	archiveteam
 bourani.phraxos.com	picker	Château Bourani - Bourani	archiveteam
 bourdais-forum.fr	picker	Sebastien Bourdais - Forum	archiveteam
+box.com	picker	Box	hand
 brasseries.eu.org	picker	brasseries.eu.org	archiveteam
 braze.com	picker	-	hand
 brevo.com	picker	-	hand
@@ -280,7 +282,6 @@ bumble.com	picker	-	hand
 bunqueer.jaquerespeis.org	picker	Bunqueer Virtual - cebollas y libertad	archiveteam
 burningboard.net	picker	Mastodon	joinmastodon
 burnout.cafe	picker	Mastodon	joinmastodon
-business.whatsapp.com	picker	-	hand
 businesslab.vn	picker	Business Lab - Nền tảng giới thiệu và xếp hạng công cụ Quản	archiveteam
 businessmap.io	picker	-	hand
 butter.us	picker	-	hand
@@ -296,6 +297,8 @@ c7.io	picker	Mastodon	joinmastodon
 cabinet.sukhov.com	picker	Кабинет | Лаборатория по исследованию мудрости - Разум, созн	archiveteam
 caddy.community	picker	Caddy Community	archiveteam
 cafe.blablalivre.fr	picker	Le café des lecteurs	archiveteam
+cafe.daum.net	picker	Daum Cafe	hand
+cafe.naver.com	picker	Naver Cafe	hand
 cafe.privacylx.org	picker	PrivacyLx	archiveteam
 calckey.social	picker	-	hand
 calendar.google.com	picker	-	hand
@@ -311,6 +314,7 @@ canapin.fr	picker	Bodywork - La communauté tatouage, piercings et heavymods	arc
 canna-coach.ca	picker	Canna-Coach | Ta communauté ! - Ta communauté : Forum d’entr	archiveteam
 cannachat.dk	picker	CannaChat - Stedet for alt cannabis relateret	archiveteam
 canny.io	picker	-	hand
+canva.com	picker	Canva	hand
 capacities.io	picker	-	hand
 carbonizer.carbonmobile.com	picker	The Carbonizer Community - Carbon Mobile - Welcome to the Ca	archiveteam
 cardiff-uni-edi-forum.uk	picker	Discourse Setup	archiveteam
@@ -346,6 +350,7 @@ chat.scenicfinder.com	picker	Scenic Finder Community	archiveteam
 chat.theappsecteam.com	picker	The Appsec Team Chat	archiveteam
 chat.zalo.me	picker	Zalo Web	hand	Zalo Web
 chatgpthub.tech	picker	chatgpthub	archiveteam
+chaturbate.com	picker	Chaturbate	hand
 chatwoot.*	picker	Chatwoot	hand
 chatwork.com	picker	Chatwork	hand	Chatwork
 cheddar.maparoni.app	picker	Cheddar - Discussion forum for the Maparoni app	archiveteam
@@ -355,7 +360,6 @@ chiaforum.com	picker	Chia Forum - A community for the Chia cryptocurrency and Ch
 chiahpa.be	picker	Chia̍h pá ·bē! Taiwanese Language Community	archiveteam
 chiefdelphi.com	picker	Chief Delphi	archiveteam
 chitchat.zappycode.com	picker	ZappyCode - Keen on coding with fun	archiveteam
-chzzk.naver.com	picker	-	hand
 ciberlandia.pt	picker	Mastodon	joinmastodon
 cindysbeentrippin.com	picker	CindysBeenTrippin Boards	archiveteam
 cinny.*	picker	Cinny	hand
@@ -374,9 +378,6 @@ classicaltheravada.org	picker	Classical Theravāda - Theravada Discussion forum.
 classroom.google.com	picker	-	hand
 clickup.com	picker	ClickUp	hand	ClickUp
 climatejustice.social	picker	-	hand
-cliq.zoho.com	picker	-	hand
-cliq.zoho.eu	picker	-	hand
-cliq.zoho.in	picker	-	hand
 clojureverse.org	picker	ClojureVerse	archiveteam
 clonforum.com	picker	Форум игры Эпоха Клонов	archiveteam
 close.com	picker	-	hand
@@ -1169,7 +1170,6 @@ connect.mojohelpdesk.com	picker	Mojo Helpdesk Connect - The Official Forum for M
 connect.nvc-uk.com	picker	Discourse	archiveteam
 connect.oeglobal.org	picker	OE Global Connect - the place for global open educators to c	archiveteam
 connect.tamuku.org	picker	Tamuku Connect - Connect, learn, and drive social change wit	archiveteam
-connect.zoho.com	picker	-	hand
 connecteam.com	picker	-	hand
 connectop.us	picker	Mastodon	joinmastodon
 constantcontact.com	picker	-	hand
@@ -1238,6 +1238,7 @@ dc.findm.fun	picker	青春鸟集	archiveteam
 dc.startupwichita.com	picker	Startup Wichita - Startups, Tech, and People in Wichita, Kan	archiveteam
 dc.tranzf.org	picker	tranzf.org Discourse	archiveteam
 dc.ytel.jp	picker	WECなんでも掲示板	archiveteam
+dcard.tw	picker	Dcard	hand
 dcpharma.fans	picker	DC Pharma Forum	archiveteam
 dcs.community	picker	dCS Community	archiveteam
 de-exchange.converteo.tech	picker	TED-DE-Exchange	archiveteam
@@ -1252,7 +1253,6 @@ demo.logseq.com	picker	-	hand
 deno.js.cn	picker	Deno 中文社区 - 德诺开发笔记	archiveteam
 deranaboliker.com	picker	DerAnaboliker - Steroide, Anabolika Forum	archiveteam
 derw.astralship.org	picker	D.E.R.W - We are about empowering grass-root action to make	archiveteam
-desk.zoho.com	picker	-	hand
 destek.sambapos.com	picker	SambaPOS Destek	archiveteam
 det.social	picker	Mastodon	joinmastodon
 deusmeajuda.com	picker	Deus Me ajuda - Perguntas e Respostas na internet!	archiveteam
@@ -1279,7 +1279,6 @@ deviantart.com	picker	DeviantArt	hand	DeviantArt
 devianze.city	picker	Mastodon	joinmastodon
 devicetalkforum.com	picker	Discourse Setup	archiveteam
 devotione.com	picker	Discourse	archiveteam
-devtalk.kakao.com	picker	카카오 데브톡	archiveteam
 dglobal.eu.org	picker	Dglobal	archiveteam
 dh-23-community-lb-568d723-1994496880.ap-southeast-2.elb.amazonaws.com	picker	Discourse	archiveteam
 dhforum.dila.edu.tw	picker	DILA 數位人文討論區	archiveteam
@@ -1392,6 +1391,7 @@ drift.com	picker	-	hand
 drippingquills.com	picker	Dripping Quills	archiveteam
 dronechina.net	picker	DroneChina - 中文无人机开源技术社区	archiveteam
 dronehub.co.uk	picker	Drone Hub - Drone community	archiveteam
+dropbox.com	picker	Dropbox	hand
 drupal.community	picker	Mastodon	joinmastodon
 dsc.hosmartai.eu	picker	HosmartAI - HosmartAI Collab Space	archiveteam
 dsforums.net	picker	DS Forums - DS Forums is the unofficial community for everyt	archiveteam
@@ -1400,6 +1400,7 @@ durian.runtuh.com	picker	Durian Runtuh	archiveteam
 dutype.com	picker	独唱者 - 写作大会	archiveteam
 duvidas.tudocryptos.com	picker	Tudo Cryptos	archiveteam
 dynamicpress.org	picker	DynamicPress - DynamicPress	archiveteam
+dynamics.com	picker	Dynamics 365	hand
 dzen.ru	picker	-	hand
 e2visa.club	picker	Бизнес-иммиграция в США - Форум о бизнес-иммиграции и ведени	archiveteam
 earntotrade.club	picker	Earntotrade	archiveteam
@@ -1473,6 +1474,7 @@ est.social	picker	Mastodon	joinmastodon
 ethereum-magicians.org	picker	Fellowship of Ethereum Magicians	archiveteam
 etherpad.org	picker	-	hand
 ethresear.ch	picker	Ethereum Research Forum	archiveteam
+etsy.com	picker	Etsy	hand
 eupolicy.social	picker	Mastodon	joinmastodon
 ev4x4club.com	picker	EV 4x4 Club - A Community of Electric 4x4 owners	archiveteam
 evalai-forum.cloudcv.org	picker	EvalAI-Forum - Discuss doubts in challenges hosted on EvalAI	archiveteam
@@ -1546,6 +1548,7 @@ filestage.io	picker	-	hand
 fintalks.co	picker	FinTalks - Let's Talk Finance	archiveteam
 fintechee.org	picker	Fintechee Community - Fintechee ~ Best Fintech Community	archiveteam
 firefish.social	picker	-	hand
+fishbowlapp.com	picker	Fishbowl	hand
 fishlore.com	picker	-	hand
 fiverr.com	picker	Fiverr	hand	Fiverr
 fixed.org.au	picker	FOA - Fixed.org.au	archiveteam
@@ -3168,6 +3171,7 @@ forumfeminarum.nl	picker	Forum Feminarum	archiveteam
 forumia.fr	picker	ForumIA le Forum sur l'Intelligence Artificielle - The place	archiveteam
 forumjp.asustor.com	picker	ASUSTORコミュニティへようこそ！	archiveteam
 forumnepal.com	picker	Forum Nepal	archiveteam
+forumotion.com	picker	Forumotion	hand
 forums-daip.ac-lille.fr	picker	Espaces de discussion du D.A.I.P.	archiveteam
 forums-jbaussieroleplay.com	picker	JBAussie Roleplay	archiveteam
 forums-staging.mixedmartialarts.com	picker	MMA Underground Forums	archiveteam
@@ -3419,6 +3423,7 @@ frame.io	picker	-	hand
 frankfurt.social	picker	Mastodon	joinmastodon
 freedcamp.com	picker	-	hand
 freeflarum.com	picker	-	hand
+freelancer.com	picker	Freelancer	hand
 freemindscafe.com	picker	Freemindscafe	archiveteam
 freiburg.social	picker	Mastodon	joinmastodon
 frequency.celona.io	picker	Frequency Community	archiveteam
@@ -3553,6 +3558,7 @@ graphite.com	picker	-	hand
 graphite.dev	picker	-	hand
 graz.social	picker	Mastodon	joinmastodon
 greyarro.ws	picker	Grey Arrows Drone Club UK	archiveteam
+grindr.com	picker	Grindr	hand
 groovehq.com	picker	-	hand
 group.itb.ac.id	picker	Group ITB	archiveteam
 groups.google.com	picker	Google Groups	hand	Google Groups
@@ -3660,6 +3666,7 @@ hostcheetah.com	picker	HostCheetah.com - All things related to Web, Email, SaaS,
 hostmasters.uk	picker	Hostmasters.UK - The place for Domains and Web Hosting disco	archiveteam
 hostux.social	picker	-	hand
 hotdealsbd.com	picker	Hot Deals BD - Online Deals, In Store Deals, Buying Offers	archiveteam
+hotmail.com	picker	Outlook	hand
 how7o.com	picker	How7o - Learn How Things Work! Largest and Most Trusted Onli	archiveteam
 howtodiscuss.com	picker	How To Discuss - Share Your Knowledge | Discuss Everything	archiveteam
 hpc-discourse.usc.edu	picker	USC Advanced Research Computing - A discussion platform for	archiveteam
@@ -3699,6 +3706,7 @@ imat.entermedschool.com	picker	IMAT 2023	archiveteam
 imgur.com	picker	-	hand
 immigrantlounge.com	picker	Immigrant Lounge	archiveteam
 immostateforum.ch	picker	Immostateforum - Immobilienprofis unter sich	archiveteam
+imo.im	picker	imo	hand
 improviseforum.com	picker	Improvise For Real Forum - Improvise For Real Forum	archiveteam
 imtoken.fans	picker	imToken Fans - imToken Fans (通粉俱乐部) 是 imToken 团队打造的「数字钱包用户互助	archiveteam
 inboxcoupon.com	picker	InboxCoupon Forum - Best Coupon Code Sharing Community	archiveteam
@@ -3779,6 +3787,7 @@ justopic.com	picker	Justopic | Discussions and Chat - United World: Join the Glo
 jvm-gaming.org	picker	JVM Gaming	archiveteam
 kabissalegacy.kb2.org	picker	Kabissa Legacy - Kabissa existed 1999 to 2018 and helped Afr	archiveteam
 kajabi.com	picker	-	hand
+kakao.com	picker	Kakao	hand
 kakaowork.com	picker	-	hand
 kamaradas.com	picker	Kamaradas: Comunidad para aprender Fotografía 360	archiveteam
 kanbanflow.com	picker	-	hand
@@ -3827,6 +3836,7 @@ knowwhatyouhold.com	picker	KnowWhatYouHold	archiveteam
 ko-fi.com	picker	-	hand
 kodkoda.com	picker	Kodkoda - Özgür Bilgi Kaynağı	archiveteam
 kolektiva.social	picker	Mastodon	joinmastodon
+kooapp.com	picker	Koo	hand
 kopiokosong.xyz	picker	Keep calm and drink kopiOkosong daily	archiveteam
 kosuforum.com	picker	Koşu Forum	archiveteam
 kotoba.wiki	picker	KOTOBA	archiveteam
@@ -3847,6 +3857,7 @@ kurve.miasanrot.de	picker	Miasanrot Kurve - FC Bayern Forum	archiveteam
 kusion.osanswer.net	picker	KusionStack - 中文论坛	archiveteam
 kustomer.com	picker	-	hand
 kustomerapp.com	picker	-	hand
+kwai.com	picker	Kwai	hand
 kysymykset.kysyilmastosta.fi	picker	KysyIlmastosta	archiveteam
 kzoo.to	picker	Mastodon	joinmastodon
 lab.iammarkven.com	picker	馬克凡思維實驗室｜馬克凡讀書俱樂部｜IMV Lab - 馬克凡的思維實驗室提供一個成長的環境給加入的小夥伴討論、學習、成	archiveteam
@@ -3904,6 +3915,8 @@ liveactiongolf.com	picker	Live Action Golf - Golf Skins & Match Play App Android
 livechat.com	picker	-	hand
 livechatinc.com	picker	-	hand
 livefyre.com	picker	-	hand
+livejasmin.com	picker	LiveJasmin	hand
+livejournal.com	picker	LiveJournal	hand
 livellosegreto.it	picker	Mastodon	joinmastodon
 livestorm.co	picker	-	hand
 livetodai.com	picker	Live To Dai - Leading daihatsu forum on the internet!	archiveteam
@@ -3925,6 +3938,7 @@ lp.zone	picker	Let's Play Zone	archiveteam
 lsbt.me	picker	Mastodon	joinmastodon
 lt.gkdacg.com	picker	M社討論組	archiveteam
 lu.ma	picker	-	hand
+lucid.app	picker	Lucid	hand
 lucidspark.com	picker	-	hand
 ludosphere.fr	picker	Mastodon	joinmastodon
 luma.com	picker	-	hand
@@ -3942,8 +3956,10 @@ macscripter.net	picker	MacScripter - macOS and iOS automation	archiveteam
 macusergroup.com.ar	picker	Mac User Group Argentina	archiveteam
 mad.oxli.org	picker	Meet and Analyze Data - Discussion forum for the Meet and An	archiveteam
 magento.cz	picker	Magento.cz	archiveteam
+mail.163.com	picker	NetEase Mail	hand
 mail.aol.com	picker	-	hand
 mail.google.com	picker	Gmail	hand	Gmail
+mail.naver.com	picker	Naver Mail	hand
 mail.proton.me	picker	Proton Mail	hand	Proton Mail
 mail.qq.com	picker	-	hand
 mail.ru	picker	-	hand
@@ -3952,9 +3968,6 @@ mail.yahoo.co.jp	picker	-	hand
 mail.yahoo.com	picker	Yahoo Mail	hand	Yahoo Mail
 mail.yandex.com	picker	-	hand
 mail.yandex.ru	picker	-	hand
-mail.zoho.com	picker	-	hand
-mail.zoho.eu	picker	-	hand
-mail.zoho.in	picker	-	hand
 mailchimp.com	picker	-	hand
 mailerlite.com	picker	-	hand
 makerbox-discourse.test.tools.bbc.co.uk	picker	MakerBox - Discussion of MakerBox content creation technolog	archiveteam
@@ -4043,6 +4056,7 @@ miamihawktalk.fans	picker	MiamiHawkTalk - Love and Honor	archiveteam
 mibbs.org	picker	密西根华人网 - 最全面及时的本地华人信息平台	archiveteam
 micro43.org	picker	Micro 43 (Four Thirds) Talk	archiveteam
 microclimates.com	picker	Microclimates - Microclimates	archiveteam
+microsoft365.com	picker	Microsoft 365	hand
 midwest.social	picker	-	hand
 mightynetworks.com	picker	-	hand
 migrate.hobbylinkinternational.com	picker	Hobby Link International	archiveteam
@@ -4061,8 +4075,10 @@ misskey.*	picker	Misskey	hand
 misskey.io	picker	Misskey.io	hand	Misskey.io
 mitrade.com	picker	Mitrade	archiveteam
 mitreden.pfadfinden.de	picker	Mitreden.Pfadfinden.de	archiveteam
+mixi.jp	picker	mixi	hand
 mmo-champion.com	picker	-	hand
 mn.co	picker	-	hand
+mobile01.com	picker	Mobile01	hand
 mobot.capra.ooo	picker	Mobot - A place for mobile robot enthusiasts.	archiveteam
 modernmahasiddha.com	picker	The Modern Mahasiddha - Pragmatic Vajrayana Buddhist Discuss	archiveteam
 mogasam.bg	picker	МогаСам	archiveteam
@@ -4152,7 +4168,6 @@ notabug.org	picker	-	hand
 note.com	picker	-	hand
 note.mu	picker	-	hand
 notenblatt.ch	picker	Notenblatt	archiveteam
-notes.box.com	picker	-	hand
 noth.me	picker	思与行 - 极简社区_VPS_数字科技_生活休闲_Discourse中文社区	archiveteam
 notion.com	picker	-	hand
 notion.site	picker	-	hand
@@ -4173,6 +4188,7 @@ oc.todon.fr	picker	-	hand
 ocapjs.org	picker	OCAPJS - object capabilities (ocaps) and JavaScript	archiveteam
 occm.cc	picker	Mastodon	joinmastodon
 ocen.discussion.ispirt.in	picker	iSPIRT-OCEN	archiveteam
+odoo.com	picker	Odoo	hand
 oekakiskey.com	picker	-	hand
 officevibe.com	picker	-	hand
 oficinatecnica.coitt.es	picker	OT-COITT	archiveteam
@@ -4180,6 +4196,7 @@ ohai.social	picker	Mastodon	joinmastodon
 ohmysaiyan.com	picker	沙达拉买家俱乐部 - 龙珠同人站 - A Dragon Ball Fansite	archiveteam
 oicsproject.site	picker	OI/CS IVolunteer	archiveteam
 ok.ru	picker	-	hand
+okcupid.com	picker	OkCupid	hand
 olark.com	picker	-	hand
 old-community.appsmith.com	picker	Appsmith	archiveteam
 old-forum.virtana.com	picker	Virtana Wisdom	archiveteam
@@ -4235,7 +4252,6 @@ palabos-forum.unige.ch	picker	Palabos Forum	archiveteam
 palsta.keskuskentta.fi	picker	Keskuskenttä	archiveteam
 pangya.community	picker	Pangya! Community	archiveteam
 pantherpride.com.au	picker	Panther Pride	archiveteam
-paper.dropbox.com	picker	-	hand
 papertrail.counterglow.org	picker	Counterglow	archiveteam
 paradoxplaza.com	picker	-	hand
 parasajt.com	picker	Parasajt - Finansvärldens forum där ordet är ditt	archiveteam
@@ -4339,13 +4355,13 @@ pricepaid.net	picker	Price Paid - Best place to share product purchase experienc
 primal.net	picker	-	hand
 priuschat.com	picker	-	hand
 privacysafe.social	picker	Mastodon	joinmastodon
+proboards.com	picker	ProBoards	hand
 productboard.com	picker	-	hand
 productgeeks.com	picker	ProductGeeks	archiveteam
 producthunt.com	picker	Product Hunt	hand	Product Hunt
 productnotes.com	picker	Product Notes - Product Reviews, Deals and Recommendations	archiveteam
 programmersforum.rocks	picker	Сообщество Программистов	archiveteam
 programming.dev	picker	-	hand
-projects.zoho.com	picker	-	hand
 proofhub.com	picker	-	hand
 proptalks.in	picker	Discussion about Indian Real Estate - A community forum to d	archiveteam
 propuestas.reduciendolabrecha.org	picker	Reduciendo la Brecha - Somos un grupo de personas con la int	archiveteam
@@ -4468,7 +4484,6 @@ sag-forum.eu	picker	САГ	archiveteam
 saint-paul.us	picker	Mastodon	joinmastodon
 sakurajima.moe	picker	Mastodon	joinmastodon
 salesforce.in.ua	picker	Salesforce Community Forum	archiveteam
-salesiq.zoho.com	picker	-	hand
 salsa.debian.org	picker	-	hand
 sanchoi.cc	picker	SANCHOI.CC - Sân Chơi Việt Nam	archiveteam
 sandbox.dtaylor.uk	picker	Discourse Setup	archiveteam
@@ -4506,6 +4521,7 @@ serebii.net	picker	-	hand
 serendum.network	picker	Serendum Network	archiveteam
 server-development.discoursehosting.net	picker	development	archiveteam
 servethehome.com	picker	-	hand
+service-now.com	picker	ServiceNow	hand
 servis.printel.com.tr	picker	Printer Servis - Lazer, 3D, InkJet Yazıcı Yardımı - Yazıcı S	archiveteam
 sethtalks.com	picker	Seth Talks	archiveteam
 severance.dev	picker	Discourse Meta - Open Source Discourse Discussion	archiveteam
@@ -4513,6 +4529,7 @@ sexw.uk	picker	Discourse Setup	archiveteam
 sfba.social	picker	Mastodon	joinmastodon
 sgaf.de	picker	Sharan Galaxy Alhambra Forum - Das Forum fuer die Fahrer von	archiveteam
 sh.itjust.works	picker	-	hand
+sharechat.com	picker	ShareChat	hand
 sharepoint.com	picker	-	hand
 sharkey.*	picker	Sharkey	hand
 shelter.moe	picker	Mastodon	joinmastodon
@@ -4651,6 +4668,7 @@ startupfora.com	picker	StartupFORA	archiveteam
 starzen.space	picker	StarZen - Curated Star Citizen, space and sci-fi game conten	archiveteam
 staticword.press	picker	Static WordPress Community - WordPress static site community	archiveteam
 statushero.com	picker	-	hand
+steam-chat.com	picker	Steam Chat	hand
 steamcommunity.com	picker	Steam Community	hand	Steam Community
 steampowered.com	picker	-	hand
 stemaway.com	picker	STEM-Away® - STEM Internships, Jobs, Careers	archiveteam
@@ -4667,6 +4685,7 @@ strat-talk.com	picker	-	hand
 strava.com	picker	Strava	hand	Strava
 streamyard.com	picker	-	hand
 strengaud.com	picker	Strengaud - Discuss multiple topics.	archiveteam
+stripchat.com	picker	Stripchat	hand
 student.cchubnigeria.com	picker	CcHUB Student Community	archiveteam
 studio.youtube.com	picker	YouTube Studio	hand	YouTube Studio
 studygroup.moralis.io	picker	Moralis Academy Forum - Moralis Academy Forum	archiveteam
@@ -4784,6 +4803,7 @@ talk.markets	picker	Talk.Markets - Financial Markets Community	archiveteam
 talk.mvt.io	picker	Movement DAO - connect and create	archiveteam
 talk.mylifeelsewhere.com	picker	Elsewhere Community - MyLifeElsewhere is a question and answ	archiveteam
 talk.nacteam.org	picker	Naperville Athletic Club	archiveteam
+talk.naver.com	picker	Naver TalkTalk	hand
 talk.octobercms.com	picker	October Talk - Official Discussion Forum for October CMS	archiveteam
 talk.openmrs.org	picker	OpenMRS Talk	archiveteam
 talk.openrims.org	picker	Discourse Setup	archiveteam
@@ -4829,6 +4849,7 @@ tamiloverflow.com	picker	TamilOverFlow - Tamiloverflow is the premier online des
 tana.inc	picker	-	hand
 tanmiah.life	picker	مجتمع تنمية - مجتمع تنيمة هو مكان يحتوي على مواضيع علمية وثق	archiveteam
 tanyabosdanbop.kemdikbud.go.id	picker	TanyaBOS - Menuntun penggunaan BOS tepat guna	archiveteam
+tapatalk.com	picker	Tapatalk	hand
 tapd.cn	picker	-	hand
 tapl.dev	picker	TaPL reading group - Group formed in August 2022 to read TaP	archiveteam
 tarck.cc	picker	Tarck	archiveteam
@@ -4842,6 +4863,7 @@ tdpri.com	picker	-	hand
 tea.codes	picker	Mastodon	joinmastodon
 teachable.com	picker	-	hand
 teambition.com	picker	-	hand
+teamblind.com	picker	Blind	hand
 teamopendata.org	picker	#TeamOpenData	archiveteam
 teams.cloud.microsoft	picker	-	hand
 teams.live.com	picker	-	hand
@@ -4856,6 +4878,7 @@ techpowerup.com	picker	-	hand
 techrebels.info	picker	Tech Rebels	archiveteam
 techtoots.com	picker	Mastodon	joinmastodon
 tectonic.newton.cx	picker	Tectonic Forums	archiveteam
+telegram.me	picker	Telegram	hand
 telegram.org	picker	Telegram	hand	Telegram
 tenchat.ru	picker	-	hand
 teo9i.com	picker	TEOTI - The End Of The Internet	archiveteam
@@ -5021,6 +5044,7 @@ unofficialnextion.com	picker	Unofficial Nextion/TJC User Forum	archiveteam
 unstuckpolitics.com	picker	Unstuck Politics Forum - Vigorous Debate and a Little Fun	archiveteam
 up.kiemtiencenter.com	picker	Up Community	archiveteam
 upbookclub.com	picker	Urban Perspective Book Club - Book readers	archiveteam
+upwork.com	picker	Upwork	hand
 uqworld.org	picker	UQWorld - The Applied Uncertainty Quantification (UQ) Commun	archiveteam
 urbanity.one	picker	Urbanity	archiveteam
 uri.life	picker	Mastodon	joinmastodon
@@ -5090,6 +5114,7 @@ vwbusforum.ch	picker	VWBUSFORUM.CH	archiveteam
 vwvortex.com	picker	-	hand
 vzkforum.ru	picker	ВЗК форум - Форум о болезни Крона БК , язвенном колите ЯК (н	archiveteam
 w3c.social	picker	Mastodon	joinmastodon
+wa.me	picker	WhatsApp	hand
 wahoox.forum.wahoofitness.com	picker	Wahoo X Forum	archiveteam
 wall.jacobmoult.io	picker	WALL	archiveteam
 wandering.shop	picker	-	hand
@@ -5124,6 +5149,7 @@ wespenreboards.com	picker	The Wes Penre Discussion Board - We are discussing dee
 westcentralmnclimate.network	picker	West-Central MN Climate Network - Cool people working to mak	archiveteam
 westwoodbbs.net	picker	Westwood	archiveteam
 wetdry.world	picker	-	hand
+whatsapp.com	picker	WhatsApp	hand
 whattheforum.com	picker	WhatTheForum: Let's have a discussion	archiveteam
 whereby.com	picker	-	hand
 whimsical.com	picker	Whimsical	hand	Whimsical
@@ -5219,6 +5245,9 @@ zirk.us	picker	-	hand
 ziyuantan.com	picker	资源潭 - 资源潭水深千尺，不及潭友分享情	archiveteam
 zkresear.ch	picker	zk research	archiveteam
 zmc.return1.at	picker	Zwetschkenmark Gaming Community	archiveteam
+zoho.com	picker	Zoho	hand
+zoho.eu	picker	Zoho	hand
+zoho.in	picker	Zoho	hand
 zone.metaengine.gg	picker	MetaEngine - MetaZone. Where metaverse builders become leade	archiveteam
 zoom.com	picker	-	hand
 zoom.us	picker	Zoom	hand	Zoom
@@ -5227,6 +5256,215 @@ zulip.*	picker	Zulip	hand
 zulipchat.com	picker	Zulip	hand	Zulip
 zuzalu.network	picker	Zuzalu Network - The decentralized attention curation tool u	archiveteam
 zuzu.chat	picker	צדק צרכני! ZUZU	archiveteam
+
+abacus.ai	ai	Abacus.AI	hand
+ai-hay.vn	ai	AI Hay	hand
+aidungeon.com	ai	AI Dungeon	hand
+aistudio.google.com	ai	Google AI Studio	hand	Google AI Studio
+alexa.amazon.com	ai	Alexa+	hand
+alice.yandex.ru	ai	Alice AI	hand
+ampcode.com	ai	Amp	hand
+andisearch.com	ai	Andi	hand
+anthropic.com	ai	Anthropic	hand
+anything.com	ai	Anything	hand
+anythingllm.*	ai	AnythingLLM	hand
+arena.ai	ai	Arena	hand
+augmentcode.com	ai	Augment Code	hand
+bard.google.com	ai	Google Gemini	hand
+base44.app	ai	Base44	hand
+base44.com	ai	Base44	hand
+beautiful.ai	ai	Beautiful.ai	hand
+bedrock.aws	ai	Amazon Bedrock	hand
+bolt.new	ai	-	hand
+botpress.com	ai	Botpress	hand
+brainly.com	ai	Brainly	hand
+builder.io	ai	Builder.io	hand
+candy.ai	ai	Candy AI	hand
+cerebras.ai	ai	Cerebras	hand
+chai-research.com	ai	Chai	hand
+character.ai	ai	Character.AI	hand	character.ai
+chat.baidu.com	ai	Baidu AI Search	hand
+chat.com	ai	ChatGPT	hand
+chat.deepseek.com	ai	DeepSeek	hand	DeepSeek
+chat.mistral.ai	ai	Le Chat	hand	Le Chat
+chat.qwen.ai	ai	Qwen Chat	hand	Qwen Chat;Qwen
+chatbotapp.ai	ai	Chatbot App	hand
+chatbox.ai	ai	Chatbox	hand
+chatglm.cn	ai	ChatGLM	hand
+chatgpt.*	ai	ChatGPT	hand
+chatgpt.com	ai	ChatGPT	hand	ChatGPT
+chathub.gg	ai	ChatHub	hand
+chaton.ai	ai	ChatOn	hand
+chatpdf.com	ai	ChatPDF	hand
+cici.com	ai	Cici	hand
+civitai.com	ai	Civitai	hand
+claude.ai	ai	Claude	hand	Claude
+claude.com	ai	Claude	hand
+cohere.com	ai	Cohere	hand
+consensus.app	ai	Consensus	hand
+copilot.cloud.microsoft	ai	Microsoft 365 Copilot	hand
+copilot.com	ai	Microsoft Copilot	hand
+copilot.microsoft.com	ai	Microsoft Copilot	hand	Microsoft Copilot
+copilotstudio.microsoft.com	ai	Copilot Studio	hand
+copy.ai	ai	Copy.ai	hand
+coze.cn	ai	Coze	hand
+coze.com	ai	Coze	hand
+create.xyz	ai	Create	hand
+crushon.ai	ai	CrushOn.AI	hand
+cursor.com	ai	Cursor	hand
+deepseek.com	ai	DeepSeek	hand
+devin.ai	ai	Devin	hand
+devv.ai	ai	Devv	hand
+dify.ai	ai	Dify	hand
+dola.com	ai	Dola	hand
+doubao.com	ai	Doubao	hand	豆包
+duck.ai	ai	Duck.ai	hand	Duck.ai
+dust.tt	ai	Dust	hand
+elevenlabs.io	ai	ElevenLabs	hand
+elicit.com	ai	Elicit	hand
+ernie.baidu.com	ai	ERNIE Bot	hand
+exa.ai	ai	Exa	hand
+factory.ai	ai	Factory	hand
+felo.ai	ai	Felo	hand
+figgs.ai	ai	Figgs AI	hand
+fireflies.ai	ai	Fireflies	hand
+firefly.adobe.com	ai	Adobe Firefly	hand
+fireworks.ai	ai	Fireworks AI	hand
+flowiseai.com	ai	Flowise	hand
+gamma.app	ai	Gamma	hand
+gauthmath.com	ai	Gauth	hand
+gemini.google.com	ai	Google Gemini	hand	Google Gemini
+genspark.ai	ai	Genspark	hand
+getmerlin.in	ai	Merlin	hand
+giga.chat	ai	GigaChat	hand
+gigachat.ru	ai	GigaChat	hand
+glean.com	ai	Glean	hand
+granola.ai	ai	Granola	hand
+grok.com	ai	Grok	hand	Grok
+groq.com	ai	Groq	hand
+gumloop.com	ai	Gumloop	hand
+hailuoai.com	ai	Hailuo AI	hand
+hailuoai.video	ai	Hailuo AI	hand
+harvey.ai	ai	Harvey	hand
+heygen.com	ai	HeyGen	hand
+higgsfield.ai	ai	Higgsfield	hand
+huggingchat.com	ai	HuggingChat	hand
+ideogram.ai	ai	Ideogram	hand
+inflection.ai	ai	Inflection	hand
+jan.ai	ai	Jan	hand
+janitorai.com	ai	JanitorAI	hand
+jasper.ai	ai	Jasper	hand
+jules.google.com	ai	Jules	hand
+khanmigo.ai	ai	Khanmigo	hand
+kimi.ai	ai	Kimi	hand
+kimi.com	ai	Kimi	hand	Kimi
+kimi.moonshot.cn	ai	Kimi	hand
+kindroid.ai	ai	Kindroid	hand
+kling.ai	ai	Kling AI	hand
+klingai.com	ai	Kling AI	hand
+komo.ai	ai	Komo	hand
+krea.ai	ai	Krea	hand
+labs.google	ai	Google Labs	hand
+labs.google.com	ai	Google Labs	hand
+langdock.com	ai	Langdock	hand
+leonardo.ai	ai	Leonardo.Ai	hand
+librechat.*	ai	LibreChat	hand
+librechat.ai	ai	LibreChat	hand
+lindy.ai	ai	Lindy	hand
+liner.com	ai	Liner	hand
+lmarena.ai	ai	LMArena	hand
+lmstudio.ai	ai	LM Studio	hand
+lobechat.*	ai	LobeChat	hand
+lobechat.com	ai	LobeChat	hand
+lobehub.com	ai	LobeHub	hand
+lovable.dev	ai	-	hand
+lumalabs.ai	ai	Luma	hand
+lumo.proton.me	ai	Lumo	hand
+magicpatterns.com	ai	Magic Patterns	hand
+manus.im	ai	Manus	hand
+maxai.co	ai	MaxAI	hand
+merlin.foyer.work	ai	Merlin	hand
+meta.ai	ai	Meta AI	hand	Meta AI
+midjourney.com	ai	Midjourney	hand
+minimax.io	ai	MiniMax	hand
+mistral.ai	ai	Mistral AI	hand
+monica.im	ai	Monica	hand
+moonshot.ai	ai	Moonshot AI	hand
+msty.app	ai	Msty	hand
+muse.ai	ai	Muse	hand
+nomi.ai	ai	Nomi	hand
+notebooklm.google	ai	NotebookLM	hand
+notebooklm.google.com	ai	NotebookLM	hand	NotebookLM
+novelai.net	ai	NovelAI	hand
+ollama.com	ai	Ollama	hand
+open-webui.*	ai	Open WebUI	hand
+openai.com	ai	OpenAI	hand
+opencode.ai	ai	OpenCode	hand
+openrouter.ai	ai	OpenRouter	hand	OpenRouter
+openwebui.*	ai	Open WebUI	hand
+openwebui.com	ai	Open WebUI	hand
+otter.ai	ai	Otter	hand
+ourdream.ai	ai	OurDream	hand
+paperguide.ai	ai	Paperguide	hand
+perplexity.ai	ai	Perplexity	hand	Perplexity
+phind.com	ai	Phind	hand
+photomath.com	ai	Photomath	hand
+photoroom.com	ai	Photoroom	hand
+pi.ai	ai	Pi	hand
+pika.art	ai	Pika	hand
+pixverse.ai	ai	PixVerse	hand
+playground.com	ai	Playground	hand
+poe.com	ai	Poe	hand
+polybuzz.ai	ai	PolyBuzz	hand
+qianwen.com	ai	Qianwen	hand
+quark.cn	ai	Quark	hand
+qwen.ai	ai	Qwen	hand
+read.ai	ai	Read AI	hand
+recraft.ai	ai	Recraft	hand
+relevanceai.com	ai	Relevance AI	hand
+replicate.com	ai	Replicate	hand
+replika.com	ai	Replika	hand
+rork.com	ai	Rork	hand
+runwayml.com	ai	Runway	hand
+rytr.me	ai	Rytr	hand
+sakura.fm	ai	Sakura	hand
+scispace.com	ai	SciSpace	hand
+seaart.ai	ai	SeaArt	hand
+sider.ai	ai	Sider	hand
+sierra.ai	ai	Sierra	hand
+sora.com	ai	Sora	hand
+sourcegraph.com	ai	Sourcegraph	hand
+spicychat.ai	ai	SpicyChat	hand
+stability.ai	ai	Stability AI	hand
+sudowrite.com	ai	Sudowrite	hand
+suno.com	ai	Suno	hand
+synthesia.io	ai	Synthesia	hand
+t3.chat	ai	T3 Chat	hand
+tabnine.com	ai	Tabnine	hand
+talkie-ai.com	ai	Talkie	hand
+tempo.new	ai	Tempo	hand
+together.ai	ai	Together AI	hand
+tome.app	ai	Tome	hand
+tongyi.aliyun.com	ai	Tongyi	hand
+tongyi.com	ai	Tongyi	hand
+turboscribe.ai	ai	TurboScribe	hand
+typingmind.com	ai	TypingMind	hand
+udio.com	ai	Udio	hand
+uizard.io	ai	Uizard	hand
+v0.app	ai	-	hand
+v0.dev	ai	-	hand
+voiceflow.com	ai	Voiceflow	hand
+warp.dev	ai	Warp	hand
+web.chatboxai.app	ai	Chatbox	hand
+windsurf.com	ai	Windsurf	hand
+writer.com	ai	Writer	hand
+writesonic.com	ai	Writesonic	hand
+x.ai	ai	xAI	hand
+xinghuo.xfyun.cn	ai	Spark Desk	hand
+yiyan.baidu.com	ai	ERNIE Bot	hand
+you.com	ai	You.com	hand
+yuanbao.tencent.com	ai	Yuanbao	hand
+z.ai	ai	Z.ai	hand	Z.ai
 
 bellard.org	terminal	-	hand
 cloudshell.aws.amazon.com	terminal	-	hand
@@ -5269,7 +5507,6 @@ atcoder.jp	code	-	hand
 ato.pxeger.com	code	-	hand
 azuredatabricks.net	code	-	hand
 bigquery.cloud.google.com	code	-	hand
-bolt.new	code	-	hand
 checkio.org	code	-	hand
 cocalc.com	code	-	hand
 code-server.*	code	code-server	hand
@@ -5337,7 +5574,6 @@ kroki.io	code	-	hand
 leetcode.cn	code	-	hand
 leetcode.com	code	-	hand
 live.sympy.org	code	-	hand
-lovable.dev	code	-	hand
 luogu.com.cn	code	-	hand
 make.powerapps.com	code	-	hand
 makecode.com	code	-	hand
@@ -5409,8 +5645,6 @@ tio.run	code	-	hand
 topcoder.com	code	-	hand
 trinket.io	code	-	hand
 try.haxe.org	code	-	hand
-v0.app	code	-	hand
-v0.dev	code	-	hand
 vscode.dev	code	-	hand
 wandbox.org	code	-	hand
 webhook.site	code	-	hand

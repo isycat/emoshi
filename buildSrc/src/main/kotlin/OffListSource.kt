@@ -61,6 +61,6 @@ abstract class OffListSource : DefaultTask() {
 
     private companion object {
         /** In the order of `Off`. */
-        val WHYS = listOf("picker", "terminal", "code", "remote", "game", "password")
+        val WHYS = listOf("picker", "terminal", "code", "remote", "game", "password", "ai")
     }
 }

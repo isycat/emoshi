@@ -2,6 +2,7 @@ package com.isycat.emoshi
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 class OffListTest {
@@ -39,9 +40,14 @@ class OffListTest {
             "agar.io" to Off.Game, "shell.cloud.google.com" to Off.Terminal,
         )
         for ((site, why) in sites) assertEquals(why, sitesOff.whyAt(site), site)
+        val ai = listOf(
+            "claude.ai", "chatgpt.com", "gemini.google.com", "copilot.microsoft.com", "chat.deepseek.com", "grok.com", "perplexity.ai", "meta.ai",
+            "chat.mistral.ai", "chat.qwen.ai", "kimi.com", "doubao.com", "poe.com", "character.ai", "duck.ai", "notebooklm.google.com",
+        )
+        for (site in ai) assertEquals(Off.Ai, sitesOff.whyAt(site), site)
         for (site in listOf("google.com", "example.com", "wikipedia.org", "bbc.co.uk", "stackoverflow.com", "news.ycombinator.com", "amazon.com")) {
             assertNull(sitesOff.whyAt(site), site)
         }
-        for ((title, site) in sitesOffTitled) assertEquals(Off.Picker, sitesOff.whyAt(site), title)
+        for ((title, site) in sitesOffTitled) assertNotNull(sitesOff.whyAt(site), title)
     }
 }

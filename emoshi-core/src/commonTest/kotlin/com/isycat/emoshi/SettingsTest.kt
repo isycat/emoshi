@@ -44,6 +44,7 @@ class SettingsTest {
         assertTrue(where.worksIn(notepad, null))
         assertFalse(where.worksIn(slack, null))
         assertFalse(where.worksIn(chrome, "app.slack.com"))
+        assertFalse(where.worksIn(chrome, Where.hostOf("claude.ai/new")))
         assertTrue(where.worksIn(chrome, "example.com"))
         assertTrue(where.worksIn(chrome, "notslack.com"))
         assertTrue(where.copy(always = listOf("slack")).worksIn(slack, null))
@@ -85,6 +86,7 @@ class SettingsTest {
         assertEquals("slack.com", Where.siteTitled("general (Channel) - Acme - Slack — Mozilla Firefox"))
         assertEquals("discord.com", Where.siteTitled("(3) Discord | #general | Acme — Mozilla Firefox"))
         assertEquals("youtube.com", Where.siteTitled("(12) A talk about Slack - YouTube — Mozilla Firefox"))
+        assertEquals("claude.ai", Where.siteTitled("Holiday plans - Claude — Mozilla Firefox"))
         assertEquals(null, Where.siteTitled("Slack is down, again — Mozilla Firefox"))
     }
 }

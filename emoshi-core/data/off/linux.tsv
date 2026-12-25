@@ -2,6 +2,7 @@
 # where that is from.
 # Why:
 #   picker    it offers emoji itself: a picker, or suggestions after ":"
+#   ai        a prompt for an AI, where Enter sends and a colon is seldom an emoji
 #   terminal  what is typed is commands, as vim's ":wq"
 #   code      a colon is part of the language, or of the query
 #   remote    another computer's screen, which has its own emoshi or none
@@ -346,6 +347,38 @@ zapzap	picker	ZapZap	hand
 zettlr	picker	Zettlr	hand
 zoom	picker	Zoom	ubuntu
 zulip	picker	Zulip	hand
+
+5ire	ai	5ire	hand
+ai.jan.jan	ai	Jan	flathub
+ai.lmstudio.lm-studio	ai	LM Studio	flathub
+ai.opencode.opencode	ai	OpenCode	flathub
+anythingllm-desktop	ai	AnythingLLM	hand
+chatall	ai	ChatALL	hand
+chatbox	ai	Chatbox	hand
+chatgpt	ai	ChatGPT	hand
+chatgpt-desktop	ai	ChatGPT	hand
+cherrystudio	ai	Cherry Studio	hand
+claude	ai	Claude	hand
+claude-desktop	ai	Claude	hand
+com.anthropic.claude	ai	Claude	hand
+com.cherry_ai.cherrystudio	ai	Cherry Studio	flathub
+com.jeffser.alpaca	ai	Alpaca	flathub
+com.openamity.openamity	ai	OpenAmity	flathub
+com.openwebui.open-webui	ai	Open WebUI	flathub
+deepchat	ai	DeepChat	hand
+dev.ibrahimcetin.reins	ai	Reins	flathub
+io.github.moooossee.moose	ai	Moose	flathub
+io.github.n3kosempai.hetairos-ai	ai	Hetairos AI	flathub
+io.github.qwersyk.newelle	ai	Newelle	flathub
+io.gpt4all.gpt4all	ai	GPT4All	flathub
+lm-studio	ai	LM Studio	hand
+lobehub	ai	LobeHub	hand
+me.proton.lumo	ai	Lumo	flathub
+msty	ai	Msty	hand
+org.koderoots.chatqt	ai	ChatQT	flathub
+perplexity	ai	Perplexity	hand
+poe	ai	Poe	hand
+witsy	ai	Witsy	hand
 
 alacritty	terminal	Alacritty	ubuntu
 app.devsuite.ptyxis	terminal	Ptyxis	hand
