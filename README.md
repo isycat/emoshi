@@ -5,15 +5,34 @@ keeps the focus. Enter or Tab puts one in, the arrows choose another, Escape clo
 Backspace right after brings back what was typed. `:tada:` written out becomes its emoji at once.
 
 - **Ctrl + Shift + ;** opens the full picker, for looking around or searching. The keys can be changed.
-- It stays off in apps and on sites with a picker of their own, and in terminals, code editors, remote desktops, games and
-  password managers. A right-click on the list turns it off anywhere else; "Always in", in the preferences, turns it on.
-- Looks like Windows 11, light or dark, or like the ditto apps.
+- A right-click on the list turns emoshi off in that app or on that site; "Always in", in the preferences, turns it on.
 - The icon by the clock pauses it, opens the preferences or quits.
 
-- It stays off in full screen: games, films, a browser after F11.
+## What makes it different
 
-Notepad and other programs with Windows' own text fields are handed the emoji whole; the rest have it typed. The clipboard is
-never touched.
+Two rules come before any feature: **emoshi is never in the way, and it never slows down the app you are in or the
+system.**
+
+- **The names you already type.** `:shortcodes:` as GitHub, Slack and Discord spell them, in the apps that never had them.
+  You can add your own.
+- **It knows when to stay out.** Where an app or a site has an emoji picker, that one is left to work. emoshi also stays off
+  in terminals, code editors, remote desktops, games and password managers, and in anything full screen. The
+  [lists](#where-it-stays-off) of thousands of apps and sites come with it, and yours come before them.
+- **Your typing goes on.** The list never takes the focus, and Backspace undoes an emoji you did not mean.
+- **Light enough to forget.** A native program, with no browser inside. Speed, memory and idle work have
+  [limits](#what-it-keeps), and emoshi times itself against them as you use it.
+- **Every emoji, flags too.** Country flags and the newest emoji can be found, seen and put in even
+  where Windows has no picture of them. The app you put them in may still show letters or a box.
+- **Your clipboard is never touched.** Notepad and other programs with Windows' own text fields are handed the emoji whole; the rest
+  have it typed.
+- **Private.** Nothing is sent anywhere, and of what you type only the emoji used last are kept.
+- **At home on your system, or in ours.** It is made to look like Windows 11, light or dark, or like the ditto apps.
+- **For other apps too.** The same names, search and pickers are Kotlin Multiplatform [libraries](#in-another-app).
+
+Windows comes first, and is the only system the program runs on so far. The code is multiplatform by default, and the
+libraries build for Linux, macOS and the JVM too.
+
+## Modules
 
 | Module | What it is | Targets |
 | --- | --- | --- |
