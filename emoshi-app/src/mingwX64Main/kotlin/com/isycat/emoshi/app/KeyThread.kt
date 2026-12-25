@@ -11,12 +11,15 @@ import com.isycat.emoshi.Where
 import kotlin.concurrent.Volatile
 import kotlin.native.concurrent.ObsoleteWorkersApi
 import kotlin.native.concurrent.Worker
+import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.StableRef
 import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.UIntVar
 import kotlinx.cinterop.UShortVar
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.allocArray
+import kotlinx.cinterop.asStableRef
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.nativeHeap
@@ -27,6 +30,7 @@ import kotlinx.cinterop.set
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toCPointer
+import kotlinx.cinterop.toLong
 import kotlinx.cinterop.value
 import kotlinx.cinterop.wcstr
 import platform.windows.*
@@ -128,6 +132,12 @@ internal object KeyThread {
     fun pause(on: Boolean) = post(PAUSE, if (on) 1 else 0)
     fun quit() = post(QUIT)
 
+    /** Types [keys] into the program in front. */
+    fun type(keys: List<Stroke>) {
+        val kept = StableRef.create(keys)
+        if (PostMessageW(window, TYPE.toUInt(), 0u, kept.asCPointer().toLong()) == 0) kept.dispose()
+    }
+
     fun configure(config: Config) {
         this.config = config
         post(CONFIGURE)
@@ -218,6 +228,10 @@ internal object KeyThread {
             }
             PAUSE -> pauseNow(wParam.toInt() != 0)
             QUIT -> PostQuitMessage(0)
+            TYPE -> lParam.toCPointer<ByteVar>()?.asStableRef<List<Stroke>>()?.let {
+                typeUnhooked(it.get())
+                it.dispose()
+            }
             TRAY -> if (lParam.toInt() == WM_RBUTTONUP || lParam.toInt() == WM_LBUTTONUP) paused.let { onMain { app.openTrayMenu(it) } }
             else -> if (trayCreated != 0u && message.toUInt() == trayCreated) tray.showAgain() else return false
         }
@@ -321,6 +335,17 @@ internal object KeyThread {
         onMain { app.rehearse() }
     }
 
+    /**
+     * Windows stops at a hook for every key sent, also at the one of who sends them: the halves of an emoji would come to the
+     * program one by one, with gaps in which it may take the first for all there is. Without the hook they come all at once.
+     */
+    private fun typeUnhooked(keys: List<Stroke>) {
+        hook?.let(::UnhookWindowsHookEx)
+        hook = null
+        send(keys)
+        settle()
+    }
+
     private fun renewHook() {
         unheard = 0
         if (hook == null || answering) return
@@ -368,7 +393,7 @@ internal object KeyThread {
 
     private fun shortcodeStarts() {
         // What is typed into a password's field is not to be shown.
-        if (hides_typing() != 0) return session.cancel()
+        if (hides_typing() != 0 || isFullScreen(GetForegroundWindow())) return session.cancel()
         onMain { app.typingStarts() }
         // The browser may show another site by now.
         if (inBrowser() && settings.where.asksForSite()) findPlace()
@@ -411,7 +436,7 @@ internal object KeyThread {
 
     private fun complete(completion: Completion?) {
         // Where emoshi does not work, or it is not known yet whether it does, what was typed stays.
-        if (works != true) return cancel(micros())
+        if (works != true || completion != null && isFullScreen(GetForegroundWindow())) return cancel(micros())
         publish(micros())
         if (completion != null) onMain { app.complete(completion) }
     }
@@ -438,6 +463,7 @@ internal object KeyThread {
 
     private fun togglePicker() {
         if (pickerOpen) return closePicker()
+        if (isFullScreen(GetForegroundWindow())) return
         if (menuOpen) closeMenu()
         cancel(micros())
         pickerOpen = true
@@ -484,7 +510,7 @@ internal object KeyThread {
         val takes = when {
             asking != null -> asked(code)
             menuOpen && code == VK_ESCAPE -> true.also { closeMenuSoon() }
-            settings.takesWinPeriod && !paused && code == VK_OEM_PERIOD && onlyWin() -> {
+            settings.takesWinPeriod && !paused && code == VK_OEM_PERIOD && onlyWin() && !isFullScreen(GetForegroundWindow()) -> {
                 if (!isHeld(code)) {
                     pressNothing()
                     PostMessageW(window, WM_HOTKEY.toUInt(), 0u, 0)
@@ -658,6 +684,7 @@ internal object KeyThread {
     private const val ASK_KEYS = WM_APP + 10
     private const val PAUSE = WM_APP + 11
     private const val QUIT = WM_APP + 12
+    private const val TYPE = WM_APP + 13
 }
 
 private fun keyWindow(window: HWND?, message: UINT, wParam: WPARAM, lParam: LPARAM): LRESULT {

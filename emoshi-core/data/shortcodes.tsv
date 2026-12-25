@@ -1,5 +1,5 @@
-# The emoji in Unicode's order, one a line: the emoji; its group (0 to 8, as EmojiGroup), with a star where it takes a skin
-# tone; then its shortcodes by who uses them, the most usual first:
+# The emoji in Unicode's order, one a line: the emoji; its group (0 to 8, as EmojiGroup), with a plus where it is newer than
+# Emoji 15.0 and a star where it takes a skin tone; then its shortcodes by who uses them, the most usual first:
 #   GitHub's, from gemoji (https://github.com/github/gemoji, MIT);
 #   Slack's, from emoji-data 16.0.0 (https://github.com/iamcal/emoji-data, MIT);
 #   Discord's, from discord-emoji-converter 1.2.10 (https://github.com/ArkinSolomon/discord-emoji-converter, MIT);
@@ -16,6 +16,7 @@
 🙂	0	slightly_smiling_face	slightly_smiling_face	slight_smile slightly_smiling_face	slightly_smiling_face	
 🙃	0	upside_down_face	upside_down_face	upside_down upside_down_face	upside_down_face	
 🫠	0	melting_face	melting_face	melting_face	melting_face	
+🫫	0+	cracking_face	cracking_face	cracking_face	cracking_face	
 😉	0	wink	wink	wink winking_face	winking_face	
 😊	0	blush	blush	blush	smiling_face_with_smiling_eyes	
 😇	0	innocent	innocent	innocent	smiling_face_with_halo	
@@ -55,11 +56,14 @@
 😮‍💨	0	face_exhaling	face_exhaling	face_exhaling	face_exhaling	
 🤥	0	lying_face	lying_face	lying_face liar	lying_face	
 🫨	0	shaking_face	shaking_face	shaking_face	shaking_face	
+🙂‍↔️	0+	head_shaking_horizontally	head_shaking_horizontally	head_shaking_horizontally	head_shaking_horizontally	
+🙂‍↕️	0+	head_shaking_vertically	head_shaking_vertically	head_shaking_vertically	head_shaking_vertically	
 😌	0	relieved	relieved	relieved relieved_face	relieved_face	
 😔	0	pensive	pensive	pensive pensive_face	pensive_face	
 😪	0	sleepy	sleepy	sleepy sleepy_face	sleepy_face	
 🤤	0	drooling_face	drooling_face	drooling_face drool	drooling_face	
 😴	0	sleeping	sleeping	sleeping sleeping_face	sleeping_face	
+🫩	0+	face_with_bags_under_eyes	face_with_bags_under_eyes	face_with_bags_under_eyes	face_with_bags_under_eyes	
 😷	0	mask	mask	mask	face_with_medical_mask	
 🤒	0	face_with_thermometer	face_with_thermometer	thermometer_face face_with_thermometer	face_with_thermometer	
 🤕	0	face_with_head_bandage	face_with_head_bandage	head_bandage face_with_head_bandage	face_with_head_bandage	
@@ -87,6 +91,7 @@
 😯	0	hushed	hushed	hushed hushed_face	hushed_face	
 😲	0	astonished	astonished	astonished	astonished_face	
 😳	0	flushed	flushed	flushed flushed_face	flushed_face	
+🫪	0+	distorted_face	distorted_face	distorted_face	distorted_face	
 🥺	0	pleading_face	pleading_face	pleading_face	pleading_face	
 🥹	0	face_holding_back_tears	face_holding_back_tears	face_holding_back_tears	face_holding_back_tears	
 😦	0	frowning	frowning	frowning	frowning_face_with_open_mouth	
@@ -160,6 +165,7 @@
 💋	0	kiss	kiss	kiss kiss_mark	kiss_mark	
 💯	0	100	100	100	hundred_points	
 💢	0	anger	anger	anger	anger_symbol	
+🫯	0+	fight_cloud	fight_cloud	fight_cloud	fight_cloud	
 💥	0	boom collision	boom collision	boom collision	collision	
 💫	0	dizzy	dizzy	dizzy	dizzy	
 💦	0	sweat_drops	sweat_drops	sweat_drops	sweat_droplets	
@@ -200,6 +206,8 @@
 🫵	1*	index_pointing_at_the_viewer	index_pointing_at_the_viewer	index_pointing_at_the_viewer	index_pointing_at_the_viewer	
 👍	1*	+1 thumbsup	+1 thumbsup	thumbsup +1 thumbup thumbs_up	thumbs_up	
 👎	1*	-1 thumbsdown	-1 thumbsdown	thumbsdown -1 thumbdown thumbs_down	thumbs_down	
+🫹	1+*	leftwards_thumb_sign	leftwards_thumb_sign	leftwards_thumb_sign	leftwards_thumb_sign	
+🫺	1+*	rightwards_thumb_sign	rightwards_thumb_sign	rightwards_thumb_sign	rightwards_thumb_sign	
 ✊	1*	fist_raised fist	fist	fist raised_fist	raised_fist	
 👊	1*	fist_oncoming facepunch punch	facepunch punch	punch oncoming_fist	oncoming_fist	
 🤛	1*	fist_left	left-facing_fist	left_facing_fist left_fist	left_facing_fist	
@@ -404,6 +412,7 @@
 🧟‍♂️	1	zombie_man	male_zombie	man_zombie	man_zombie	
 🧟‍♀️	1	zombie_woman	female_zombie	woman_zombie	woman_zombie	
 🧌	1	troll	troll	troll	troll	
+🫈	1+	hairy_creature	hairy_creature	hairy_creature	hairy_creature	
 💆	1*	massage	massage	person_getting_massage massage	person_getting_massage	
 💆‍♂️	1*	massage_man	man-getting-massage	man_getting_face_massage	man_getting_massage	
 💆‍♀️	1*	massage_woman	woman-getting-massage	woman_getting_face_massage	woman_getting_massage	
@@ -413,24 +422,43 @@
 🚶	1*	walking	walking	person_walking walking	person_walking	
 🚶‍♂️	1*	walking_man	man-walking	man_walking	man_walking	
 🚶‍♀️	1*	walking_woman	woman-walking	woman_walking	woman_walking	
+🚶‍➡️	1+*	person_walking_facing_right	person_walking_facing_right	person_walking_facing_right	person_walking_facing_right	
+🚶‍♀️‍➡️	1+*	woman_walking_facing_right	woman_walking_facing_right	woman_walking_facing_right	woman_walking_facing_right	
+🚶‍♂️‍➡️	1+*	man_walking_facing_right	man_walking_facing_right	man_walking_facing_right	man_walking_facing_right	
 🧍	1*	standing_person	standing_person	person_standing	person_standing	
 🧍‍♂️	1*	standing_man	man_standing	man_standing	man_standing	
 🧍‍♀️	1*	standing_woman	woman_standing	woman_standing	woman_standing	
 🧎	1*	kneeling_person	kneeling_person	person_kneeling	person_kneeling	
 🧎‍♂️	1*	kneeling_man	man_kneeling	man_kneeling	man_kneeling	
 🧎‍♀️	1*	kneeling_woman	woman_kneeling	woman_kneeling	woman_kneeling	
+🧎‍➡️	1+*	person_kneeling_facing_right	person_kneeling_facing_right	person_kneeling_facing_right	person_kneeling_facing_right	
+🧎‍♀️‍➡️	1+*	woman_kneeling_facing_right	woman_kneeling_facing_right	woman_kneeling_facing_right	woman_kneeling_facing_right	
+🧎‍♂️‍➡️	1+*	man_kneeling_facing_right	man_kneeling_facing_right	man_kneeling_facing_right	man_kneeling_facing_right	
 🧑‍🦯	1*	person_with_probing_cane	person_with_probing_cane	person_with_probing_cane	person_with_white_cane	
+🧑‍🦯‍➡️	1+*	person_with_white_cane_facing_right	person_with_white_cane_facing_right	person_with_white_cane_facing_right	person_with_white_cane_facing_right	
 👨‍🦯	1*	man_with_probing_cane	man_with_probing_cane	man_with_probing_cane	man_with_white_cane	
+👨‍🦯‍➡️	1+*	man_with_white_cane_facing_right	man_with_white_cane_facing_right	man_with_white_cane_facing_right	man_with_white_cane_facing_right	
 👩‍🦯	1*	woman_with_probing_cane	woman_with_probing_cane	woman_with_probing_cane	woman_with_white_cane	
+👩‍🦯‍➡️	1+*	woman_with_white_cane_facing_right	woman_with_white_cane_facing_right	woman_with_white_cane_facing_right	woman_with_white_cane_facing_right	
 🧑‍🦼	1*	person_in_motorized_wheelchair	person_in_motorized_wheelchair	person_in_motorized_wheelchair	person_in_motorized_wheelchair	
+🧑‍🦼‍➡️	1+*	person_in_motorized_wheelchair_facing_right	person_in_motorized_wheelchair_facing_right	person_in_motorized_wheelchair_facing_right	person_in_motorized_wheelchair_facing_right	
 👨‍🦼	1*	man_in_motorized_wheelchair	man_in_motorized_wheelchair	man_in_motorized_wheelchair	man_in_motorized_wheelchair	
+👨‍🦼‍➡️	1+*	man_in_motorized_wheelchair_facing_right	man_in_motorized_wheelchair_facing_right	man_in_motorized_wheelchair_facing_right	man_in_motorized_wheelchair_facing_right	
 👩‍🦼	1*	woman_in_motorized_wheelchair	woman_in_motorized_wheelchair	woman_in_motorized_wheelchair	woman_in_motorized_wheelchair	
+👩‍🦼‍➡️	1+*	woman_in_motorized_wheelchair_facing_right	woman_in_motorized_wheelchair_facing_right	woman_in_motorized_wheelchair_facing_right	woman_in_motorized_wheelchair_facing_right	
 🧑‍🦽	1*	person_in_manual_wheelchair	person_in_manual_wheelchair	person_in_manual_wheelchair	person_in_manual_wheelchair	
+🧑‍🦽‍➡️	1+*	person_in_manual_wheelchair_facing_right	person_in_manual_wheelchair_facing_right	person_in_manual_wheelchair_facing_right	person_in_manual_wheelchair_facing_right	
 👨‍🦽	1*	man_in_manual_wheelchair	man_in_manual_wheelchair	man_in_manual_wheelchair	man_in_manual_wheelchair	
+👨‍🦽‍➡️	1+*	man_in_manual_wheelchair_facing_right	man_in_manual_wheelchair_facing_right	man_in_manual_wheelchair_facing_right	man_in_manual_wheelchair_facing_right	
 👩‍🦽	1*	woman_in_manual_wheelchair	woman_in_manual_wheelchair	woman_in_manual_wheelchair	woman_in_manual_wheelchair	
+👩‍🦽‍➡️	1+*	woman_in_manual_wheelchair_facing_right	woman_in_manual_wheelchair_facing_right	woman_in_manual_wheelchair_facing_right	woman_in_manual_wheelchair_facing_right	
 🏃	1*	runner running	runner running	person_running runner	person_running	
 🏃‍♂️	1*	running_man	man-running	man_running	man_running	
 🏃‍♀️	1*	running_woman	woman-running	woman_running	woman_running	
+🏃‍➡️	1+*	person_running_facing_right	person_running_facing_right	person_running_facing_right	person_running_facing_right	
+🏃‍♀️‍➡️	1+*	woman_running_facing_right	woman_running_facing_right	woman_running_facing_right	woman_running_facing_right	
+🏃‍♂️‍➡️	1+*	man_running_facing_right	man_running_facing_right	man_running_facing_right	man_running_facing_right	
+🧑‍🩰	1+*	ballet_dancer	ballet_dancer	ballet_dancer	ballet_dancer	
 💃	1*	woman_dancing dancer	dancer	dancer woman_dancing	woman_dancing	
 🕺	1*	man_dancing	man_dancing	man_dancing male_dancer	man_dancing	
 🕴️	1*	business_suit_levitating	man_in_business_suit_levitating	levitate man_in_business_suit_levitating	person_in_suit_levitating	
@@ -504,6 +532,10 @@
 👨‍❤️‍👨	1	couple_with_heart_man_man	man-heart-man	couple_mm couple_with_heart_mm	couple_with_heart_man_man	
 👩‍❤️‍👩	1	couple_with_heart_woman_woman	woman-heart-woman	couple_ww couple_with_heart_ww	couple_with_heart_woman_woman	
 👪	1	family	family	family	family	
+🧑‍🧑‍🧒	1+	family_adult_adult_child	family_adult_adult_child	family_adult_adult_child	family_adult_adult_child	
+🧑‍🧑‍🧒‍🧒	1+	family_adult_adult_child_child	family_adult_adult_child_child	family_adult_adult_child_child	family_adult_adult_child_child	
+🧑‍🧒	1+	family_adult_child	family_adult_child	family_adult_child	family_adult_child	
+🧑‍🧒‍🧒	1+	family_adult_child_child	family_adult_child_child	family_adult_child_child	family_adult_child_child	
 👨‍👩‍👦	1	family_man_woman_boy	man-woman-boy	family_man_woman_boy	family_man_woman_boy	
 👨‍👩‍👧	1	family_man_woman_girl	man-woman-girl	family_mwg	family_man_woman_girl	
 👨‍👩‍👧‍👦	1	family_man_woman_girl_boy	man-woman-girl-boy	family_mwgb	family_man_woman_girl_boy	
@@ -534,6 +566,7 @@
 👥	1	busts_in_silhouette	busts_in_silhouette	busts_in_silhouette	busts_in_silhouette	
 🫂	1	people_hugging	people_hugging	people_hugging	people_hugging	
 👣	1	footprints	footprints	footprints	footprints	
+🫆	1+	fingerprint	fingerprint	fingerprint	fingerprint	
 🐵	2	monkey_face	monkey_face	monkey_face	monkey_face	
 🐒	2	monkey	monkey	monkey	monkey	
 🦍	2	gorilla	gorilla	gorilla	gorilla	
@@ -621,6 +654,7 @@
 🪽	2	wing	wing	wing	wing	
 🐦‍⬛	2	black_bird	black_bird	black_bird	black_bird	
 🪿	2	goose	goose	goose	goose	
+🐦‍🔥	2+	phoenix	phoenix	phoenix	phoenix	
 🐸	2	frog	frog	frog	frog	
 🐊	2	crocodile	crocodile	crocodile	crocodile	
 🐢	2	turtle	turtle	turtle	turtle	
@@ -633,6 +667,7 @@
 🐳	2	whale	whale	whale	spouting_whale	
 🐋	2	whale2	whale2	whale2	whale	
 🐬	2	dolphin flipper	dolphin flipper	dolphin	dolphin	
+🫍	2+	orca	orca	orca	orca	
 🦭	2	seal	seal	seal	seal	
 🐟	2	fish	fish	fish	fish	
 🐠	2	tropical_fish	tropical_fish	tropical_fish	tropical_fish	
@@ -644,6 +679,7 @@
 🪼	2	jellyfish	jellyfish	jellyfish	jellyfish	
 🐌	2	snail	snail	snail	snail	
 🦋	2	butterfly	butterfly	butterfly	butterfly	
+🫌	2+	monarch_butterfly	monarch_butterfly	monarch_butterfly	monarch_butterfly	
 🐛	2	bug	bug	bug	bug	
 🐜	2	ant	ant	ant	ant	
 🐝	2	bee honeybee	bee honeybee	bee honeybee	honeybee	
@@ -686,11 +722,13 @@
 🪹	2	empty_nest	empty_nest	empty_nest	empty_nest	
 🪺	2	nest_with_eggs	nest_with_eggs	nest_with_eggs	nest_with_eggs	
 🍄	2	mushroom	mushroom	mushroom	mushroom	
+🪾	2+	leafless_tree	leafless_tree	leafless_tree	leafless_tree	
 🍇	3	grapes	grapes	grapes	grapes	
 🍈	3	melon	melon	melon	melon	
 🍉	3	watermelon	watermelon	watermelon	watermelon	
 🍊	3	tangerine orange mandarin	tangerine	tangerine	tangerine	
 🍋	3	lemon	lemon	lemon	lemon	
+🍋‍🟩	3+	lime	lime	lime	lime	
 🍌	3	banana	banana	banana	banana	
 🍍	3	pineapple	pineapple	pineapple	pineapple	
 🥭	3	mango	mango	mango	mango	
@@ -713,6 +751,7 @@
 🌶️	3	hot_pepper	hot_pepper	hot_pepper	hot_pepper	
 🫑	3	bell_pepper	bell_pepper	bell_pepper	bell_pepper	
 🥒	3	cucumber	cucumber	cucumber	cucumber	
+🫝	3+	pickle	pickle	pickle	pickle	
 🥬	3	leafy_green	leafy_green	leafy_green	leafy_green	
 🥦	3	broccoli	broccoli	broccoli	broccoli	
 🧄	3	garlic	garlic	garlic	garlic	
@@ -722,6 +761,8 @@
 🌰	3	chestnut	chestnut	chestnut	chestnut	
 🫚	3	ginger_root	ginger_root	ginger_root	ginger_root	
 🫛	3	pea_pod	pea_pod	pea_pod	pea_pod	
+🍄‍🟫	3+	brown_mushroom	brown_mushroom	brown_mushroom	brown_mushroom	
+🫜	3+	root_vegetable	root_vegetable	root_vegetable	root_vegetable	
 🍞	3	bread	bread	bread	bread	
 🥐	3	croissant	croissant	croissant	croissant	
 🥖	3	baguette_bread	baguette_bread	french_bread baguette_bread	baguette_bread	
@@ -828,6 +869,7 @@
 🧭	4	compass	compass	compass	compass	
 🏔️	4	mountain_snow	snow_capped_mountain	mountain_snow snow_capped_mountain	snow_capped_mountain	
 ⛰️	4	mountain	mountain	mountain	mountain	
+🛘	4+	landslide	landslide	landslide	landslide	
 🌋	4	volcano	volcano	volcano	volcano	
 🗻	4	mount_fuji	mount_fuji	mount_fuji	mount_fuji	
 🏕️	4	camping	camping	camping	camping	
@@ -935,6 +977,7 @@
 🚦	4	vertical_traffic_light	vertical_traffic_light	vertical_traffic_light	vertical_traffic_light	
 🛑	4	stop_sign	octagonal_sign	octagonal_sign stop_sign	stop_sign	
 🚧	4	construction	construction	construction	construction	
+🛙	4+	lighthouse	lighthouse	lighthouse	lighthouse	
 ⚓	4	anchor	anchor	anchor	anchor	
 🛟	4	ring_buoy	ring_buoy	ring_buoy	ring_buoy	
 ⛵	4	boat sailboat	boat sailboat	sailboat	sailboat	
@@ -1034,6 +1077,7 @@
 ☃️	4	snowman_with_snow	snowman	snowman2	snowman	
 ⛄	4	snowman	snowman_without_snow	snowman	snowman_without_snow	
 ☄️	4	comet	comet	comet	comet	
+🪋	4+	meteor	meteor	meteor	meteor	
 🔥	4	fire	fire	fire flame	fire	
 💧	4	droplet	droplet	droplet	droplet	
 🌊	4	ocean	ocean	ocean water_wave	water_wave	
@@ -1192,12 +1236,14 @@
 🎸	6	guitar	guitar	guitar	guitar	
 🎹	6	musical_keyboard	musical_keyboard	musical_keyboard	musical_keyboard	
 🎺	6	trumpet	trumpet	trumpet	trumpet	
+🪊	6+	trombone	trombone	trombone	trombone	
 🎻	6	violin	violin	violin	violin	
 🪕	6	banjo	banjo	banjo	banjo	
 🥁	6	drum	drum_with_drumsticks	drum drum_with_drumsticks	drum	
 🪘	6	long_drum	long_drum	long_drum	long_drum	
 🪇	6	maracas	maracas	maracas	maracas	
 🪈	6	flute	flute	flute	flute	
+🪉	6+	harp	harp	harp	harp	
 📱	6	iphone	iphone	mobile_phone iphone	mobile_phone	
 📲	6	calling	calling	calling	mobile_phone_with_arrow	
 ☎️	6	phone telephone	phone telephone	telephone	telephone	
@@ -1252,6 +1298,7 @@
 🔖	6	bookmark	bookmark	bookmark	bookmark	
 🏷️	6	label	label	label	label	
 💰	6	moneybag	moneybag	moneybag money_bag	money_bag	
+🪎	6+	treasure_chest	treasure_chest	treasure_chest	treasure_chest	
 🪙	6	coin	coin	coin	coin	
 💴	6	yen	yen	yen yen_banknote	yen_banknote	
 💵	6	dollar	dollar	dollar	dollar_banknote	
@@ -1281,6 +1328,7 @@
 🖌️	6	paintbrush	lower_left_paintbrush	paintbrush lower_left_paintbrush	paintbrush	
 🖍️	6	crayon	lower_left_crayon	crayon lower_left_crayon	crayon	
 📝	6	memo pencil	memo pencil	pencil memo	memo	
+🪌	6+	eraser	eraser	eraser	eraser	
 💼	6	briefcase	briefcase	briefcase	briefcase	
 📁	6	file_folder	file_folder	file_folder	file_folder	
 📂	6	open_file_folder	open_file_folder	open_file_folder	open_file_folder	
@@ -1310,6 +1358,7 @@
 🔐	6	closed_lock_with_key	closed_lock_with_key	closed_lock_with_key	locked_with_key	
 🔑	6	key	key	key	key	
 🗝️	6	old_key	old_key	key2 old_key	old_key	
+🪍	6+	net_with_handle	net_with_handle	net_with_handle	net_with_handle	
 🔨	6	hammer	hammer	hammer	hammer	
 🪓	6	axe	axe	axe	axe	
 ⛏️	6	pick	pick	pick	pick	
@@ -1330,11 +1379,13 @@
 ⚖️	6	balance_scale	scales	scales balance_scale	balance_scale	
 🦯	6	probing_cane	probing_cane	probing_cane	white_cane	
 🔗	6	link	link	link	link	
+⛓️‍💥	6+	broken_chain	broken_chain	broken_chain	broken_chain	
 ⛓️	6	chains	chains	chains	chains	
 🪝	6	hook	hook	hook	hook	
 🧰	6	toolbox	toolbox	toolbox	toolbox	
 🧲	6	magnet	magnet	magnet	magnet	
 🪜	6	ladder	ladder	ladder	ladder	
+🪏	6+	shovel	shovel	shovel	shovel	
 ⚗️	6	alembic	alembic	alembic	alembic	
 🧪	6	test_tube	test_tube	test_tube	test_tube	
 🧫	6	petri_dish	petri_dish	petri_dish	petri_dish	
@@ -1520,6 +1571,7 @@
 ©️	7	copyright	copyright	copyright	copyright	
 ®️	7	registered	registered	registered	registered	
 ™️	7	tm	tm	tm trade_mark	trade_mark	
+🫟	7+	splatter	splatter	splatter	splatter	
 #️⃣	7	hash	hash	hash	keycap_number_sign	
 *️⃣	7	asterisk	keycap_star	asterisk keycap_asterisk	keycap_asterisk	
 0️⃣	7	zero	zero	zero	keycap_0	
@@ -1665,6 +1717,7 @@
 🇨🇳	8	cn	cn flag-cn	flag_cn	flag_china	china
 🇨🇴	8	colombia	flag-co	flag_co	flag_colombia	
 🇨🇵	8	clipperton_island	flag-cp	flag_cp	flag_clipperton_island	
+🇨🇶	8+	sark	flag-cq	flag_cq	flag_sark	
 🇨🇷	8	costa_rica	flag-cr	flag_cr	flag_costa_rica	
 🇨🇺	8	cuba	flag-cu	flag_cu	flag_cuba	
 🇨🇻	8	cape_verde	flag-cv	flag_cv	flag_cape_verde	

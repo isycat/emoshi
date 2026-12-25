@@ -127,7 +127,7 @@ class EmojiIndex private constructor(
             val emoji = rows.mapIndexed { row, columns ->
                 Emoji(
                     columns[0], names[row].ifEmpty { names(columns[FIRST_NAMES]) }.toList(),
-                    EmojiGroup.entries[columns[1][0] - '0'], columns[1].endsWith('*'),
+                    EmojiGroup.entries[columns[1][0] - '0'], columns[1].endsWith('*'), '+' in columns[1],
                 )
             }
             return EmojiIndex(emoji, owners.mapValues { emoji[it.value] }, COMMON.split(' '), own)

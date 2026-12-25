@@ -5,9 +5,9 @@ data class Suggestions(val query: String, val items: List<Suggestion>, val selec
 
 /**
  * [text] to put in place of what stands before the caret: the last [erase] characters, and before those, where
- * [eraseCluster], an emoji of several characters that show as one.
+ * [eraseCluster], an emoji of several characters that show as one. All that goes is [replaced], but for capitals.
  */
-data class Completion(val erase: Int, val text: String, val eraseCluster: Boolean = false)
+data class Completion(val erase: Int, val text: String, val eraseCluster: Boolean = false, val replaced: String = "")
 
 /**
  * Follows typing and offers emoji for what comes after a colon. It keeps only the shortcode or smiley being typed, never
@@ -139,7 +139,7 @@ class Session(
         val clusters = clusters(text)
         // One emoji of several characters is taken away whole; programs differ in how many presses it takes them.
         val whole = clusters == 1 && text.length > (if (text[0].isHighSurrogate()) 2 else 1)
-        return Completion(spaces + if (whole) 0 else clusters, before.typed, whole)
+        return Completion(spaces + if (whole) 0 else clusters, before.typed, whole, before.inserted)
     }
 
     /** The person closed the picker: it stays closed until they type on. */
@@ -164,7 +164,7 @@ class Session(
         // Another may follow at once, as in ":tada::tada:".
         cancel()
         before = Before(typed, text, query)
-        return Completion(typed.length, text)
+        return Completion(typed.length, text, replaced = typed)
     }
 
     private fun find() {

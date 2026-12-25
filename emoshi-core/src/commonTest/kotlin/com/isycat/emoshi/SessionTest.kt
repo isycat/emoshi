@@ -27,15 +27,15 @@ class SessionTest {
     @Test
     fun acceptReplacesWhatWasTyped() {
         type(":smi")
-        assertEquals(Completion(4, "😄"), session.accept())
+        assertEquals(Completion(4, "😄", replaced = ":smi"), session.accept())
         assertNull(session.suggestions)
         assertFalse(session.active)
     }
 
     @Test
     fun aClosingColonCompletesAWholeShortcode() {
-        assertEquals(Completion(7, "😄"), type(":smile:"))
-        assertEquals(Completion(4, "👍"), type(":+1:"))
+        assertEquals(Completion(7, "😄", replaced = ":smile:"), type(":smile:"))
+        assertEquals(Completion(4, "👍", replaced = ":+1:"), type(":+1:"))
         assertNull(type(":nonsense:"))
     }
 
@@ -43,14 +43,14 @@ class SessionTest {
     @Test
     fun writesEveryFlag() {
         val flags = EmojiIndex.standard.emoji.filter { it.isPlaceFlag }
-        assertEquals(261, flags.size)
+        assertEquals(262, flags.size)
         for (flag in flags) {
             val own = flag.shortcodes.filter { EmojiIndex.standard.named(it) == flag }
             assertTrue(own.isNotEmpty(), flag.text)
             for (code in own) {
-                assertEquals(Completion(code.length + 2, flag.text), type(":$code:"), code)
+                assertEquals(Completion(code.length + 2, flag.text, replaced = ":$code:"), type(":$code:"), code)
                 type(":$code")
-                assertEquals(Completion(code.length + 1, flag.text), session.accept(), code)
+                assertEquals(Completion(code.length + 1, flag.text, replaced = ":$code"), session.accept(), code)
             }
         }
     }
@@ -133,17 +133,17 @@ class SessionTest {
         type(":smi")
         session.accept()
         assertTrue(session.restorable)
-        assertEquals(Completion(1, ":smi"), session.restore())
+        assertEquals(Completion(1, ":smi", replaced = "😄"), session.restore())
         assertNull(session.suggestions)
         assertFalse(session.restorable)
         type("l")
         assertEquals("smil", session.suggestions?.query)
         session.cancel()
         type(":smile:")
-        assertEquals(Completion(1, ":smile:"), session.restore())
+        assertEquals(Completion(1, ":smile:", replaced = "😄"), session.restore())
         type(" :flag_gb:")
         // Two characters that show as one: taken away whole.
-        assertEquals(Completion(0, ":flag_gb:", eraseCluster = true), session.restore())
+        assertEquals(Completion(0, ":flag_gb:", eraseCluster = true, replaced = "🇬🇧"), session.restore())
     }
 
     @Test
@@ -159,10 +159,10 @@ class SessionTest {
     fun smileysAreReplacedAtTheSpaceAfterThemWhereAskedFor() {
         assertNull(type("hi :) "))
         session.replacesSmileys = true
-        assertEquals(Completion(3, "🙂 "), type("hi :) "))
-        assertEquals(Completion(2, ":) "), session.restore())
-        assertEquals(Completion(3, "❤️ "), type("I <3 "))
-        assertEquals(Completion(1, "<3 ", eraseCluster = true), session.restore())
+        assertEquals(Completion(3, "🙂 ", replaced = ":) "), type("hi :) "))
+        assertEquals(Completion(2, ":) ", replaced = "🙂 "), session.restore())
+        assertEquals(Completion(3, "❤️ ", replaced = "<3 "), type("I <3 "))
+        assertEquals(Completion(1, "<3 ", eraseCluster = true, replaced = "❤️ "), session.restore())
         for (text in listOf("f(x:) ", "::) ", ":)) ", "a<3 ", "C:/ ", "http:/ ")) {
             session.cancel()
             assertNull(type(text), text)
@@ -181,7 +181,7 @@ class SessionTest {
         assertEquals("😄", type(" :smile:")?.text)
         session.index = EmojiIndex.of(setOf(NameSource.GitHub), listOf(OwnShortcut("shrug", "¯\\_(ツ)_/¯")))
         assertEquals("¯\\_(ツ)_/¯", type(" :shrug:")?.text)
-        assertEquals(Completion(9, ":shrug:"), session.restore())
+        assertEquals(Completion(9, ":shrug:", replaced = "¯\\_(ツ)_/¯"), session.restore())
         type(" :sh")
         assertEquals("shrug", session.suggestions?.items?.first()?.shortcode)
     }
@@ -194,5 +194,24 @@ class SessionTest {
         assertEquals("😄", type("le:")?.text)
         session.finishes = false
         assertNull(type(" :smile:"))
+    }
+
+    @Test
+    fun everyEmojiComesWholeHoweverItIsAskedFor() {
+        for (emoji in EmojiIndex.standard.emoji) for (letters in 2..5) {
+            val query = emoji.shortcodes.first().take(letters)
+            // Again at once, and then after another.
+            val texts = List(3) {
+                type(" :$query")
+                val text = session.accept()?.text
+                type(" :$query")
+                assertEquals(text, session.accept()?.text)
+                type(" :fir")
+                session.accept()
+                text
+            }
+            assertEquals(1, texts.toSet().size)
+            texts.first()?.let { assertEquals(it, it.encodeToByteArray(throwOnInvalidSequence = true).decodeToString()) }
+        }
     }
 }

@@ -37,12 +37,13 @@ data class PickerStyle(
     val shadow: Shadow,
     val textFont: FontFamily = FontFamily.Default,
     val emojiFont: FontFamily = FontFamily.Default,
-    /** For the flags of places, which not every emoji font has. */
-    val flagFont: FontFamily = emojiFont,
+    /** For the emoji that [emojiFont] lacks, as [lacks] tells: the flags of places, on Windows, and the newest. */
+    val otherEmojiFont: FontFamily = emojiFont,
+    val lacks: (Emoji) -> Boolean = Emoji::isPlaceFlag,
 ) {
     internal fun fontOf(emoji: Emoji): FontFamily = when {
-        emoji.isPlaceFlag -> flagFont
         emoji.group == null -> textFont
+        lacks(emoji) -> otherEmojiFont
         else -> emojiFont
     }
 

@@ -24,6 +24,8 @@ class Emoji(
     val shortcodes: List<String>,
     val group: EmojiGroup? = null,
     val takesTone: Boolean = false,
+    /** Whether it is newer than Emoji 15.0, so that a system's font may have no picture of it yet. */
+    val isNew: Boolean = false,
 ) {
     /** The shortcodes with underscores for hyphens, as they are searched. */
     internal val plainShortcodes = shortcodes.map { it.replace('-', '_') }

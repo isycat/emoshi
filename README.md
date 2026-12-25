@@ -10,7 +10,10 @@ Backspace right after brings back what was typed. `:tada:` written out becomes i
 - Looks like Windows 11, light or dark, or like the ditto apps.
 - The icon by the clock pauses it, opens the preferences or quits.
 
-On Windows 11 its windows have been checked on a hidden desktop only; typing with it has not been tried yet.
+- It stays off in full screen: games, films, a browser after F11.
+
+Notepad and other programs with Windows' own text fields are handed the emoji whole; the rest have it typed. The clipboard is
+never touched.
 
 | Module | What it is | Targets |
 | --- | --- | --- |
@@ -77,6 +80,6 @@ listed are recognised.
 
 The names are GitHub's, from [github/gemoji](https://github.com/github/gemoji); Slack's, from
 [iamcal/emoji-data](https://github.com/iamcal/emoji-data); Discord's, from discord-emoji-converter; and Unicode's, from
-[emojibase](https://github.com/milesj/emojibase). All are MIT, with their licences in `emoshi-core/data`. Roboto and the flags
-of Noto Color Emoji are under the Open Font License (`emoshi-app/fonts`). The icons are Material Symbols (Apache 2.0) and
+[emojibase](https://github.com/milesj/emojibase). All are MIT, with their licences in `emoshi-core/data`. Roboto and what
+of Noto Color Emoji comes with emoshi, the flags of places and the emoji newer than Emoji 15.0, are under the Open Font License (`emoshi-app/fonts`). The icons are Material Symbols (Apache 2.0) and
 Fluent System Icons (MIT), with their licences in `emoshi-picker/licenses`.

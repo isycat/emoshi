@@ -87,6 +87,21 @@ private fun isProgramWindow(window: HWND): Boolean = memScoped {
     process.value != GetCurrentProcessId() && cloaked.value == 0u
 }
 
+/**
+ * Whether [window] takes its whole screen, the taskbar's place too, as a game, a film or a browser after F11 does. One that
+ * is only maximized does not, though the taskbar may be hidden: it keeps its title bar.
+ */
+internal fun isFullScreen(window: HWND?): Boolean = memScoped {
+    val monitor = alloc<MONITORINFO>()
+    monitor.cbSize = sizeOf<MONITORINFO>().toUInt()
+    val area = alloc<RECT>()
+    if (GetWindowRect(window, area.ptr) == 0) return@memScoped false
+    if (GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST.toUInt()), monitor.ptr) == 0) return@memScoped false
+    val screen = monitor.rcMonitor
+    val covers = area.left <= screen.left && area.top <= screen.top && area.right >= screen.right && area.bottom >= screen.bottom
+    covers && !(IsZoomed(window) != 0 && GetWindowLongPtrW(window, GWL_STYLE).toInt() and WS_CAPTION == WS_CAPTION)
+}
+
 private fun titleOf(window: HWND?): String = memScoped {
     val text = allocArray<UShortVar>(LONGEST_TITLE)
     if (GetWindowTextW(window, text, LONGEST_TITLE) == 0) "" else text.toKStringFromUtf16()

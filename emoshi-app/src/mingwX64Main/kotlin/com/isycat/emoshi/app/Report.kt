@@ -33,6 +33,7 @@ internal class Report {
             keys,
             showing,
             opening,
+            "Put in whole: ${Insertions.whole}, typed: ${Insertions.typed}",
             "Private memory: ${private_bytes() / 1_048_576uL} MB",
             "Kept in memory by Windows: ${kept_in_memory() / 1_048_576uL} MB",
             "Made ready again after a rest: $rests",

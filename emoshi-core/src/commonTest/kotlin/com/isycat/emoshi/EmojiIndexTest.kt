@@ -11,7 +11,7 @@ class EmojiIndexTest {
 
     @Test
     fun holdsGitHubsShortcodes() {
-        assertEquals(1870, index.emoji.size)
+        assertEquals(1923, index.emoji.size)
         assertEquals("👍", index.named("+1")?.text)
         assertEquals("🎉", index.named("tada")?.text)
         assertNotNull(index.named("hash"))
@@ -63,7 +63,7 @@ class EmojiIndexTest {
         val github = EmojiIndex.of(setOf(NameSource.GitHub))
         val all = EmojiIndex.of(NameSource.entries.toSet())
         for (each in github.emoji) for (code in each.shortcodes) assertEquals(each.text, all.named(code)?.text, code)
-        assertEquals(1870, EmojiIndex.of(emptySet()).emoji.size)
+        assertEquals(1923, EmojiIndex.of(emptySet()).emoji.size)
     }
 
     @Test
@@ -78,6 +78,13 @@ class EmojiIndexTest {
         assertEquals("✌🏿", index.named("v")!!.toned(SkinTone.Dark))
         assertEquals("👩🏻‍💻", index.named("woman_technologist")!!.toned(SkinTone.Light))
         assertEquals("🎉", index.named("tada")!!.toned(SkinTone.Light))
+    }
+
+    @Test
+    fun hasTheNewestEmoji() {
+        assertEquals("\uD83E\uDECD", index.named("orca")?.text)
+        assertEquals("orca", index.search("or", 5).first { it.emoji.isNew }.shortcode)
+        assertEquals(53, index.emoji.count { it.isNew })
     }
 
     @Test
