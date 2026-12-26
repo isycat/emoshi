@@ -134,7 +134,7 @@ internal class Emoshi(private val report: Report) : Preferences {
 
     private fun run(command: Command) = when (command) {
         Command.Ignore -> KeyThread.place?.let { place -> Places.nameOf(place) { it?.let(::turnOff) } } ?: Unit
-        Command.Preferences -> PreferencesWindow.open(this)
+        Command.Preferences -> openPreferences()
     }
 
     /** Stays off in [entry], a program, site or page, from now on. */
@@ -210,14 +210,17 @@ internal class Emoshi(private val report: Report) : Preferences {
         openMenu(
             listOf(
                 MenuItem("Turn off in $entry") { turnOff(entry) },
-                MenuItem("Preferences") { PreferencesWindow.open(this) },
+                MenuItem("Preferences", ::openPreferences),
             ),
             style, list.topLeft,
         ) { area, scale, size ->
             val at = SuggestionListSize.menuAt
             inside(area, size, list.left + (at.x.value * scale).roundToInt(), list.top + (at.y.value * scale).roundToInt())
         }
+        KeyThread.menuOpened()
     }
+
+    fun openPreferences() = PreferencesWindow.open(this)
 
     /** The tray icon's menu, in the ditto apps' look, at the pointer. */
     fun openTrayMenu(paused: Boolean) {
@@ -229,7 +232,7 @@ internal class Emoshi(private val report: Report) : Preferences {
         openMenu(
             listOf(
                 MenuItem(if (paused) "Resume" else "Pause") { KeyThread.pause(!paused) },
-                MenuItem("Preferences") { PreferencesWindow.open(this) },
+                MenuItem("Preferences", ::openPreferences),
                 MenuItem("Quit") { KeyThread.quit() },
             ),
             TRAY_STYLE.copy(textFont = styles.of(Look.Ditto, theme).textFont), pointer, TRAY_MENU_WIDTH.dp,
@@ -254,7 +257,6 @@ internal class Emoshi(private val report: Report) : Preferences {
         // The one before may have been of another size.
         menu.value.hide()
         menu.value.show(style, null, near, place = place)
-        KeyThread.menuOpened()
     }
 
     fun closeMenu() {

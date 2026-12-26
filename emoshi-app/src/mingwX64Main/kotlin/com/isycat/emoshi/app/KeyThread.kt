@@ -9,6 +9,7 @@ import com.isycat.emoshi.Settings
 import com.isycat.emoshi.Suggestions
 import com.isycat.emoshi.Where
 import kotlin.concurrent.Volatile
+import kotlin.math.abs
 import kotlin.native.concurrent.ObsoleteWorkersApi
 import kotlin.native.concurrent.Worker
 import kotlinx.cinterop.ByteVar
@@ -81,6 +82,16 @@ internal object KeyThread {
     private var published: Suggestions? = null
     private var pickerOpen = false
     private var menuOpen = false
+
+    /** When the menu was opened. */
+    private var menuOpenedAt = 0L
+
+    /** When the tray icon was last pressed, and where the pointer was. */
+    private var trayPressedAt = 0L
+    private var trayPressedWhere = 0L
+
+    /** Whether that press was the second of a double-click, whose release opens no menu. */
+    private var trayDoubled = false
     private var paused = false
     private var hotkey: KeyCombination? = null
 
@@ -218,10 +229,7 @@ internal object KeyThread {
                 pickerOpen = false
                 settle()
             }
-            MENU_OPENED -> {
-                menuOpen = true
-                settle()
-            }
+            MENU_OPENED -> menuOpens()
             SETTLE -> settle()
             CONFIGURE -> takeConfig()
             PLACE -> answered?.let(::take)
@@ -236,10 +244,43 @@ internal object KeyThread {
                 onMain(it.get().then)
                 it.dispose()
             }
-            TRAY -> if (lParam.toInt() == WM_RBUTTONUP || lParam.toInt() == WM_LBUTTONUP) paused.let { onMain { app.openTrayMenu(it) } }
+            TRAY -> tray(lParam.toInt())
             else -> if (trayCreated != 0u && message.toUInt() == trayCreated) tray.showAgain() else return false
         }
         return true
+    }
+
+    /** What the mouse did on the tray icon: a click opens the menu, a double-click the preferences. */
+    private fun tray(did: Int) {
+        when (did) {
+            WM_LBUTTONDOWN -> {
+                trayPressedAt = micros()
+                trayPressedWhere = pointer()
+                trayDoubled = false
+            }
+            WM_LBUTTONDBLCLK -> trayDoubleClicked()
+            WM_LBUTTONUP -> if (!trayDoubled) openTrayMenu()
+            WM_RBUTTONUP -> openTrayMenu()
+        }
+    }
+
+    private fun openTrayMenu() {
+        // Before it is drawn: the mouse is followed by the time a second click comes.
+        menuOpens()
+        val paused = paused
+        onMain { app.openTrayMenu(paused) }
+    }
+
+    private fun trayDoubleClicked() {
+        trayDoubled = true
+        if (menuOpen) closeMenu()
+        onMain { app.openPreferences() }
+    }
+
+    private fun menuOpens() {
+        menuOpen = true
+        menuOpenedAt = micros()
+        settle()
     }
 
     private fun takeConfig() {
@@ -282,12 +323,24 @@ internal object KeyThread {
         this.front = front
         seen(micros())
         for (key in held.indices) if (held[key]) letGo(key)
-        if (menuOpen) closeMenu()
+        if (menuOpen && leavesMenu()) closeMenu()
         if (pickerOpen) closePicker()
         asking?.let { answer -> onMain { answer(null) } }
         asking = null
         findPlace()
         cancel(micros())
+    }
+
+    /**
+     * Whether the person has turned away from the menu, now that another program is in front. Pressing the tray icon
+     * brings the taskbar there, of which Windows may tell only after the menu has opened, and the taskbar's list of hidden
+     * icons may close, and so leave the front, just as the menu is pressed.
+     */
+    private fun leavesMenu(): Boolean = memScoped {
+        if (micros() - menuOpenedAt < MENU_SETTLES) return@memScoped false
+        val point = alloc<POINT>()
+        GetCursorPos(point.ptr)
+        !app.menuHolds(point.x, point.y)
     }
 
     /** Until the answer comes nothing is offered. */
@@ -363,12 +416,25 @@ internal object KeyThread {
         val point = alloc<POINT>()
         GetCursorPos(point.ptr)
         if (menuOpen) {
+            if (onTrayAgain(at, point)) return@memScoped trayDoubleClicked()
             if (app.menuHolds(point.x, point.y)) return@memScoped
             closeMenu()
         }
         if (app.pickerHolds(point.x, point.y)) return@memScoped
         if (pickerOpen) closePicker()
         cancel(at)
+    }
+
+    /** Whether a press [at], at [point], makes a double-click on the tray icon, though the menu's shadow lies over it by now. */
+    private fun onTrayAgain(at: Long, point: POINT): Boolean = memScoped {
+        if (trayDoubled || at - trayPressedAt > GetDoubleClickTime().toLong() * 1_000) return@memScoped false
+        val aside = abs(point.x - (trayPressedWhere shr 32).toInt()) * 2
+        val along = abs(point.y - trayPressedWhere.toInt()) * 2
+        if (aside > GetSystemMetrics(SM_CXDOUBLECLK) || along > GetSystemMetrics(SM_CYDOUBLECLK)) return@memScoped false
+        // Where it is not, the icon hears of the press itself.
+        val process = alloc<UIntVar>()
+        GetWindowThreadProcessId(WindowFromPoint(point.readValue()), process.ptr)
+        process.value == GetCurrentProcessId()
     }
 
     private fun cancel(at: Long) {
@@ -665,6 +731,9 @@ internal object KeyThread {
 
     /** In microseconds. */
     private const val LONG_REST = 300_000_000L
+
+    /** In microseconds, after which a menu just opened has seen the last of the click that opened it. */
+    private const val MENU_SETTLES = 500_000L
 
     /** A key may come here before the hook hears of it, but not several. */
     private const val MOST_UNHEARD = 4
