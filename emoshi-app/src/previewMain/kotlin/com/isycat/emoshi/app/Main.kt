@@ -14,8 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.runWindows
 import com.isycat.emoshi.EmojiIndex
 import com.isycat.emoshi.Look
 import com.isycat.emoshi.OwnShortcut
@@ -33,11 +31,11 @@ import com.isycat.emoshi.picker.SuggestionList
 import com.isycat.emoshi.picker.SuggestionListSize
 
 /**
- * emoshi's parts in an ordinary window: "typing", "picker", "menu", "general", "shortcuts" or "places", then the look
+ * emoshi's parts in an ordinary window: "picker" if nothing is said, "typing", "menu", "general", "shortcuts" or "places", then the look
  * ("ditto", "light" or "dark"), then what has been typed, then the accent colour of the person's Windows, as "743E74".
  */
 fun main(args: Array<String>) {
-    val part = args.getOrElse(0) { "typing" }
+    val part = args.getOrElse(0) { "picker" }
     val look = args.getOrElse(1) { "ditto" }
     val typed = args.getOrElse(2) { if (part == "typing") "smi" else "" }
     val styles = Styles()
@@ -45,23 +43,25 @@ fun main(args: Array<String>) {
     val style = styles.of(if (look == "ditto") Look.Ditto else Look.Windows, Theme(dark = look == "dark", accent))
     val page = PreferencesPage.entries.find { it.name.equals(part, ignoreCase = true) }
     if (page != null) {
-        Window("emoshi preview", PREFERENCES_SIZE) { PreferencesPreview(page, styles) }
+        showWindow(PREFERENCES_SIZE) { PreferencesPreview(page, styles) }
     } else {
         val size = if (part == "picker") EmojiPickerSize.of(style.look) else DpSize(304.dp, 260.dp)
-        Window("emoshi preview", DpSize(size.width + 48.dp, size.height + 48.dp)) {
+        showWindow(DpSize(size.width + 48.dp, size.height + 48.dp)) { close ->
             Box(Modifier.fillMaxSize().background(if (look == "light") Color(0xFFF3F3F3) else Color(0xFF111118)).padding(24.dp)) {
                 when (part) {
                     "picker" -> {
                         val state = remember { PickerState(EmojiIndex.standard, Recents().of(EmojiIndex.standard)).apply { ask(typed) } }
-                        EmojiPicker(state, onPick = { window.close() }, onClose = { window.close() }, style = style)
+                        EmojiPicker(state, onPick = { close() }, onClose = close, style = style)
                     }
-                    else -> TypingPreview(":$typed", style, menu = part == "menu") { window.close() }
+                    else -> TypingPreview(":$typed", style, menu = part == "menu", onPick = close)
                 }
             }
         }
     }
-    runWindows()
 }
+
+/** Shows [content] in a window of the system's own, [size] large, until it is closed. [content] is given what closes it. */
+internal expect fun showWindow(size: DpSize, content: @Composable (close: () -> Unit) -> Unit)
 
 @Composable
 private fun TypingPreview(typed: String, style: PickerStyle, menu: Boolean, onPick: () -> Unit) {

@@ -1,0 +1,90 @@
+name: Release
+
+# Publishes a GitHub Release when a tag release-<version> (release-1.2.0) is pushed, as dittoSPACE does for its companion:
+#
+#     git tag release-1.2.0 origin/dev && git push origin release-1.2.0
+#
+# The tag must be on dev. Build (build.yml) builds and tests it on Windows, macOS and Linux and starts what each packed;
+# only when all three pass are their files attached to the Release. A run started again replaces the files.
+
+on:
+    push:
+        tags:
+            - 'release-[0-9]+.[0-9]+.[0-9]+'
+
+permissions: {}
+
+# A release is never cut short.
+concurrency:
+    group: release-${{ github.ref_name }}
+    cancel-in-progress: false
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: The commit is on dev
+              run: git merge-base --is-ancestor "$GITHUB_SHA" origin/dev || { echo "::error::$GITHUB_REF_NAME is not on dev"; exit 1; }
+
+    build:
+        needs: check
+        permissions:
+            contents: read
+        uses: ./.github/workflows/build.yml
+
+    release:
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: write # publishes the GitHub Release
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/download-artifact@v4
+              with:
+                  pattern: emoshi-*
+                  merge-multiple: true
+                  path: release
+
+            - name: Publish the GitHub Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+              run: |
+                  windows=emoshi-windows-x64.zip
+                  macos=emoshi-preview-macos-arm64.zip
+                  linux=emoshi-preview-linux-x64.tar.gz
+                  for file in "$windows" "$macos" "$linux"; do
+                    [ -s "release/$file" ] || { echo "::error::No $file was built"; exit 1; }
+                  done
+                  {
+                    git log -1 --format=%s
+                    echo
+                    echo "| System | Download | |"
+                    echo "|---|---|---|"
+                    echo "| Windows, x64 | $windows | emoshi |"
+                    echo "| macOS, Apple silicon | $macos | A preview of the picker in a window; it does not type into other apps yet |"
+                    echo "| Linux, x64 | $linux | The same preview |"
+                    echo
+                    echo "Windows and macOS may warn you, because the files have no code signing certificate. SHA-256:"
+                    echo '```'
+                    (cd release && sha256sum "$windows" "$macos" "$linux")
+                    echo '```'
+                  } > notes.md
+                  files=("release/$windows" "release/$macos" "release/$linux")
+                  if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+                    gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+                  else
+                    gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --title "emoshi ${GITHUB_REF_NAME#release-}" --notes-file notes.md
+                  fi

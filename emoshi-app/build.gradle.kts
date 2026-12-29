@@ -1,7 +1,8 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
-// emoshi's native program. Windows is the first system it runs on; Linux has the picker's preview alone so far.
+// emoshi's native program. Windows is the first system it runs on; Linux and macOS have the picker's preview alone so far.
 plugins {
     kotlin("multiplatform")
     kotlin("plugin.compose")
@@ -27,7 +28,17 @@ val windowsIcon by tasks.registering(Exec::class) {
 }
 
 kotlin {
-    applyDefaultHierarchyTemplate()
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("native") {
+                group("preview") {
+                    withLinuxX64()
+                    withMacosArm64()
+                }
+            }
+        }
+    }
 
     mingwX64 {
         compilations.getByName("main").cinterops.create("windowsExtra")
@@ -48,6 +59,12 @@ kotlin {
             linkerOpts("-L/usr/lib/x86_64-linux-gnu", "--allow-shlib-undefined")
         }
     }
+    macosArm64 {
+        binaries.executable(listOf(NativeBuildType.RELEASE)) {
+            entryPoint = "com.isycat.emoshi.app.main"
+            baseName = "emoshi-preview"
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
@@ -65,12 +82,57 @@ tasks.withType<KotlinNativeLink>().configureEach {
     doLast { for (font in fonts) font.copyTo(program.get().file(font.name).asFile, overwrite = true) }
 }
 
+val distributions = layout.buildDirectory.dir("distributions")
+val licences = copySpec {
+    from(project(":emoshi-core").fileTree("data") { include("*-LICENSE") }) { rename { "$it.txt" } }
+    from(project(":emoshi-picker").files("licenses")) { rename { "$it.txt" } }
+}
+
 /** emoshi for Windows, with all it needs beside it. */
 tasks.register<Zip>("windowsZip") {
     from(tasks.named("linkReleaseExecutableMingwX64"))
-    from(project(":emoshi-core").fileTree("data") { include("*-LICENSE") }) { rename { "$it.txt" } }
-    from(project(":emoshi-picker").files("licenses")) { rename { "$it.txt" } }
+    with(licences)
     into("emoshi")
     archiveFileName = "emoshi-windows-x64.zip"
-    destinationDirectory = layout.buildDirectory.dir("distributions")
+    destinationDirectory = distributions
+}
+
+/** The preview for Linux. A tar.gz, as a zip would lose the right to be run. */
+tasks.register<Tar>("linuxTar") {
+    from(tasks.named("linkReleaseExecutableLinuxX64")) {
+        rename("(.*)\\.kexe", "$1")
+        eachFile { if (name == "emoshi-preview") permissions { unix("755") } }
+    }
+    with(licences)
+    into("emoshi-preview")
+    compression = Compression.GZIP
+    archiveFileName = "emoshi-preview-linux-x64.tar.gz"
+    destinationDirectory = distributions
+}
+
+/** The preview for macOS as an app, whose fonts and licences are its resources. */
+val macosApp by tasks.registering(Sync::class) {
+    val number = version.toString().removeSuffix("-SNAPSHOT")
+    inputs.property("number", number)
+    into(layout.buildDirectory.dir("macos/emoshi preview.app/Contents"))
+    from("macos") { expand("version" to number) }
+    from(tasks.named("linkReleaseExecutableMacosArm64")) {
+        include("*.kexe")
+        rename("(.*)\\.kexe", "$1")
+        into("MacOS")
+    }
+    from("fonts") { into("Resources") }
+    into("Resources") { with(licences) }
+}
+
+/** That app in a zip. Only on a Mac: it is signed, though by nobody, as Apple silicon starts nothing unsigned. */
+tasks.register<Exec>("macosZip") {
+    val app = macosApp.map { it.destinationDir.parentFile }
+    val zip = distributions.map { it.file("emoshi-preview-macos-arm64.zip") }
+    inputs.files(macosApp)
+    outputs.file(zip)
+    commandLine(
+        "bash", "-ec", "codesign --force --sign - \"$1\"; codesign --verify --strict \"$1\"; rm -f \"$2\"; ditto -c -k --keepParent \"$1\" \"$2\"",
+        "macosZip", app.get().path, zip.get().asFile.path,
+    )
 }

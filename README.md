@@ -39,11 +39,13 @@ libraries build for Linux, macOS and the JVM too.
 | --- | --- | --- |
 | `emoshi-core` | The names, their search, what follows typing, and the settings | JVM, Windows, Linux, macOS |
 | `emoshi-picker` | The pickers in Compose, for any app | JVM, Windows, Linux, macOS |
-| `emoshi-app` | The program | Windows; a preview of its parts on Linux |
+| `emoshi-app` | The program | Windows; a preview of its parts on Linux and macOS |
 
 ## Build
 
     ./gradlew :emoshi-app:windowsZip      # emoshi-app/build/distributions/emoshi-windows-x64.zip
+    ./gradlew :emoshi-app:linuxTar        # the preview, emoshi-preview-linux-x64.tar.gz
+    ./gradlew :emoshi-app:macosZip        # the preview, emoshi-preview-macos-arm64.zip; only on a Mac
     ./gradlew :emoshi-core:jvmTest :emoshi-picker:jvmTest
 
 The Windows program builds on Linux too, which needs `mingw-w64`.
@@ -52,9 +54,18 @@ Each system's own tests run on that system: `linuxX64Test`, `mingwX64Test` or `m
 most at once, before a push; it runs the JVM's and Linux's tests, and compiles the code and tests for Windows and macOS:
 
     sudo apt-get install mingw-w64 libx11-dev libx11-xcb-dev libxcb1-dev libxcb-present-dev libgl-dev libfontconfig-dev
-    ./gradlew --continue jvmTest linuxX64Test linkDebugTestMingwX64 compileTestKotlinMacosArm64 :emoshi-app:compileKotlinMingwX64 :emoshi-app:compileKotlinLinuxX64
+    ./gradlew --continue jvmTest linuxX64Test linkDebugTestMingwX64 compileTestKotlinMacosArm64 :emoshi-app:compileKotlinMingwX64 :emoshi-app:compileKotlinLinuxX64 :emoshi-app:compileKotlinMacosArm64
 
 `.github/workflows/build.yml` builds and tests on all three systems at every push to `dev`, while the repository is public.
+
+## Release
+
+Push a tag `release-<version>` of a commit on `dev`:
+
+    git tag release-0.1.0 origin/dev && git push origin release-0.1.0
+
+`.github/workflows/release.yml` builds and tests it on all three systems, and publishes a GitHub Release with emoshi for
+Windows and the preview for macOS and Linux. If one system fails, nothing is published.
 
 ## In another app
 

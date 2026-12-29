@@ -26,9 +26,9 @@ import androidx.compose.ui.scene.SingleComposeSceneRenderingScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.util.DesktopNativeMainThread
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.enableSavedStateHandles
+import kotlin.coroutines.CoroutineContext
 import kotlin.time.TimeSource
 import org.jetbrains.skia.Canvas
 
@@ -47,7 +47,7 @@ internal class Scene(private val onStale: () -> Unit, onPointerIcon: (PointerIco
 
     private val information = Information()
     private val owner = DefaultArchitectureComponentsOwner()
-    private val recomposer = FrameRecomposer(DesktopNativeMainThread.dispatcher) { stale = true }
+    private val recomposer = FrameRecomposer(mainThread) { stale = true }
     private val rendering = SingleComposeSceneRenderingScope { stale = true }
     private val context = object : PlatformContext by PlatformContext.Empty() {
         override val windowInfo get() = information
@@ -102,6 +102,9 @@ internal class Scene(private val onStale: () -> Unit, onPointerIcon: (PointerIco
         recomposer.close()
     }
 }
+
+/** Runs coroutines on the main thread, from its loop of messages. */
+internal expect val mainThread: CoroutineContext
 
 private class Information : WindowInfo {
     override var isWindowFocused by mutableStateOf(true)

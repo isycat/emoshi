@@ -1,12 +1,14 @@
 name: Build
 
-# Builds emoshi and runs its tests on every system it is for: a system's own code is only tested there.
+# Builds emoshi and runs its tests on every system it is for: a system's own code is only tested there. Then packs the
+# program and starts what it packed. Release (release.yml) runs this for its tag and publishes those files.
 #
 # Runs only while the repository is public: GitHub Actions are not for private repositories' everyday work. While it is
 # private every job is skipped, which costs no minutes; README.md has the checks to run from a Linux machine.
 
 on:
     workflow_dispatch:
+    workflow_call:
     push:
         branches: [ dev ]
         paths-ignore:
@@ -15,9 +17,10 @@ on:
         paths-ignore:
             - "**.md"
 
+# A release's build is never cancelled.
 concurrency:
     group: build-${{ github.ref }}
-    cancel-in-progress: true
+    cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
     build:
@@ -27,12 +30,14 @@ jobs:
             matrix:
                 include:
                     - os: ubuntu-24.04
-                      tasks: jvmTest linuxX64Test :emoshi-app:linkReleaseExecutableLinuxX64
+                      tasks: jvmTest linuxX64Test :emoshi-app:linuxTar
+                      file: emoshi-preview-linux-x64.tar.gz
                     - os: windows-latest
                       tasks: jvmTest mingwX64Test :emoshi-app:windowsZip
-                    # The libraries alone: the program has no macOS version yet.
+                      file: emoshi-windows-x64.zip
                     - os: macos-latest
-                      tasks: jvmTest macosArm64Test
+                      tasks: jvmTest macosArm64Test :emoshi-app:macosZip
+                      file: emoshi-preview-macos-arm64.zip
         runs-on: ${{ matrix.os }}
         timeout-minutes: 45
         permissions:
@@ -56,7 +61,46 @@ jobs:
 
             - name: Build and test
               shell: bash
-              run: ./gradlew --continue ${{ matrix.tasks }}
+              env:
+                  TASKS: ${{ matrix.tasks }}
+              run: |
+                  version=()
+                  [ "$GITHUB_REF_TYPE" != tag ] || version=("-Pversion=${GITHUB_REF_NAME#release-}")
+                  ./gradlew --continue $TASKS "${version[@]}"
+
+            - name: Start the packed program
+              shell: bash
+              env:
+                  FILE: emoshi-app/build/distributions/${{ matrix.file }}
+              run: |
+                  mkdir -p "$RUNNER_TEMP/packed"
+                  run=()
+                  case "$RUNNER_OS" in
+                    Linux)
+                      sudo apt-get install -y xvfb libgl1-mesa-dri
+                      tar -xzf "$FILE" -C "$RUNNER_TEMP/packed"
+                      run=(xvfb-run -a)
+                      program="$RUNNER_TEMP/packed/emoshi-preview/emoshi-preview" ;;
+                    macOS)
+                      ditto -x -k "$FILE" "$RUNNER_TEMP/packed"
+                      codesign --verify --strict "$RUNNER_TEMP/packed/emoshi preview.app"
+                      program="$RUNNER_TEMP/packed/emoshi preview.app/Contents/MacOS/emoshi-preview" ;;
+                    Windows)
+                      unzip -q "$FILE" -d "$RUNNER_TEMP/packed"
+                      program="$RUNNER_TEMP/packed/emoshi/emoshi.exe" ;;
+                  esac
+                  # It runs until it is closed: one that ended by itself could not start.
+                  "${run[@]}" "$program" &
+                  sleep 10
+                  kill -0 $! || { echo "::error::The packed program ended by itself"; exit 1; }
+                  kill $!
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: emoshi-${{ runner.os }}
+                  path: emoshi-app/build/distributions/${{ matrix.file }}
+                  if-no-files-found: error
+                  retention-days: 1
 
             - uses: actions/upload-artifact@v4
               if: failure()
