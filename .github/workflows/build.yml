@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
     build:
+        name: ${{ matrix.os }}
         if: ${{ !github.event.repository.private }}
         strategy:
             fail-fast: false
@@ -86,7 +87,7 @@ jobs:
                       codesign --verify --strict "$RUNNER_TEMP/packed/emoshi preview.app"
                       program="$RUNNER_TEMP/packed/emoshi preview.app/Contents/MacOS/emoshi-preview" ;;
                     Windows)
-                      unzip -q "$FILE" -d "$RUNNER_TEMP/packed"
+                      7z x -bso0 "-o$RUNNER_TEMP/packed" "$FILE"
                       program="$RUNNER_TEMP/packed/emoshi/emoshi.exe" ;;
                   esac
                   # It runs until it is closed: one that ended by itself could not start.
