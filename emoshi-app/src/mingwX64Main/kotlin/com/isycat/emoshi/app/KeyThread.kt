@@ -200,7 +200,7 @@ internal object KeyThread {
         while (GetMessageW(message.ptr, null, 0u, 0u) > 0) DispatchMessageW(message.ptr)
         tray.remove()
         hook?.let(::UnhookWindowsHookEx)
-        onMain { app.quit() }
+        onMain { app.end() }
     }
 
     fun handle(message: Int, wParam: WPARAM, lParam: LPARAM): Boolean {

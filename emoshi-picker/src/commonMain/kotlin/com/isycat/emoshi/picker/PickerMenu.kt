@@ -25,8 +25,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** One choice of a [PickerMenu]. */
-class MenuItem(val label: String, val onChoose: () -> Unit)
+/** One choice of a [PickerMenu], or without [onChoose] a line that only says something. */
+class MenuItem(val label: String, val onChoose: (() -> Unit)?)
 
 /** A short menu in the picker's look, no narrower than [narrowest]. */
 @Composable
@@ -48,6 +48,7 @@ fun PickerMenu(
         for (item in items) {
             val interactions = remember { MutableInteractionSource() }
             val hovered by interactions.collectIsHoveredAsState()
+            val choose = item.onChoose
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -55,8 +56,7 @@ fun PickerMenu(
                     .padding(if (windows) 2.dp else 0.dp)
                     .clip(RoundedCornerShape(if (windows) 4.dp else 9.dp))
                     .background(if (hovered) style.hovered else style.hovered.copy(alpha = 0f))
-                    .hoverable(interactions)
-                    .clickable(interactions, null, role = Role.Button, onClick = item.onChoose)
+                    .then(if (choose == null) Modifier else Modifier.hoverable(interactions).clickable(interactions, null, role = Role.Button, onClick = choose))
                     .padding(horizontal = if (windows) 11.dp else 12.dp)
                     .padding(bottom = if (windows) 1.dp else 0.dp),
                 contentAlignment = Alignment.CenterStart,

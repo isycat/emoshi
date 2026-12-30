@@ -1,9 +1,14 @@
 [versions]
 kotlin = "2.4.21"
 compose = "1.13.0"
+# isycat's toolkit, from ditto-editor-module-host: the updater, and the packaging and signing its releases need.
+toolkit = "0.59.0"
 
 [libraries]
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 compose-compiler-gradle = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+toolkit-updates = { module = "com.isycat:toolkit-updates", version.ref = "toolkit" }
+toolkit-files = { module = "com.isycat:toolkit-files", version.ref = "toolkit" }
+toolkit-packaging = { module = "com.isycat:toolkit-package", version.ref = "toolkit" }

@@ -41,14 +41,18 @@ import platform.windows.POINT
 internal enum class PickerKey { Up, Down, Left, Right, PageUp, PageDown, NextTab, PreviousTab, Enter, Erase, Escape }
 
 /** What emoshi shows and keeps. The main thread owns it; [KeyThread] follows the keys and tells it what they mean. */
-internal class Emoshi(private val report: Report) : Preferences {
-    override var settings by mutableStateOf(Settings.parse(readText(SETTINGS).orEmpty()))
+internal class Emoshi(private val report: Report, private val updates: OwnUpdates) : Preferences {
+    override var settings by mutableStateOf(Settings.parse(readOwnFile(SETTINGS).orEmpty()))
         private set
     override var keysTaken by mutableStateOf(false)
-    override val system get() = "Windows"
+    override val startLabel get() = "Start with Windows"
+    override val types get() = true
+    override val version get() = updates.version
+    override val pendingVersion get() = updates.pending
+    override val quit get() = null
 
     private var index = EmojiIndex.of(settings.names, settings.own)
-    private val recents = Recents(readText(RECENT)?.lines()?.filter(String::isNotBlank).orEmpty())
+    private val recents = Recents(readOwnFile(RECENT)?.lines()?.filter(String::isNotBlank).orEmpty())
     private val styles = Styles()
     private var theme by mutableStateOf(systemTheme())
 
@@ -74,8 +78,9 @@ internal class Emoshi(private val report: Report) : Preferences {
             theme = systemTheme()
             overlay.restyle(style())
         }
-        if (readText(SETTINGS) == null) writeOwnFile(SETTINGS, settings.toString())
-        startWithWindows(settings.startsWithSystem)
+        updates.restart = ::restart
+        if (readOwnFile(SETTINGS) == null) writeOwnFile(SETTINGS, settings.toString())
+        applyToSystem()
     }
 
     /**
@@ -220,6 +225,7 @@ internal class Emoshi(private val report: Report) : Preferences {
         KeyThread.menuOpened()
     }
 
+    /** The preferences; before the first run's questions are answered, those. */
     fun openPreferences() = PreferencesWindow.open(this)
 
     /** The tray icon's menu, in the ditto apps' look, at the pointer. */
@@ -230,7 +236,7 @@ internal class Emoshi(private val report: Report) : Preferences {
             IntOffset(at.x, at.y)
         }
         openMenu(
-            listOf(
+            updates.menu() + listOf(
                 MenuItem(if (paused) "Resume" else "Pause") { KeyThread.pause(!paused) },
                 MenuItem("Preferences", ::openPreferences),
                 MenuItem("Quit") { KeyThread.quit() },
@@ -246,11 +252,12 @@ internal class Emoshi(private val report: Report) : Preferences {
         items: List<MenuItem>, style: PickerStyle, near: IntOffset, narrowest: Dp = 0.dp, place: (IntRect, Float, IntSize) -> IntOffset,
     ) {
         menuItems = items.map { item ->
+            val choose = item.onChoose ?: return@map item
             MenuItem(item.label) {
                 closeMenu()
                 hide()
                 KeyThread.menuChosen()
-                item.onChoose()
+                choose()
             }
         }
         narrowestMenu = narrowest
@@ -277,8 +284,20 @@ internal class Emoshi(private val report: Report) : Preferences {
         this.settings = settings
         writeOwnFile(SETTINGS, settings.toString())
         if (settings.names != before.names || settings.own != before.own) index = EmojiIndex.of(settings.names, settings.own)
-        if (settings.startsWithSystem != before.startsWithSystem) startWithWindows(settings.startsWithSystem)
+        applyToSystem()
         KeyThread.configure(config)
+    }
+
+    /** Has Windows start emoshi, and emoshi follow its updates, as the person said; neither before they were asked. */
+    private fun applyToSystem() {
+        if (!settings.isSetUp) return
+        startWithWindows(settings.startsWithSystem)
+        updates.follow(settings.updatesItself)
+    }
+
+    override fun restart() {
+        updates.restartAtEnd()
+        KeyThread.quit()
     }
 
     override fun openPrograms(): List<String> = Places.open()
@@ -288,7 +307,7 @@ internal class Emoshi(private val report: Report) : Preferences {
     private fun style() = style(settings.look)
 
     /** Closes every window and ends the program. */
-    fun quit() {
+    fun end() {
         writeOwnFile("timings.txt", report.toString())
         overlay.close()
         if (menu.isInitialized()) menu.value.close()
@@ -306,8 +325,6 @@ internal class Emoshi(private val report: Report) : Preferences {
     private fun inside(area: IntRect, size: IntSize, x: Int, y: Int) = IntOffset(
         x.coerceIn(area.left, maxOf(area.left, area.right - size.width)), y.coerceIn(area.top, maxOf(area.top, area.bottom - size.height)),
     )
-
-    private fun readText(name: String): String? = ownFile(name)?.let(::readFile)?.decodeToString()
 
     private companion object {
         const val SETTINGS = "settings.txt"

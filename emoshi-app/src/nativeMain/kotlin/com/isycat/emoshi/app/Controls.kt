@@ -69,6 +69,8 @@ internal object Ink {
     val raised = Color(0xFF37364B)
     val onRaised = Color(0xFFE4DDFF)
     val selected = Color(0xFF322E63)
+    val chosen = Color(0xFF4A3A6E)
+    val hover = Color(0x1C968CD7)
     val outline = Color(0xFF76748D)
     val text = Color(0xFFECEBF5)
     val quiet = Color(0xFFA9A7C1)
@@ -173,6 +175,22 @@ internal fun RemoveButton(label: String, onRemove: () -> Unit) {
     }
 }
 
+/** The one thing to press among others. */
+@Composable
+internal fun FilledButton(label: String, enabled: Boolean = true, onPress: () -> Unit) {
+    Box(
+        Modifier
+            .height(32.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (enabled) Ink.accent else Ink.off)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onPress)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Words(label, if (enabled) Ink.onAccent else Ink.quiet, weight = FontWeight.Medium)
+    }
+}
+
 /** One of Material's icons, [side] across. */
 @Composable
 internal fun Icon(path: String, color: Color, side: Int) {
@@ -207,8 +225,8 @@ internal fun WindowButton(path: String, label: String, closes: Boolean, onPress:
     }
 }
 
-/** Moves the window from its title bar; twice pressed, the bar maximises it. */
-internal fun Modifier.titleBarDrag(buttons: WindowButtons) = pointerInput(buttons) {
+/** Moves the window from its title bar; twice pressed, the bar maximises it, if the window [maximises]. */
+internal fun Modifier.titleBarDrag(buttons: WindowButtons, maximises: Boolean = true) = pointerInput(buttons) {
     awaitPointerEventScope {
         var last = 0L
         while (true) {
@@ -216,7 +234,7 @@ internal fun Modifier.titleBarDrag(buttons: WindowButtons) = pointerInput(button
             // A button on the bar took it.
             if (event.type != PointerEventType.Press || !event.buttons.isPrimaryPressed || event.changes.any { it.isConsumed }) continue
             val at = event.changes.first().uptimeMillis
-            if (at - last < viewConfiguration.doubleTapTimeoutMillis) {
+            if (maximises && at - last < viewConfiguration.doubleTapTimeoutMillis) {
                 last = 0
                 buttons.maximise()
             } else {

@@ -31,10 +31,10 @@ import com.isycat.emoshi.picker.SuggestionList
 import com.isycat.emoshi.picker.SuggestionListSize
 
 /**
- * emoshi's parts in an ordinary window: "picker" if nothing is said, "typing", "menu", "general", "shortcuts" or "places", then the look
+ * emoshi's parts in an ordinary window: "picker" if nothing is said, "typing", "menu", "setup", "general", "shortcuts" or "places", then the look
  * ("ditto", "light" or "dark"), then what has been typed, then the accent colour of the person's Windows, as "743E74".
  */
-fun main(args: Array<String>) {
+internal fun preview(args: Array<String>) {
     val part = args.getOrElse(0) { "picker" }
     val look = args.getOrElse(1) { "ditto" }
     val typed = args.getOrElse(2) { if (part == "typing") "smi" else "" }
@@ -42,8 +42,10 @@ fun main(args: Array<String>) {
     val accent = args.getOrNull(3)?.let { Color(0xFF000000 or it.hexToLong()) }
     val style = styles.of(if (look == "ditto") Look.Ditto else Look.Windows, Theme(dark = look == "dark", accent))
     val page = PreferencesPage.entries.find { it.name.equals(part, ignoreCase = true) }
-    if (page != null) {
-        showWindow(PREFERENCES_SIZE) { PreferencesPreview(page, styles) }
+    if (part == "setup") {
+        showWindow(SETUP_SIZE) { close -> SetupScreen(remember { SamplePreferences(styles) }, null, close) }
+    } else if (page != null) {
+        showWindow(PREFERENCES_SIZE) { PreferencesScreen(remember { SamplePreferences(styles) }, NoButtons, page) }
     } else {
         val size = if (part == "picker") EmojiPickerSize.of(style.look) else DpSize(304.dp, 260.dp)
         showWindow(DpSize(size.width + 48.dp, size.height + 48.dp)) { close ->
@@ -90,27 +92,27 @@ private val SAMPLE = Settings(
     where = Where(never = listOf("Windows Terminal", "figma.com"), always = listOf("Microsoft Teams"), only = listOf("Notepad")),
 )
 
-@Composable
-private fun PreferencesPreview(page: PreferencesPage, styles: Styles) {
-    val preferences = remember {
-        object : Preferences {
-            override var settings by mutableStateOf(SAMPLE)
-            override val keysTaken = false
-            override val system = "Windows"
-            override fun change(settings: Settings) {
-                this.settings = settings
-            }
-            override fun openPrograms() = listOf("Google Chrome", "Notepad", "Windows Terminal")
-            override fun askKeys(answer: (String?) -> Unit) = Unit
-            override fun stopAskingKeys() = Unit
-            override fun style(look: Look) = styles.of(look, Theme(dark = false))
-        }
+private class SamplePreferences(private val styles: Styles) : Preferences {
+    override var settings by mutableStateOf(SAMPLE)
+    override val keysTaken = false
+    override val startLabel = "Start with Windows"
+    override val types = true
+    override val version = "1.0.0"
+    override val pendingVersion = "1.1.0"
+    override val quit = null
+    override fun restart() = Unit
+    override fun change(settings: Settings) {
+        this.settings = settings
     }
-    val buttons = object : WindowButtons {
-        override fun move() = Unit
-        override fun minimise() = Unit
-        override fun maximise() = Unit
-        override fun close() = Unit
-    }
-    PreferencesScreen(preferences, buttons, page)
+    override fun openPrograms() = listOf("Google Chrome", "Notepad", "Windows Terminal")
+    override fun askKeys(answer: (String?) -> Unit) = Unit
+    override fun stopAskingKeys() = Unit
+    override fun style(look: Look) = styles.of(look, Theme(dark = false))
+}
+
+private object NoButtons : WindowButtons {
+    override fun move() = Unit
+    override fun minimise() = Unit
+    override fun maximise() = Unit
+    override fun close() = Unit
 }

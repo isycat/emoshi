@@ -26,12 +26,12 @@ system.**
   where Windows has no picture of them. The app you put them in may still show letters or a box.
 - **Your clipboard is never touched.** Notepad and other programs with Windows' own text fields are handed the emoji whole; the rest
   have it typed.
-- **Private.** Nothing is sent anywhere, and of what you type only the emoji used last are kept.
+- **Private.** Nothing you type is sent anywhere, and of it only the emoji used last are kept.
 - **At home on your system, or in ours.** It is made to look like Windows 11, light or dark, or like the ditto apps.
 - **For other apps too.** The same names, search and pickers are Kotlin Multiplatform [libraries](#in-another-app).
 
-Windows comes first, and is the only system the program runs on so far. The code is multiplatform by default, and the
-libraries build for Linux, macOS and the JVM too.
+Windows comes first, and is the only system where emoshi types into other apps so far. On Linux and macOS it has its tray,
+preferences and updates, and its picker to look at. The code is multiplatform by default.
 
 ## Modules
 
@@ -39,21 +39,22 @@ libraries build for Linux, macOS and the JVM too.
 | --- | --- | --- |
 | `emoshi-core` | The names, their search, what follows typing, and the settings | JVM, Windows, Linux, macOS |
 | `emoshi-picker` | The pickers in Compose, for any app | JVM, Windows, Linux, macOS |
-| `emoshi-app` | The program | Windows; a preview of its parts on Linux and macOS |
+| `emoshi-app` | The program | Windows, Linux, macOS |
 
 ## Build
 
-    ./gradlew :emoshi-app:windowsZip      # emoshi-app/build/distributions/emoshi-windows-x64.zip
-    ./gradlew :emoshi-app:linuxTar        # the preview, emoshi-preview-linux-x64.tar.gz
-    ./gradlew :emoshi-app:macosZip        # the preview, emoshi-preview-macos-arm64.zip; only on a Mac
+    ./gradlew :emoshi-app:windowsProgram  # emoshi-app/build/distributions/emoshi.exe
+    ./gradlew :emoshi-app:linuxProgram    # emoshi-linux-x64; only on Linux
+    ./gradlew :emoshi-app:macosZip        # emoshi-macos-arm64.zip; only on a Mac
     ./gradlew :emoshi-core:jvmTest :emoshi-picker:jvmTest
 
-The Windows program builds on Linux too, which needs `mingw-w64`.
+The Windows program builds on Linux too. On Windows and Linux emoshi is one file, which unpacks itself into
+`~/.emoshi/apps`; started with `setup`, `general`, `typing` or another of its parts, the one for Linux or macOS shows that alone.
 
 Each system's own tests run on that system: `linuxX64Test`, `mingwX64Test` or `macosArm64Test`. A Linux machine checks the
 most at once, before a push; it runs the JVM's and Linux's tests, and compiles the code and tests for Windows and macOS:
 
-    sudo apt-get install mingw-w64 libx11-dev libx11-xcb-dev libxcb1-dev libxcb-present-dev libgl-dev libfontconfig-dev
+    sudo apt-get install libx11-dev libx11-xcb-dev libxcb1-dev libxcb-present-dev libgl-dev libfontconfig-dev
     ./gradlew --continue jvmTest linuxX64Test linkDebugTestMingwX64 compileTestKotlinMacosArm64 :emoshi-app:compileKotlinMingwX64 :emoshi-app:compileKotlinLinuxX64 :emoshi-app:compileKotlinMacosArm64
 
 `.github/workflows/build.yml` builds and tests on all three systems at every push to `dev`, while the repository is public.
@@ -65,7 +66,18 @@ Push a tag `release-<version>` of a commit on `dev`:
     git tag release-0.1.0 origin/dev && git push origin release-0.1.0
 
 `.github/workflows/release.yml` builds and tests it on all three systems, and publishes a GitHub Release with emoshi for
-Windows and the preview for macOS and Linux. If one system fails, nothing is published.
+each. If one system fails, nothing is published.
+
+## Updates
+
+With "Update automatically" on, emoshi looks at its GitHub releases as it starts and every six hours, and at nothing
+otherwise. It puts a newer version in its own place, for which the tray's menu then offers Restart; one that does not get
+going is taken back. This is `toolkit-updates` of
+[ditto-editor-module-host](https://github.com/isycat/ditto-editor-module-host). A release is signed with `RELEASE_KEY`, a
+secret of the GitHub environment `release`, whose public half `release.yml` builds into the program.
+
+`.github/scripts/updates.py` starts a packed emoshi for the first time and takes it through an update, as CI does on each
+system. It says what it needs.
 
 ## In another app
 
@@ -90,7 +102,8 @@ To publish `emoshi-core` and `emoshi-picker` to repo.isycat.com, or with `Isycat
 ## What it keeps
 
 `~/.emoshi` holds `settings.txt`, `recent.txt` (the emoji used last) and `timings.txt`, written as emoshi quits: how it did
-against the limits below. No other text is kept, and nothing is sent anywhere.
+against the limits below; `updates.txt`, what the updater last said; and `apps`, emoshi itself unpacked. No other text is kept.
+Nothing is sent anywhere: looking for updates only reads from GitHub.
 
 | Limit | |
 | --- | --- |

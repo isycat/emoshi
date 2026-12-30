@@ -1,7 +1,7 @@
 name: Build
 
 # Builds emoshi and runs its tests on every system it is for: a system's own code is only tested there. Then packs the
-# program and starts what it packed. Release (release.yml) runs this for its tag and publishes those files.
+# program, starts what it packed, and has it update itself from one version to the next (.github/scripts/updates.py). Release (release.yml) runs this for its tag and publishes those files.
 #
 # Runs only while the repository is public: GitHub Actions are not for private repositories' everyday work. While it is
 # private every job is skipped, which costs no minutes; README.md has the checks to run from a Linux machine.
@@ -9,6 +9,11 @@ name: Build
 on:
     workflow_dispatch:
     workflow_call:
+        inputs:
+            release-key:
+                description: The public half of the key that updates of what is built are signed with. Without it there are none.
+                type: string
+                required: true
     push:
         branches: [ dev ]
         paths-ignore:
@@ -31,14 +36,14 @@ jobs:
             matrix:
                 include:
                     - os: ubuntu-24.04
-                      tasks: jvmTest linuxX64Test :emoshi-app:linuxTar
-                      file: emoshi-preview-linux-x64.tar.gz
+                      tasks: jvmTest linuxX64Test :emoshi-app:linuxProgram
+                      file: emoshi-linux-x64
                     - os: windows-latest
-                      tasks: jvmTest mingwX64Test :emoshi-app:windowsZip
-                      file: emoshi-windows-x64.zip
+                      tasks: jvmTest mingwX64Test :emoshi-app:windowsProgram
+                      file: emoshi.exe
                     - os: macos-latest
                       tasks: jvmTest macosArm64Test :emoshi-app:macosZip
-                      file: emoshi-preview-macos-arm64.zip
+                      file: emoshi-macos-arm64.zip
         runs-on: ${{ matrix.os }}
         timeout-minutes: 45
         permissions:
@@ -63,38 +68,48 @@ jobs:
             - name: Build and test
               shell: bash
               env:
-                  TASKS: ${{ matrix.tasks }}
+                  TASKS: ${{ matrix.tasks }} :emoshi-app:packagingToolJars
+                  KEY: ${{ inputs.release-key }}
               run: |
                   version=()
-                  [ "$GITHUB_REF_TYPE" != tag ] || version=("-Pversion=${GITHUB_REF_NAME#release-}")
+                  [ "$GITHUB_REF_TYPE" != tag ] || version=("-Pversion=${GITHUB_REF_NAME#release-}" "-PreleaseKey=$KEY")
                   ./gradlew --continue $TASKS "${version[@]}"
+
+            - name: What Linux needs to start it
+              if: runner.os == 'Linux'
+              run: sudo apt-get install -y xvfb dbus libgl1-mesa-dri python3-gi gir1.2-glib-2.0
 
             - name: Start the packed program
               shell: bash
               env:
                   FILE: emoshi-app/build/distributions/${{ matrix.file }}
               run: |
-                  mkdir -p "$RUNNER_TEMP/packed"
+                  mkdir -p "$RUNNER_TEMP/packed/home"
+                  export HOME="$RUNNER_TEMP/packed/home"
                   run=()
+                  program="$FILE"
                   case "$RUNNER_OS" in
-                    Linux)
-                      sudo apt-get install -y xvfb libgl1-mesa-dri
-                      tar -xzf "$FILE" -C "$RUNNER_TEMP/packed"
-                      run=(xvfb-run -a)
-                      program="$RUNNER_TEMP/packed/emoshi-preview/emoshi-preview" ;;
+                    Linux) run=(dbus-run-session -- xvfb-run -a) ;;
                     macOS)
                       ditto -x -k "$FILE" "$RUNNER_TEMP/packed"
-                      codesign --verify --strict "$RUNNER_TEMP/packed/emoshi preview.app"
-                      program="$RUNNER_TEMP/packed/emoshi preview.app/Contents/MacOS/emoshi-preview" ;;
-                    Windows)
-                      7z x -bso0 "-o$RUNNER_TEMP/packed" "$FILE"
-                      program="$RUNNER_TEMP/packed/emoshi/emoshi.exe" ;;
+                      codesign --verify --strict "$RUNNER_TEMP/packed/emoshi.app"
+                      program="$RUNNER_TEMP/packed/emoshi.app/Contents/MacOS/emoshi" ;;
                   esac
                   # It runs until it is closed: one that ended by itself could not start.
                   "${run[@]}" "$program" &
                   sleep 10
                   kill -0 $! || { echo "::error::The packed program ended by itself"; exit 1; }
                   kill $!
+                  [ "$RUNNER_OS" != Windows ] || taskkill //F //IM emoshi.exe || true
+
+            - name: Update it, from its first start on
+              shell: bash
+              run: |
+                  case "$RUNNER_OS" in
+                    Linux) dbus-run-session -- xvfb-run -a /usr/bin/python3 .github/scripts/updates.py ;;
+                    macOS) python3 .github/scripts/updates.py ;;
+                    Windows) python .github/scripts/updates.py ;;
+                  esac
 
             - uses: actions/upload-artifact@v4
               with:

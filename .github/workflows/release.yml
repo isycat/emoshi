@@ -5,7 +5,9 @@ name: Release
 #     git tag release-1.2.0 origin/dev && git push origin release-1.2.0
 #
 # The tag must be on dev. Build (build.yml) builds and tests it on Windows, macOS and Linux and starts what each packed;
-# only when all three pass are their files attached to the Release. A run started again replaces the files.
+# only when all three pass are their files attached to the Release, with update.json, by which the emoshi that people have
+# update themselves to it. That is signed with RELEASE_KEY, a secret of the environment release, which only such tags may
+# use. A run started again replaces the files.
 
 on:
     push:
@@ -13,6 +15,10 @@ on:
             - 'release-[0-9]+.[0-9]+.[0-9]+'
 
 permissions: {}
+
+env:
+    # The public half of RELEASE_KEY, also handed to the build below. What is out there trusts nothing signed with another.
+    PUBLIC: c1cc4d8b45b4153ebb9039b44fd5c026ae516e9f71cd8a38fe4a690922470ad89d6e60d3b7931980834b498fe91dd3b1af56f8b31595f1639e8bcd3cf397060e
 
 # A release is never cut short.
 concurrency:
@@ -39,11 +45,14 @@ jobs:
         permissions:
             contents: read
         uses: ./.github/workflows/build.yml
+        with:
+            release-key: c1cc4d8b45b4153ebb9039b44fd5c026ae516e9f71cd8a38fe4a690922470ad89d6e60d3b7931980834b498fe91dd3b1af56f8b31595f1639e8bcd3cf397060e
 
     release:
         needs: build
         runs-on: ubuntu-latest
-        timeout-minutes: 10
+        environment: release
+        timeout-minutes: 15
         permissions:
             contents: write # publishes the GitHub Release
         steps:
@@ -51,38 +60,54 @@ jobs:
               with:
                   persist-credentials: false
 
+            - uses: actions/setup-java@v4
+              with:
+                  java-version: '21'
+                  distribution: 'temurin'
+
             - uses: actions/download-artifact@v4
               with:
                   pattern: emoshi-*
-                  merge-multiple: true
-                  path: release
+                  path: built
+
+            - name: Sign the update
+              env:
+                  RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
+              run: |
+                  [ -n "$RELEASE_KEY" ] || { echo "::error::The environment release has no RELEASE_KEY"; exit 1; }
+                  mkdir release
+                  mv built/emoshi-Windows release/windows-x64
+                  mv built/emoshi-macOS release/macos-arm64
+                  mv built/emoshi-Linux release/linux-x64
+                  ./gradlew -q :emoshi-app:signRelease "-Prelease=$PWD/release" "-PreleaseKey=$PUBLIC" "-Pversion=${GITHUB_REF_NAME#release-}"
 
             - name: Publish the GitHub Release
               env:
                   GH_TOKEN: ${{ github.token }}
                   GH_REPO: ${{ github.repository }}
               run: |
-                  windows=emoshi-windows-x64.zip
-                  macos=emoshi-preview-macos-arm64.zip
-                  linux=emoshi-preview-linux-x64.tar.gz
-                  for file in "$windows" "$macos" "$linux"; do
-                    [ -s "release/$file" ] || { echo "::error::No $file was built"; exit 1; }
+                  files=(release/windows-x64/emoshi.exe release/macos-arm64/emoshi-macos-arm64.zip release/linux-x64/emoshi-linux-x64)
+                  for file in "${files[@]}" release/update.json; do
+                    [ -s "$file" ] || { echo "::error::No $file was made"; exit 1; }
                   done
                   {
                     git log -1 --format=%s
                     echo
                     echo "| System | Download | |"
                     echo "|---|---|---|"
-                    echo "| Windows, x64 | $windows | emoshi |"
-                    echo "| macOS, Apple silicon | $macos | A preview of the picker in a window; it does not type into other apps yet |"
-                    echo "| Linux, x64 | $linux | The same preview |"
+                    echo "| Windows, x64 | emoshi.exe | The program itself: put it where it can stay, and start it |"
+                    echo "| macOS, Apple silicon | emoshi-macos-arm64.zip | Move emoshi to Applications before starting it, or it can't update itself. It does not type into other apps yet |"
+                    echo "| Linux, x64 | emoshi-linux-x64 | \`chmod +x\` it. It does not type into other apps yet |"
+                    echo
+                    echo "emoshi updates itself from here on, if you let it. 0.1.0 can't yet: replace it with this one by hand."
                     echo
                     echo "Windows and macOS may warn you, because the files have no code signing certificate. SHA-256:"
                     echo '```'
-                    (cd release && sha256sum "$windows" "$macos" "$linux")
+                    sha256sum "${files[@]}" | sed 's,release/[^/]*/,,'
                     echo '```'
                   } > notes.md
-                  files=("release/$windows" "release/$macos" "release/$linux")
+                  # Last, as a running emoshi takes a release for one once update.json is there.
+                  files+=(release/update.json)
                   if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
                     gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
                   else

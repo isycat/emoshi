@@ -1,0 +1,67 @@
+# GLib's D-Bus client (GIO), for the tray on Linux, loaded as emoshi starts and never linked: without it emoshi runs, with
+# no tray. GLib's binary interface is frozen, so what is declared here of it stays. After toolkit-dialogs' gio.def
+# (https://github.com/isycat/ditto-editor-module-host).
+package = gio
+linkerOpts = -ldl
+---
+#include <dlfcn.h>
+#include <stddef.h>
+
+typedef struct _GVariant GVariant;
+typedef struct _GMainContext GMainContext;
+typedef struct _GDBusConnection GDBusConnection;
+typedef struct _GDBusNodeInfo GDBusNodeInfo;
+typedef struct _GDBusInterfaceInfo GDBusInterfaceInfo;
+typedef struct _GDBusMethodInvocation GDBusMethodInvocation;
+typedef struct { unsigned int domain; int code; char *message; } GError;
+typedef void (*GDBusCalled)(GDBusConnection *connection, const char *sender, const char *path, const char *interface, const char *method, GVariant *parameters, GDBusMethodInvocation *call, void *data);
+typedef GVariant *(*GDBusAsked)(GDBusConnection *connection, const char *sender, const char *path, const char *interface, const char *property, GError **error, void *data);
+typedef void (*GBusAppeared)(GDBusConnection *connection, const char *name, const char *owner, void *data);
+typedef void (*GBusVanished)(GDBusConnection *connection, const char *name, void *data);
+typedef struct { GDBusCalled called; GDBusAsked asked; void *set; void *padding[8]; } GDBusInterfaceVTable;
+
+#define EMOSHI_GIO(F) \
+    F(void, g_error_free, (GError *error), (error)) \
+    F(GMainContext *, g_main_context_new, (void), ()) \
+    F(void, g_main_context_push_thread_default, (GMainContext *context), (context)) \
+    F(int, g_main_context_iteration, (GMainContext *context, int wait), (context, wait)) \
+    F(GVariant *, g_variant_parse, (const void *type, const char *text, const char *limit, const char **end, GError **error), (type, text, limit, end, error)) \
+    F(void, g_variant_unref, (GVariant *value), (value)) \
+    F(size_t, g_variant_n_children, (GVariant *value), (value)) \
+    F(GVariant *, g_variant_get_child_value, (GVariant *value, size_t index), (value, index)) \
+    F(int, g_variant_get_int32, (GVariant *value), (value)) \
+    F(unsigned int, g_variant_get_uint32, (GVariant *value), (value)) \
+    F(const char *, g_variant_get_string, (GVariant *value, size_t *length), (value, length)) \
+    F(GDBusConnection *, g_bus_get_sync, (int bus, void *cancellable, GError **error), (bus, cancellable, error)) \
+    F(void, g_dbus_connection_set_exit_on_close, (GDBusConnection *connection, int on), (connection, on)) \
+    F(const char *, g_dbus_connection_get_unique_name, (GDBusConnection *connection), (connection)) \
+    F(int, g_dbus_connection_flush_sync, (GDBusConnection *connection, void *cancellable, GError **error), (connection, cancellable, error)) \
+    F(GDBusNodeInfo *, g_dbus_node_info_new_for_xml, (const char *xml, GError **error), (xml, error)) \
+    F(GDBusInterfaceInfo *, g_dbus_node_info_lookup_interface, (GDBusNodeInfo *node, const char *name), (node, name)) \
+    F(unsigned int, g_dbus_connection_register_object, (GDBusConnection *connection, const char *path, GDBusInterfaceInfo *info, const GDBusInterfaceVTable *table, void *data, void (*freed)(void *), GError **error), (connection, path, info, table, data, freed, error)) \
+    F(void, g_dbus_method_invocation_return_value, (GDBusMethodInvocation *call, GVariant *answer), (call, answer)) \
+    F(void, g_dbus_method_invocation_return_dbus_error, (GDBusMethodInvocation *call, const char *name, const char *message), (call, name, message)) \
+    F(int, g_dbus_connection_emit_signal, (GDBusConnection *connection, const char *to, const char *path, const char *interface, const char *signal, GVariant *parameters, GError **error), (connection, to, path, interface, signal, parameters, error)) \
+    F(unsigned int, g_bus_watch_name_on_connection, (GDBusConnection *connection, const char *name, int flags, GBusAppeared appeared, GBusVanished vanished, void *data, void (*freed)(void *)), (connection, name, flags, appeared, vanished, data, freed)) \
+    F(GVariant *, g_dbus_connection_call_sync, (GDBusConnection *connection, const char *name, const char *path, const char *interface, const char *method, GVariant *parameters, const void *reply, int flags, int timeout, void *cancellable, GError **error), (connection, name, path, interface, method, parameters, reply, flags, timeout, cancellable, error))
+
+static struct {
+#define EMOSHI_FIELD(returns, name, parameters, arguments) returns (*name) parameters;
+    EMOSHI_GIO(EMOSHI_FIELD)
+#undef EMOSHI_FIELD
+} emoshi_gio;
+
+// Loads it; whether every function used is there. Called once, before any other here.
+static int gio_load(void) {
+    void *library = dlopen("libgio-2.0.so.0", RTLD_NOW | RTLD_LOCAL);
+    if (library == NULL) return 0;
+    // GLib's and GObject's own functions are found through it too, which they are loaded with.
+#define EMOSHI_FIND(returns, name, parameters, arguments) if ((*(void **)&emoshi_gio.name = dlsym(library, #name)) == NULL) return 0;
+    EMOSHI_GIO(EMOSHI_FIND)
+#undef EMOSHI_FIND
+    return 1;
+}
+
+#define EMOSHI_CALL(returns, name, parameters, arguments) static returns name parameters { return emoshi_gio.name arguments; }
+EMOSHI_GIO(EMOSHI_CALL)
+#undef EMOSHI_CALL

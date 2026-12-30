@@ -2,6 +2,8 @@
 
 package com.isycat.emoshi.app
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import kotlin.math.roundToInt
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -16,13 +18,13 @@ import kotlinx.cinterop.toLong
 import kotlinx.cinterop.value
 import platform.windows.*
 
-/** The preferences, in a window while they are open. The main thread owns it. */
+/** The preferences, or the first run's questions, in a window while they are open. The main thread owns it. */
 internal object PreferencesWindow {
     private var window: FramelessWindow? = null
 
     /** Opens the window, or brings it to the front. */
     fun open(preferences: Preferences) {
-        val shown = window ?: FramelessWindow(preferences).also { window = it }
+        val shown = window ?: FramelessWindow.of(preferences).also { window = it }
         if (IsIconic(shown.handle) != 0) ShowWindow(shown.handle, SW_RESTORE)
         mayComeToFront()
         SetForegroundWindow(shown.handle)
@@ -35,9 +37,8 @@ internal object PreferencesWindow {
 }
 
 /** A window with Windows' own frame but without its caption, in whose place the preferences draw theirs. */
-private class FramelessWindow private constructor(preferences: Preferences, private val buttons: PostedButtons) :
-    SceneWindow(WS_OVERLAPPEDWINDOW.toUInt(), 0u, "emoshi", { PreferencesScreen(preferences, buttons) }) {
-    constructor(preferences: Preferences) : this(preferences, PostedButtons())
+private class FramelessWindow private constructor(size: DpSize, private val buttons: PostedButtons, content: @Composable () -> Unit) :
+    SceneWindow(WS_OVERLAPPEDWINDOW.toUInt(), 0u, "emoshi", content) {
 
     private var maximisesAfterPress = false
     private val icons = listOf(ICON_BIG to SM_CXICON, ICON_SMALL to SM_CXSMICON).map { (kind, size) -> kind to markIcon(GetSystemMetrics(size)) }
@@ -60,8 +61,8 @@ private class FramelessWindow private constructor(preferences: Preferences, priv
             SetWindowPos(handle, null, 0, 0, 800, 600, (SWP_NOMOVE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_FRAMECHANGED).toUInt())
             GetWindowRect(handle, whole.ptr)
             GetClientRect(handle, inside.ptr)
-            val width = (PREFERENCES_SIZE.width.value * scale).roundToInt() + whole.right - whole.left - inside.right
-            val height = ((PREFERENCES_SIZE.height.value * scale).roundToInt() + whole.bottom - whole.top - inside.bottom).coerceAtMost(area.height)
+            val width = (size.width.value * scale).roundToInt() + whole.right - whole.left - inside.right
+            val height = ((size.height.value * scale).roundToInt() + whole.bottom - whole.top - inside.bottom).coerceAtMost(area.height)
             drawn = true
             SetWindowPos(
                 handle, null, area.left + (area.width - width) / 2, area.top + (area.height - height) / 2, width, height,
@@ -159,12 +160,22 @@ private class FramelessWindow private constructor(preferences: Preferences, priv
 
     private fun packed(x: Int, y: Int): LPARAM = ((y.toLong() and 0xFFFF) shl 16) or (x.toLong() and 0xFFFF)
 
-    private companion object {
-        const val DWMWA_USE_IMMERSIVE_DARK_MODE = 20u
-        const val EDGE = 4
-        const val NARROWEST = 560
-        const val LOWEST = 360
-        const val WM_DPICHANGED = 0x02E0
+    companion object {
+        /** For [preferences] as they are set up or not. */
+        fun of(preferences: Preferences): FramelessWindow {
+            val buttons = PostedButtons()
+            return if (preferences.settings.isSetUp) {
+                FramelessWindow(PREFERENCES_SIZE, buttons) { PreferencesScreen(preferences, buttons) }
+            } else {
+                FramelessWindow(SETUP_SIZE, buttons) { SetupScreen(preferences, buttons, onClose = buttons::close) }
+            }
+        }
+
+        private const val DWMWA_USE_IMMERSIVE_DARK_MODE = 20u
+        private const val EDGE = 4
+        private const val NARROWEST = 560
+        private const val LOWEST = 360
+        private const val WM_DPICHANGED = 0x02E0
     }
 }
 

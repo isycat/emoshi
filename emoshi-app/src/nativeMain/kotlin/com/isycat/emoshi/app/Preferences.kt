@@ -69,8 +69,21 @@ internal interface Preferences {
     fun askKeys(answer: (String?) -> Unit)
     fun stopAskingKeys()
 
-    /** The system's name, as "Start with Windows" says it. */
-    val system: String
+    /** What starting emoshi with the system is called: "Start with Windows". */
+    val startLabel: String
+
+    /** Whether emoshi types into other programs here. Where it does not, what is set about that is left out. */
+    val types: Boolean
+
+    /** The version that runs, and the one in place for the next start, null where there is none. */
+    val version: String
+    val pendingVersion: String?
+
+    /** Starts emoshi anew, as the version in place. */
+    fun restart()
+
+    /** Ends emoshi, where no tray shows its menu; null where one does. */
+    val quit: (() -> Unit)?
 
     /** The look of the picker's sample for [look]. */
     fun style(look: Look): PickerStyle
@@ -93,16 +106,17 @@ internal enum class PreferencesPage(val title: String, val icon: String) {
 }
 
 @Composable
-internal fun PreferencesScreen(preferences: Preferences, buttons: WindowButtons, first: PreferencesPage = PreferencesPage.General) {
+internal fun PreferencesScreen(preferences: Preferences, buttons: WindowButtons?, first: PreferencesPage = PreferencesPage.General) {
     var page by remember { mutableStateOf(first) }
     Column(Modifier.fillMaxSize().background(Ink.window)) {
-        TitleBar(buttons)
+        if (buttons != null) TitleBar(buttons)
         Row(Modifier.weight(1f)) {
             Column(
                 Modifier.width(150.dp).fillMaxHeight().background(Ink.rail).padding(horizontal = 6.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 for (each in PreferencesPage.entries) {
+                    if (each == PreferencesPage.Places && !preferences.types) continue
                     val open = each == page
                     Row(
                         Modifier
@@ -135,27 +149,7 @@ internal fun PreferencesScreen(preferences: Preferences, buttons: WindowButtons,
 private fun ColumnScope.General(preferences: Preferences) {
     val settings = preferences.settings
     Heading("Picker", first = true)
-    Row(Modifier.padding(top = 2.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        for (look in Look.entries) {
-            Column(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(Ink.card)
-                    .then(if (look == settings.look) Modifier.border(2.dp, Ink.accent, RoundedCornerShape(14.dp)) else Modifier)
-                    .clickable(role = Role.RadioButton) { preferences.change(settings.copy(look = look)) }
-                    .padding(start = 10.dp, top = 14.dp, end = 10.dp, bottom = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Sample(preferences.style(look))
-                BasicText(
-                    if (look == Look.Windows) "Windows" else "ditto",
-                    style = Ink.words(Ink.text).copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp),
-                )
-            }
-        }
-    }
+    Looks(preferences)
     Choice("Skin tone") {
         for (tone in SkinTone.entries) {
             Box(
@@ -171,14 +165,63 @@ private fun ColumnScope.General(preferences: Preferences) {
             }
         }
     }
+    if (preferences.types) Typing(preferences)
+    Heading("Startup")
+    Switch(preferences.startLabel, settings.startsWithSystem) { preferences.change(settings.copy(startsWithSystem = it)) }
+    Heading("Updates")
+    Switch(UPDATE_LABEL, settings.updatesItself) { preferences.change(settings.copy(updatesItself = it)) }
+    val pending = preferences.pendingVersion
+    if (pending == null) {
+        Choice("Version") { Words(preferences.version, Ink.quiet) }
+    } else {
+        Choice("Version $pending is pending, restart to apply") { FilledButton("Restart", onPress = preferences::restart) }
+    }
+    preferences.quit?.let { quit ->
+        Choice("emoshi is running") { FilledButton("Quit", onPress = quit) }
+    }
+}
+
+internal const val UPDATE_LABEL = "Update automatically"
+
+/** What is set of how emoshi works in other programs. */
+@Composable
+private fun Typing(preferences: Preferences) {
+    val settings = preferences.settings
     Choice("Open the picker") { KeysButton(preferences) }
     Switch("Open it with Win + . too", settings.takesWinPeriod) { preferences.change(settings.copy(takesWinPeriod = it)) }
     Heading("While typing")
     Switch("Suggest emoji", settings.suggests) { preferences.change(settings.copy(suggests = it)) }
     Switch("Replace a finished :shortcut:", settings.finishes) { preferences.change(settings.copy(finishes = it)) }
     Switch("Replace :) and <3", settings.replacesSmileys) { preferences.change(settings.copy(replacesSmileys = it)) }
-    Heading("Startup")
-    Switch("Start with ${preferences.system}", settings.startsWithSystem) { preferences.change(settings.copy(startsWithSystem = it)) }
+}
+
+internal val Look.label get() = if (this == Look.Windows) "Windows" else "ditto"
+
+/** The looks to choose from, each with a sample. */
+@Composable
+private fun Looks(preferences: Preferences) {
+    val settings = preferences.settings
+    Row(Modifier.padding(top = 2.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        for (look in Look.entries) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Ink.card)
+                    .then(if (look == settings.look) Modifier.border(2.dp, Ink.accent, RoundedCornerShape(14.dp)) else Modifier)
+                    .clickable(role = Role.RadioButton) { preferences.change(settings.copy(look = look)) }
+                    .padding(start = 10.dp, top = 14.dp, end = 10.dp, bottom = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Sample(preferences.style(look))
+                BasicText(
+                    look.label,
+                    style = Ink.words(Ink.text).copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp),
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -217,7 +260,7 @@ private val SkinTone.label get() = when (this) {
 
 /** Three suggestions in [style]. */
 @Composable
-private fun Sample(style: PickerStyle) {
+internal fun Sample(style: PickerStyle) {
     val windows = style.look == Look.Windows
     val shape = RoundedCornerShape(if (windows) 8.dp else 16.dp)
     Column(
@@ -288,17 +331,7 @@ private fun ColumnScope.Shortcuts(preferences: Preferences) {
     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Field(name, { name = it }, "Name", Modifier.width(110.dp), onEnter = ::add)
         Field(text, { text = it }, "Emoji or text", Modifier.weight(1f), onEnter = ::add)
-        Box(
-            Modifier
-                .height(32.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (whole) Ink.accent else Ink.off)
-                .clickable(enabled = whole, role = Role.Button, onClick = ::add)
-                .padding(horizontal = 16.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Words("Add", if (whole) Ink.onAccent else Ink.quiet, weight = FontWeight.Medium)
-        }
+        FilledButton("Add", enabled = whole, onPress = ::add)
     }
 }
 
@@ -395,7 +428,7 @@ private fun ColumnScope.PlaceList(title: String, places: List<String>, preferenc
 }
 
 @Composable
-private fun TitleBar(buttons: WindowButtons) {
+internal fun TitleBar(buttons: WindowButtons) {
     Row(
         Modifier.fillMaxWidth().height(36.dp).background(Ink.titleBar).titleBarDrag(buttons).padding(start = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(9.dp),

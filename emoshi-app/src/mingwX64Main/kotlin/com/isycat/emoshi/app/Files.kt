@@ -38,6 +38,7 @@ import platform.windows.RRF_RT_REG_DWORD
 import platform.windows.RegDeleteKeyValueW
 import platform.windows.RegGetValueW
 import platform.windows.RegSetKeyValueW
+import toolkit.files.programDirectory
 
 private const val LONGEST_PATH = 32_768
 
@@ -63,8 +64,9 @@ internal fun readFile(path: String): ByteArray? {
     }
 }
 
-/** Writes [text] to one of emoshi's own files, which holds the old text until all of the new is written. */
-internal fun writeOwnFile(name: String, text: String) {
+internal actual fun readOwnFile(name: String): String? = ownFile(name)?.let(::readFile)?.decodeToString()
+
+internal actual fun writeOwnFile(name: String, text: String) {
     val path = ownFile(name) ?: return
     val file = _wfopen("$path.new".wcstr, "wb".wcstr) ?: return
     val bytes = text.encodeToByteArray()
@@ -72,14 +74,14 @@ internal fun writeOwnFile(name: String, text: String) {
     if (fclose(file) == 0 && written == bytes.size.toULong()) MoveFileExW("$path.new", path, MOVEFILE_REPLACE_EXISTING.toUInt())
 }
 
-/** The path of emoshi's program. */
+/** The path of emoshi's program, the one file that people start. */
 internal fun ownProgram(): String? = memScoped {
     val path = allocArray<UShortVar>(LONGEST_PATH)
     if (GetModuleFileNameW(null, path, LONGEST_PATH.toUInt()) == 0u) null else path.toKStringFromUtf16()
 }
 
-internal actual fun readBesideProgram(name: String): ByteArray? =
-    ownProgram()?.let { readFile(it.substringBeforeLast('\\') + "\\" + name) }
+/** In the directory of emoshi's library, where that one file unpacked itself. */
+internal actual fun readBesideProgram(name: String): ByteArray? = programDirectory()?.let { readFile("$it/$name") }
 
 /** Has Windows start emoshi as the person signs in, or no longer. */
 internal fun startWithWindows(on: Boolean) = memScoped {

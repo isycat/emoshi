@@ -23,7 +23,9 @@ class SettingsTest {
             suggests = false,
             finishes = false,
             replacesSmileys = true,
+            isSetUp = true,
             startsWithSystem = false,
+            updatesItself = false,
             names = setOf(NameSource.Unicode),
             own = listOf(OwnShortcut("shrug", "¯\\_(ツ)_/¯"), OwnShortcut("two", "a = b\nc\\n")),
             where = Where(false, false, listOf("Windows Terminal", "figma.com"), listOf("Microsoft Teams"), listOf("Notepad")),
@@ -36,6 +38,14 @@ class SettingsTest {
     fun whatIsWrongOrMissingIsAsAtFirst() {
         assertEquals(Settings(), Settings.parse(""))
         assertEquals(Settings(), Settings.parse("look = round\nskin tone = 9\nsuggest = perhaps\nshortcut = x\nnonsense"))
+    }
+
+    @Test
+    fun settingsFromBeforeTheFirstRunAskedAreNotSetUp() {
+        val before = Settings.parse("look = ditto\nstart with system = false")
+        assertFalse(before.isSetUp)
+        assertFalse(before.startsWithSystem)
+        assertEquals(Look.Ditto, before.look)
     }
 
     @Test

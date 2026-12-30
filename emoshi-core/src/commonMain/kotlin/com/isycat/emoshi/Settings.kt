@@ -14,7 +14,11 @@ data class Settings(
     val suggests: Boolean = true,
     val finishes: Boolean = true,
     val replacesSmileys: Boolean = false,
+    /** Whether the person has answered the questions of the first run. Until then neither of the next two is done. */
+    val isSetUp: Boolean = false,
     val startsWithSystem: Boolean = true,
+    /** Whether emoshi looks for new versions of itself and brings them in. */
+    val updatesItself: Boolean = true,
     val names: Set<NameSource> = setOf(NameSource.GitHub, NameSource.Slack, NameSource.Discord),
     val own: List<OwnShortcut> = emptyList(),
     val where: Where = Where(),
@@ -28,7 +32,9 @@ data class Settings(
         line("suggest", suggests)
         line("finish", finishes)
         line("smileys", replacesSmileys)
+        line("set up", isSetUp)
         line("start with system", startsWithSystem)
+        line("update automatically", updatesItself)
         line("names", names.sorted().joinToString(" ") { it.name.lowercase() })
         line("everywhere", where.everywhere)
         line("stay off where there is a picker", where.dodges)
@@ -57,7 +63,9 @@ data class Settings(
                 suggests = on("suggest", first.suggests),
                 finishes = on("finish", first.finishes),
                 replacesSmileys = on("smileys", first.replacesSmileys),
+                isSetUp = on("set up", first.isSetUp),
                 startsWithSystem = on("start with system", first.startsWithSystem),
+                updatesItself = on("update automatically", first.updatesItself),
                 names = one("names")?.split(' ')?.mapNotNull { name -> NameSource.entries.find { it.name.equals(name, ignoreCase = true) } }?.toSet()
                     ?: first.names,
                 own = all("shortcut").mapNotNull { line ->
